@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AXENG. Ingegneri civili associati: strutture in cemento armato, acciaio e legno, sismica, direzione lavori e pratiche. Torino, Milano, Cosenza, Crotone.">
+<title>AXENG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* AXENG. — foglio di stile unico. Nero inchiostro su bianco, griglia a 12 colonne, un solo accento: il rosso del marchio. */
+:root {
+  --bg: #FFFFFF;
+  --bg-2: #F4F4F3;
+  --fg: #0B0B0B;
+  --fg-2: #5C5C5C;
+  --fg-3: #8A8A8A;
+  --navy: #0B0B0B;
+  --navy-fg: #FFFFFF;
+  --navy-fg-2: #B5B5B5;
+  --red: #D0102A;
+  --acc: #0B0B0B;
+  --acc-2: #2A2A2A;
+  --line: #E2E2E0;
+  --line-2: #CFCFCD;
+  --grid: rgba(11,11,11,.07);
+  --font-mark: 'Michroma', 'Arial Black', sans-serif;
+  --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --gut: 20px;
+  --max: 1360px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+@media (min-width: 760px) { :root { --gut: 40px } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E0E0E; --bg-2:#171717; --fg:#F3F3F1; --fg-2:#A9A9A6; --fg-3:#7A7A78; --navy:#000000; --acc:#F3F3F1; --acc-2:#D6D6D4; --line:#272727; --line-2:#333333; --grid:rgba(243,243,241,.07); color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#0E0E0E; --bg-2:#171717; --fg:#F3F3F1; --fg-2:#A9A9A6; --fg-3:#7A7A78; --navy:#000000; --acc:#F3F3F1; --acc-2:#D6D6D4; --line:#272727; --line-2:#333333; --grid:rgba(243,243,241,.07); color-scheme: dark }
+
+html { scroll-behavior: smooth }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.55; margin: 0; -webkit-font-smoothing: antialiased }
+* { box-sizing: border-box }
+h1, h2, h3, h4, p, ul, ol, dl { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -.03em; line-height: 1.0; font-weight: 700; font-stretch: 100% }
+a { color: inherit }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px }
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)) }
+.view { display: none } .view.on { display: block; animation: vin .5s var(--ease) both }
+@keyframes vin { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+/* scala tipografica */
+.d1 { font-size: clamp(44px, 7vw, 108px); letter-spacing: -.04em; line-height: .96 }
+.d2 { font-size: clamp(34px, 4.6vw, 68px); letter-spacing: -.035em; line-height: 1.0 }
+.d3 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.02em; line-height: 1.12; font-weight: 600 }
+.lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--fg-2); max-width: 50ch }
+.small { font-size: 14px; color: var(--fg-2) }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--fg-2); display: flex; align-items: center; gap: 12px }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--red) }
+
+/* marchio */
+.mark { display: inline-flex; flex-direction: column; text-decoration: none; color: inherit }
+.wm { font-weight: 900; letter-spacing: -.045em; line-height: 1; white-space: nowrap; color: var(--fg); display: inline-flex; align-items: baseline }
+.wm i { font-style: normal; color: var(--red) }
+.wm b { display: inline-block; width: .22em; height: .22em; border-radius: 50%; background: var(--red); margin-left: .04em }
+.mark .sub { font-size: 10px; letter-spacing: .24em; color: var(--fg-2); margin-top: 7px; font-weight: 600 }
+.on-navy .wm { color: var(--navy-fg) } .on-navy .mark .sub { color: var(--navy-fg-2) }
+
+/* barra */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 16px }
+nav { display: flex; gap: 2px; font-weight: 500; font-size: 15px; align-items: center }
+nav a { text-decoration: none; padding: 10px 13px; position: relative; color: var(--fg-2); transition: color .2s }
+nav a::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 4px; height: 2px; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease) }
+nav a:hover { color: var(--fg) }
+nav a.cur { color: var(--fg) } nav a.cur::after { transform: scaleX(1) }
+nav a.cta { color: var(--bg); background: var(--fg); font-weight: 600; margin-left: 10px; padding: 11px 18px }
+nav a.cta::after { display: none }
+nav a.cta:hover, nav a.cta.cur { background: var(--red); color: #FFFFFF }
+.burger { display: none; width: 46px; height: 46px; border: 1.5px solid var(--fg); background: transparent; cursor: pointer; align-items: center; justify-content: center; padding: 0; flex: none }
+.burger span { display: block; width: 20px; height: 2px; background: var(--fg); box-shadow: 0 -6px 0 var(--fg), 0 6px 0 var(--fg) }
+.burger[aria-expanded="true"] span { background: transparent; box-shadow: none; position: relative }
+.burger[aria-expanded="true"] span::before, .burger[aria-expanded="true"] span::after { content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 2px; background: var(--fg) }
+.burger[aria-expanded="true"] span::before { transform: rotate(45deg) } .burger[aria-expanded="true"] span::after { transform: rotate(-45deg) }
+section[id] { scroll-margin-top: 84px }
+
+/* bottoni */
+.btns { display: flex; flex-wrap: wrap; gap: 12px }
+.btn { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1; padding: 18px 26px; border: 1.5px solid var(--fg); color: var(--fg); background: transparent; font-family: inherit; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s }
+.btn::after { content: ""; width: 14px; height: 2px; background: currentColor; position: relative; transition: transform .25s var(--ease) }
+.btn:hover::after { transform: translateX(4px) }
+.btn.solid { background: var(--fg); color: var(--bg) }
+.btn.red { background: var(--fg); border-color: var(--fg); color: var(--bg) }
+.btn:hover { background: var(--fg); color: var(--bg) }
+.btn.solid:hover, .btn.red:hover { background: var(--red); border-color: var(--red); color: #FFFFFF }
+.btn:active { transform: translateY(1px) }
+.on-navy .btn { border-color: var(--navy-fg); color: var(--navy-fg) }
+.on-navy .btn:hover { background: var(--navy-fg); color: var(--navy) }
+.on-navy .btn.red { background: var(--navy-fg); border-color: var(--navy-fg); color: var(--navy) }
+.on-navy .btn.red:hover { background: var(--red); border-color: var(--red); color: #FFFFFF }
+.link { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; border-bottom: 1.5px solid var(--fg); padding-bottom: 2px }
+.link::after { content: ""; width: 12px; height: 2px; background: currentColor; transition: transform .25s var(--ease) }
+.link:hover::after { transform: translateX(4px) }
+
+/* apertura */
+.hero { position: relative; overflow: hidden; background: var(--bg); padding-block: 64px 0 }
+.hero .bgph { position: absolute; inset: 0; background-position: center right; background-size: cover; background-repeat: no-repeat; opacity: .5; pointer-events: none; transform: scale(1.04); animation: ken 18s var(--ease) both }
+@keyframes ken { from { transform: scale(1.08) } to { transform: scale(1.0) } }
+.hero .bgfade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 32%, rgba(255,255,255,.4) 62%, rgba(255,255,255,0) 100%), linear-gradient(180deg, rgba(255,255,255,0) 55%, var(--bg) 100%); pointer-events: none }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero .bgph { opacity: .2; filter: invert(1) } :root:not([data-theme="light"]) .hero .bgfade { background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 32%, rgba(14,14,14,.45) 62%, rgba(14,14,14,0) 100%), linear-gradient(180deg, rgba(14,14,14,0) 55%, var(--bg) 100%) } }
+:root[data-theme="dark"] .hero .bgph { opacity: .2; filter: invert(1) }
+:root[data-theme="dark"] .hero .bgfade { background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 32%, rgba(14,14,14,.45) 62%, rgba(14,14,14,0) 100%), linear-gradient(180deg, rgba(14,14,14,0) 55%, var(--bg) 100%) }
+.hero .wrap { position: relative; z-index: 1 }
+.hero .axcol { position: absolute; top: 0; bottom: 51px; left: max(var(--gut), env(safe-area-inset-left, 0px)); width: 6px; margin-left: -3px; background: var(--fg); transform-origin: bottom; animation: axy 1.1s var(--ease) both }
+.hero .axtip { position: absolute; top: -30px; left: max(var(--gut), env(safe-area-inset-left, 0px)); width: 38px; height: 38px; margin-left: -19px; animation: axin .9s 1.2s both }
+.hero .copy { padding-left: 44px; padding-top: 28px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 30px; max-width: 820px; animation: axin .9s 1.2s both }
+@media (min-width: 760px) { .hero .copy { padding-left: 56px } }
+.hero h1 { font-size: clamp(42px, 6.6vw, 100px); line-height: .96; letter-spacing: -.04em; max-width: 12ch }
+.hero .lead { max-width: 46ch }
+.hero .meta-strip { display: flex; flex-wrap: wrap; gap: 10px 0; padding-left: 44px; padding-bottom: 36px; font-size: 14px; color: var(--fg-2); font-weight: 500 }
+@media (min-width: 760px) { .hero .meta-strip { padding-left: 56px } }
+.hero .meta-strip span { padding: 6px 18px 6px 0; margin-right: 18px; border-right: 1px solid var(--line-2) }
+.hero .meta-strip span:last-child { border: 0 }
+.hero .meta-strip b { color: var(--fg); font-weight: 700; display: block; font-size: 15px }
+.axx { position: relative; height: 6px; width: calc(100vw - var(--axl, 112px)); max-width: none }
+.axx .ln { position: absolute; inset: 0; background: var(--fg); transform-origin: left; animation: axx 1.1s .5s var(--ease) both }
+.axx .dot { position: absolute; left: -12px; top: -9px; width: 24px; height: 24px; border-radius: 50%; background: var(--red); animation: axd .4s 1.5s both }
+.axx .tip { position: absolute; right: 0; top: -16px; width: 38px; height: 38px; animation: axin .9s 1.2s both }
+@keyframes axy { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes axx { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes axd { from { transform: scale(0) } to { transform: scale(1) } }
+@keyframes axin { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+
+/* marchio animato in apertura */
+.anim { display: flex; align-items: baseline; margin-bottom: -8px }
+.anim .la, .anim .lx { display: inline-block; animation: drop .5s var(--ease) both }
+.anim .lx { animation-delay: .15s }
+.anim .nm { overflow: hidden; display: inline-block }
+.anim .nm > .wm { animation: slide .8s .6s var(--ease) both; transform: translateX(-100%); opacity: 0 }
+.anim .dt { transform: scale(0); animation: pop .35s 1.35s var(--ease) both }
+@keyframes drop { from { opacity: 0; transform: translateY(-14px) } to { opacity: 1; transform: none } }
+@keyframes slide { from { transform: translateX(-100%); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes pop { from { transform: scale(0) } to { transform: scale(1) } }
+@media (prefers-reduced-motion: reduce) { .anim .la, .anim .lx, .anim .nm > .wm, .anim .dt { animation: none; transform: none; opacity: 1 } }
+
+/* nastro competenze */
+.ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; background: var(--bg); white-space: nowrap }
+.ticker div { display: inline-flex; gap: 0; padding-block: 14px; animation: tick 48s linear infinite; will-change: transform }
+.ticker span { font-size: 14px; font-weight: 600; letter-spacing: .02em; padding: 0 28px; color: var(--fg-2); position: relative }
+.ticker span::after { content: ""; position: absolute; right: -3px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--red); transform: translateY(-50%) }
+@keyframes tick { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.ticker:hover div { animation-play-state: paused }
+
+/* sezioni */
+section.plain .wrap { padding-block: 112px; display: flex; flex-direction: column; gap: 60px }
+.grey { background: var(--bg-2) }
+.sh { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--fg) }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--fg) }
+h1.big, h2.big { font-size: clamp(36px, 5vw, 76px); letter-spacing: -.04em; line-height: .98; max-width: 14ch }
+.four { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 1px solid var(--line) }
+.four > div { display: flex; flex-direction: column; gap: 12px; padding: 32px 28px 32px 0; border-bottom: 1px solid var(--line); margin-right: 28px; position: relative }
+.four > div::before { content: ""; position: absolute; left: 0; top: -1px; width: 32px; height: 2px; background: var(--fg); transition: width .3s var(--ease) }
+.four > div:hover::before { width: 100%; background: var(--red) }
+.four h3 { font-size: 24px; letter-spacing: -.02em; font-weight: 600; line-height: 1.15 }
+.four p { color: var(--fg-2); font-size: 16px; line-height: 1.55 }
+.note { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; color: var(--fg-2); font-size: 15px }
+.srv { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 64px; padding: 44px 0; border-top: 1px solid var(--line); transition: background .2s }
+.srv:last-child { border-bottom: 1px solid var(--line) }
+.srv:first-child { border-top-color: var(--fg) }
+@media (max-width: 760px) { .srv { grid-template-columns: 1fr; padding: 32px 0 } }
+.srv > div:first-child { display: flex; gap: 20px; align-items: flex-start }
+.srv h3 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.12 }
+.srv p { color: var(--fg-2); max-width: 60ch }
+.srv ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+.srv li { font-size: 13px; font-weight: 500; padding: 6px 11px; border: 1px solid var(--line-2); color: var(--fg-2) }
+.ico { width: 40px; height: 40px; display: block; flex: none; margin-top: 2px }
+.ico path, .ico rect, .ico circle, .ico line { fill: none; stroke: var(--fg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.ico .r { stroke: var(--red) }
+.four > div .ico { margin: 0 0 6px }
+
+/* i cinque assi */
+.assi { background: var(--navy); color: var(--navy-fg) }
+.assi .wrap { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 24px }
+@media (min-width: 760px) { .assi .wrap { grid-template-columns: 160px minmax(0, 1fr); gap: 0 48px } }
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); height: calc(100vh - 72px); max-height: 760px; grid-column: 1; grid-row: 1 / span 7; pointer-events: none }
+.rail .ln { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: var(--navy-fg) }
+.rail .tk { position: absolute; left: 0; height: 4px; width: 28px; background: var(--navy-fg); transition: width .45s var(--ease), background .4s }
+.rail .tk.seen { background: var(--red) }
+.rail .tk.on { width: 120px }
+@media (max-width: 759px) { .rail .tk.on { width: 44px } }
+.rail .mk { position: absolute; left: -9px; top: 80px; width: 24px; height: 24px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 8px rgba(208,16,42,.2); transition: top .35s var(--ease) }
+.assi .intro { grid-column: 2; grid-row: 1; min-height: 300px; display: flex; align-items: flex-end; padding: 96px 0 24px }
+.assi .intro div { display: flex; flex-direction: column; gap: 18px; max-width: 60ch }
+.assi h2 { font-size: clamp(34px, 4.6vw, 68px); letter-spacing: -.035em }
+.assi .intro p { color: var(--navy-fg-2); font-size: 18px }
+.step { grid-column: 2; min-height: 42vh; padding: 28px 0; display: flex; align-items: center; opacity: .25; transition: opacity .5s }
+.step.on { opacity: 1 }
+.step div { display: flex; flex-direction: column; gap: 14px; max-width: 60ch }
+.step h3 { font-size: clamp(44px, 7vw, 104px); line-height: .95; letter-spacing: -.04em; color: var(--navy-fg-2); transition: color .4s }
+.step.on h3 { color: var(--navy-fg) }
+.step p { font-size: clamp(17px, 1.5vw, 20px); color: var(--navy-fg-2) }
+.assi .end { grid-column: 2; grid-row: 7; height: 60px }
+
+/* in numeri + mappa */
+.numeri { background: var(--navy); color: var(--navy-fg); border-top: 1px solid rgba(255,255,255,.14) }
+.numeri .wrap { padding-block: 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px }
+@media (min-width: 980px) { .numeri .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 80px; align-items: center } }
+.numeri .txt { display: flex; flex-direction: column; gap: 44px }
+.numeri h2 { font-size: clamp(34px, 4.6vw, 68px); letter-spacing: -.035em }
+.numeri .intro { color: var(--navy-fg-2); font-size: 18px; max-width: 46ch }
+.counters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px }
+.counters > div { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,.28); padding-top: 18px }
+.counters b { font-size: clamp(38px, 4vw, 60px); line-height: 1; letter-spacing: -.04em; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap }
+.counters b small { font-size: .5em; font-weight: 500; color: var(--navy-fg-2); margin-right: .12em; vertical-align: .3em }
+.counters > div > span { color: var(--navy-fg-2); font-size: 15px; line-height: 1.35 }
+.map { position: relative; width: 100%; max-width: 560px; margin: 0 auto }
+.map svg { width: 100%; height: auto; display: block }
+.map .land { fill: rgba(255,255,255,.07); stroke: rgba(255,255,255,.5); stroke-width: 1.2; stroke-linejoin: round }
+.map .city circle { fill: var(--red) }
+.map .city .ring { fill: none; stroke: var(--red); stroke-width: 1.5; opacity: .6; transform-origin: center; transform-box: fill-box; animation: ring 2.4s ease-out infinite }
+.map .city text { fill: #FFFFFF; font-family: var(--font); font-size: 13px; font-weight: 600 }
+.map .link { stroke: #FFFFFF; stroke-width: 1.2; stroke-dasharray: 4 5; fill: none; opacity: .5 }
+@keyframes ring { from { transform: scale(.6); opacity: .8 } to { transform: scale(2.4); opacity: 0 } }
+
+/* progetti */
+.feat, .proj { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px 32px }
+.feat a, .proj a { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 14px }
+.ph { position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: var(--bg-2); overflow: hidden; background-image: repeating-linear-gradient(135deg, transparent 0 14px, var(--grid) 14px 15px) }
+.ph.wide { aspect-ratio: 16 / 7 }
+.ph::before { content: ""; position: absolute; left: 20px; top: 20px; width: 3px; height: 44px; background: var(--fg); opacity: .45 }
+.ph::after { content: ""; position: absolute; left: 20px; top: 61px; width: 44px; height: 3px; background: var(--fg); opacity: .45 }
+.ph .dot { position: absolute; left: 15px; top: 56px; width: 13px; height: 13px; border-radius: 50%; background: var(--red) }
+.ph em { position: absolute; left: 20px; bottom: 16px; font-style: normal; font-size: 12px; font-weight: 500; color: var(--fg-2); background: var(--bg); padding: 5px 9px }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease) }
+.feat a .ph, .proj a .ph { transition: transform .4s var(--ease) }
+.feat a:hover img, .proj a:hover img { transform: scale(1.04) }
+.feat h3, .proj h3 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; transition: color .2s }
+.feat a:hover h3, .proj a:hover h3 { color: var(--red) }
+.feat span { color: var(--fg-2); font-size: 15px }
+.proj .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--fg-2); font-size: 14px }
+.proj .meta b { font-weight: 600; color: var(--fg) }
+.proj p { color: var(--fg-2); font-size: 16px }
+.proj .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px }
+.proj .tags span { font-size: 12.5px; font-weight: 500; padding: 5px 10px; border: 1px solid var(--line-2); color: var(--fg-2) }
+.scheda .top { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px; align-items: end }
+.scheda .kicker { display: flex; gap: 12px; align-items: center; color: var(--fg-2); font-size: 15px; font-weight: 600 }
+.scheda .kicker::before { content: ""; width: 22px; height: 2px; background: var(--red) }
+.scheda .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px 80px }
+@media (min-width: 900px) { .scheda .body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start } }
+.scheda .txt { display: flex; flex-direction: column; gap: 20px; font-size: 18px; line-height: 1.6; color: var(--fg-2) }
+.scheda .txt h2 { font-size: 30px; color: var(--fg); letter-spacing: -.025em }
+.data { border-top: 1px solid var(--fg); display: flex; flex-direction: column }
+.data div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15.5px }
+.data dt { color: var(--fg-2) } .data dd { font-weight: 500 }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px }
+.pn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--fg); padding-top: 24px }
+.pn a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; font-size: 15px }
+.pn a.prev::before { content: ""; border-right: 7px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent }
+.pn a.next::after { content: ""; border-left: 7px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent }
+
+/* riquadri di rimando */
+.teaser { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border: 1px solid var(--fg) }
+.teaser a { text-decoration: none; display: flex; flex-direction: column; gap: 14px; padding: 36px 28px; color: inherit; min-height: 240px; border-right: 1px solid var(--line); transition: background .25s, color .25s }
+.teaser a:last-child { border-right: 0 }
+@media (max-width: 760px) { .teaser a { border-right: 0; border-bottom: 1px solid var(--line) } .teaser a:last-child { border-bottom: 0 } }
+.teaser a:hover { background: var(--fg); color: var(--bg) }
+.teaser a:hover p { color: inherit }
+.teaser h3 { font-size: 24px; letter-spacing: -.02em; line-height: 1.1 }
+.teaser p { color: var(--fg-2); font-size: 15px; flex: 1 }
+.teaser span { font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 10px }
+.teaser span::after { content: ""; width: 12px; height: 2px; background: currentColor }
+
+/* fasce */
+.cta-band { background: var(--navy); color: #FFFFFF }
+.cta-band .wrap { padding-block: 72px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px }
+.cta-band h2 { font-size: clamp(28px, 3.4vw, 50px); letter-spacing: -.035em; max-width: 22ch }
+.cta-band .btn { border-color: #FFFFFF; color: #FFFFFF }
+.cta-band .btn:hover { background: #FFFFFF; color: var(--navy) }
+.claims { background: var(--bg-2) }
+.claims .wrap { padding-block: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 48px }
+.claims div { display: flex; flex-direction: column; gap: 12px; border-top: 2px solid var(--fg); padding-top: 22px }
+.claims b { font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -.035em; line-height: 1; font-weight: 700 }
+.claims p { color: var(--fg-2); font-size: 16px }
+
+/* in cosa crediamo */
+.manifesto { background: var(--navy); color: var(--navy-fg) }
+.manifesto .wrap { padding-block: 112px; display: flex; flex-direction: column; gap: 64px }
+.manifesto .head { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 64px; align-items: end }
+.manifesto h2 { font-size: clamp(34px, 4.6vw, 68px); letter-spacing: -.035em }
+.manifesto .head p { color: var(--navy-fg-2); font-size: 18px; max-width: 46ch }
+.manifesto ol { display: flex; flex-direction: column }
+.manifesto li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px 24px; padding: 34px 0; border-top: 1px solid rgba(255,255,255,.18); align-items: start }
+.manifesto li:last-child { border-bottom: 1px solid rgba(255,255,255,.18) }
+.manifesto li b { font-size: 14px; font-weight: 600; color: var(--navy-fg-2); padding-top: 10px; font-variant-numeric: tabular-nums }
+.manifesto li h3 { font-size: clamp(26px, 3vw, 40px); letter-spacing: -.03em; line-height: 1.06 }
+.manifesto li p { color: var(--navy-fg-2); font-size: 17px; line-height: 1.55; max-width: 62ch; margin-top: 10px }
+@media (max-width: 600px) { .manifesto li { grid-template-columns: 1fr } .manifesto li b { padding-top: 0 } }
+
+/* contatti e modulo */
+.contact { background: var(--navy); color: var(--navy-fg) }
+.contact .wrap { padding-block: 104px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px 72px; align-items: start }
+@media (min-width: 980px) { .contact .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) } }
+.contact .txt { display: flex; flex-direction: column; gap: 22px }
+.contact .txt h1 { color: var(--navy-fg) }
+.contact p { color: var(--navy-fg-2); max-width: 44ch; font-size: 18px }
+.addr { display: flex; flex-direction: column; gap: 8px; font-size: 18px; margin-top: 6px }
+.addr span { user-select: all }
+form { background: #FFFFFF; color: #0B0B0B; padding: 40px; display: flex; flex-direction: column; gap: 22px }
+@media (max-width: 600px) { form { padding: 24px 18px } }
+.fh { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #5C5C5C; padding-bottom: 10px; border-bottom: 1px solid #E2E2E0 }
+.fh:not(:first-child) { margin-top: 10px }
+.f { display: flex; flex-direction: column; gap: 8px }
+.f2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 24px }
+label { font-size: 14px; font-weight: 600; color: #0B0B0B }
+label em { font-style: normal; font-weight: 400; color: #8A8A8A }
+input, textarea { font: inherit; font-size: 16px; padding: 13px 14px; background: #FFFFFF; color: #0B0B0B; border: 1.5px solid #C9C9C7; border-radius: 0; width: 100%; min-width: 0; transition: border-color .15s, box-shadow .15s }
+input:focus, textarea:focus { outline: none; border-color: #0B0B0B; box-shadow: 0 0 0 3px rgba(11,11,11,.08) }
+input::placeholder, textarea::placeholder { color: #9A9A9A }
+textarea { resize: vertical; min-height: 120px }
+.hint { font-size: 13px; color: #8A8A8A }
+input[type=file] { border-style: dashed; padding: 12px 14px; font-size: 14px; cursor: pointer }
+input[type=file]::file-selector-button { font: inherit; font-size: 14px; font-weight: 600; background: #0B0B0B; color: #FFFFFF; border: 0; padding: 8px 14px; margin-right: 12px; cursor: pointer }
+.chk { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: #5C5C5C; line-height: 1.5; font-weight: 400 }
+.chk input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: #0B0B0B }
+.dd { position: relative }
+.dd-b { font: inherit; font-size: 16px; width: 100%; text-align: left; padding: 13px 44px 13px 14px; background: #FFFFFF; color: #9A9A9A; border: 1.5px solid #C9C9C7; cursor: pointer; position: relative; transition: border-color .15s, box-shadow .15s }
+.dd-b:focus-visible, .dd-b[aria-expanded=true] { outline: none; border-color: #0B0B0B; box-shadow: 0 0 0 3px rgba(11,11,11,.08) }
+.dd-b::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid #0B0B0B; border-bottom: 2px solid #0B0B0B; transform: translateY(-70%) rotate(45deg); transition: transform .15s }
+.dd-b[aria-expanded=true]::after { transform: translateY(-20%) rotate(225deg) }
+.dd-v.set { color: #0B0B0B }
+.dd-l { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 6px 0; background: #FFFFFF; border: 1.5px solid #0B0B0B; box-shadow: 0 12px 32px rgba(0,0,0,.14); max-height: 320px; overflow-y: auto }
+.dd-l li { padding: 11px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: #0B0B0B; border-left: 3px solid transparent }
+.dd-l li b { font-weight: 500 } .dd-l li small { font-size: 12.5px; color: #8A8A8A }
+.dd-l li:hover, .dd-l li:focus { background: #F4F4F3; outline: none; border-left-color: #0B0B0B }
+.dd-l li[aria-selected=true] { border-left-color: var(--red); background: #FAFAFA }
+.ok { background: #F4F4F3; color: #0B0B0B; padding: 16px 18px; font-size: 15px; border-left: 3px solid var(--red) }
+
+/* piè di pagina */
+footer { background: var(--bg); border-top: 1px solid var(--fg) }
+footer .top { padding-block: 64px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 48px; align-items: start }
+footer .top > div:first-child { grid-column: span 2 }
+@media (max-width: 760px) { footer .top > div:first-child { grid-column: span 1 } }
+footer h4 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); margin-bottom: 16px }
+footer li { font-size: 15px; line-height: 2 }
+footer li a { text-decoration: none; color: var(--fg-2); transition: color .2s } footer li a:hover { color: var(--fg) }
+footer .fp { font-size: 15px; color: var(--fg-2); max-width: 36ch; margin-top: 16px }
+footer .bottom { border-top: 1px solid var(--line); padding-block: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: var(--fg-3) }
+footer .big-mark { font-family: var(--font); font-weight: 900; font-size: clamp(56px, 13vw, 200px); line-height: .9; letter-spacing: -.045em; color: var(--fg); padding-block: 24px 0; opacity: .08; user-select: none }
+
+/* telefono */
+@media (max-width: 860px) {
+  .bar { gap: 12px }
+  .burger { display: inline-flex }
+  nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px max(16px, env(safe-area-inset-left, 0px)) 16px; display: none }
+  nav.open { display: flex }
+  nav a { padding: 16px 4px; border-bottom: 1px solid var(--line); font-size: 18px; color: var(--fg) }
+  nav a::after { display: none }
+  nav a.cur { color: var(--red) }
+  nav a.cta { margin: 12px 0 0; padding: 16px; text-align: center; justify-content: center }
+  .btns { flex-direction: column } .btns .btn { justify-content: center }
+  .hero { padding-block: 40px 0 }
+  .hero .copy { padding-left: 32px; padding-bottom: 36px; gap: 22px }
+  .hero .meta-strip { padding-left: 32px; padding-bottom: 28px }
+  .hero .meta-strip span { border: 0; padding: 4px 0; margin-right: 24px }
+  section.plain .wrap { padding-block: 64px; gap: 40px }
+  .four > div { margin-right: 0; padding-right: 0 }
+  .assi .intro { padding: 64px 0 8px; min-height: 0 }
+  .step { min-height: 0; padding: 36px 0 }
+  .step h3 { font-size: clamp(40px, 12vw, 56px) }
+  .rail { max-height: 100vh }
+  .numeri .wrap { padding-block: 64px; gap: 40px }
+  .counters { gap: 24px 20px }
+  .claims .wrap { padding-block: 64px; gap: 28px }
+  .cta-band .wrap { padding-block: 48px } .cta-band .btn { width: 100%; justify-content: center }
+  .note { flex-direction: column; align-items: stretch } .note .btn { justify-content: center }
+  .manifesto .wrap { padding-block: 72px; gap: 40px }
+  .manifesto li { padding: 24px 0 }
+  .contact .wrap { padding-block: 64px }
+  footer .top { padding-block: 48px 32px }
+}
+@media (prefers-reduced-motion: reduce) { .hero .axcol, .hero .axtip, .hero .copy, .axx .ln, .axx .dot, .axx .tip, .hero .bgph, .view.on { animation: none } .step, .step h3, .rail .tk, .rail .mk, .four > div::before { transition: none } .ticker div { animation: none } .map .city .ring { animation: none; opacity: .35 } html { scroll-behavior: auto } }
+</style>
+
+
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#home" aria-label="AXENG, home"><span class="wm" style="font-size:30px">A<i>X</i>ENG<b></b></span><span class="sub">INGEGNERI CIVILI ASSOCIATI</span></a>
+    <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav aria-label="Principale" id="nav">
+      <a href="#home" data-v="home">Home</a>
+      <a href="#progetti" data-v="progetti">Progetti</a>
+      <a href="#servizi" data-v="servizi">Servizi</a>
+      <a href="#societa" data-v="societa">Società</a>
+      <a href="#lavora" data-v="lavora">Lavora con noi</a>
+      <a class="cta" href="#contatti" data-v="contatti">Richiedi preventivo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<main id="v-home" class="view on">
+<section id="inizio" class="hero">
+  <div class="bgph" aria-hidden="true" style="background-image:url(data:image/jpeg;base64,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)"></div>
+  <div class="bgfade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="axcol" aria-hidden="true" style="left: max(var(--gut), env(safe-area-inset-left, 0px))"></div>
+    <svg class="axtip" aria-hidden="true" viewBox="0 0 20 20" style="left: max(var(--gut), env(safe-area-inset-left, 0px))"><path d="M10 0 L0 20 L20 20 Z" fill="currentColor"/></svg>
+    <div class="copy">
+      <div class="anim" id="anim" aria-hidden="true"><span class="wm" style="font-size:clamp(40px,5vw,72px)"><span class="la">A</span><i class="lx">X</i></span><span class="nm"><span class="wm" style="font-size:clamp(40px,5vw,72px)">ENG<b class="dt"></b></span></span></div>
+      <h1>Tutto si può progettare.<br>Basta crederci, e saperlo calcolare.</h1>
+      <p>Siamo ingegneri civili associati. Progettiamo e verifichiamo strutture in cemento armato, acciaio e legno, seguiamo le pratiche e stiamo in cantiere fino al collaudo. Lavoriamo da quattro città sullo stesso progetto, con un unico responsabile che risponde al cliente.</p>
+      <div class="btns">
+        <a class="btn red" href="#contatti">Richiedi un preventivo gratuito</a>
+        <a class="btn" href="#progetti">Guarda cosa abbiamo costruito</a>
+      </div>
+    </div>
+    <div class="meta-strip">
+      <span><b>Risposta in 2 giorni</b> lavorativi</span>
+      <span><b>Preventivo scritto</b> prima di iniziare</span>
+      <span><b>Un responsabile</b> per tutto il lavoro</span>
+      <span><b>Torino, Milano, Cosenza, Crotone</b> e dove serve</span>
+    </div>
+    <div class="axx" aria-hidden="true">
+      <div class="ln"></div>
+      <div class="dot"></div>
+      <svg class="tip" viewBox="0 0 20 20"><path d="M0 0 L20 10 L0 20 Z" fill="currentColor"/></svg>
+    </div>
+    <div style="height:48px"></div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div><span>Cemento armato</span><span>Acciaio</span><span>Legno</span><span>Adeguamento sismico</span><span>Vulnerabilità</span><span>Nuove costruzioni</span><span>Ristrutturazioni</span><span>Strutture industriali</span><span>Direzione lavori</span><span>Collaudi</span><span>Pratiche edilizie</span><span>NTC 2018</span><span>Eurocodici</span><span>Cemento armato</span><span>Acciaio</span><span>Legno</span><span>Adeguamento sismico</span><span>Vulnerabilità</span><span>Nuove costruzioni</span><span>Ristrutturazioni</span><span>Strutture industriali</span><span>Direzione lavori</span><span>Collaudi</span><span>Pratiche edilizie</span><span>NTC 2018</span><span>Eurocodici</span></div></div>
+
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="big">Come lavoriamo con i clienti</h2>
+      <p class="lead">Abbiamo lavorato in società grandi e in studi piccoli, e abbiamo visto cosa funziona e cosa no in entrambi. Queste quattro regole le applichiamo a ogni incarico, anche al più piccolo.</p>
+    </div>
+    <div class="four">
+      <div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="10" width="32" height="26"/><line x1="6" y1="18" x2="38" y2="18"/><line x1="12" y1="26" x2="24" y2="26"/><line class="r" x1="28" y1="26" x2="32" y2="26"/><line x1="12" y1="31" x2="20" y2="31"/></svg><h3>Il prezzo lo sai prima</h3><p>Il preventivo è scritto, voce per voce, e lo firmiamo prima di aprire il file di calcolo. Se in corso d'opera salta fuori qualcosa che non era prevedibile, ti chiamiamo prima di procedere.</p></div>
+      <div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 24 l8 8 l12 -14"/><path class="r" d="M18 24 l8 8 l12 -14"/></svg><h3>Due ingegneri su ogni calcolo</h3><p>Chi progetta non è mai l'unico a guardare i numeri. Prima della consegna un secondo ingegnere rifà le verifiche principali e firma la revisione.</p></div>
+      <div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="15" r="7"/><path d="M8 38 c0 -8 6 -13 14 -13 s14 5 14 13"/><circle class="r" cx="34" cy="10" r="4"/></svg><h3>Parli sempre con la stessa persona</h3><p>L'ingegnere che ti fa il preventivo è quello che poi viene in cantiere e che ti risponde al telefono. Non passi da un ufficio all'altro.</p></div>
+      <div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="9" width="32" height="29"/><line x1="6" y1="17" x2="38" y2="17"/><line x1="14" y1="5" x2="14" y2="12"/><line x1="30" y1="5" x2="30" y2="12"/><path class="r" d="M14 28 l5 5 l10 -10"/></svg><h3>Le date sono nel contratto</h3><p>Le scadenze di consegna le scriviamo nel preventivo insieme al prezzo. Un deposito al Genio Civile o una SCIA hanno una data, e quella data la teniamo noi.</p></div>
+    </div>
+    <div class="note">
+      <a class="btn solid" href="#contatti">Parla con un ingegnere</a>
+      <span>Prima chiacchierata gratuita, di solito entro due giorni lavorativi.</span>
+    </div>
+  </div>
+</section>
+
+<section id="assi" class="assi on-navy">
+  <div class="wrap">
+    <div class="rail" aria-hidden="true">
+      <div class="ln"></div>
+      <div class="tk" style="top: calc(80px + (100% - 160px) * .10 - 2px)"></div>
+      <div class="tk" style="top: calc(80px + (100% - 160px) * .30 - 2px)"></div>
+      <div class="tk" style="top: calc(80px + (100% - 160px) * .50 - 2px)"></div>
+      <div class="tk" style="top: calc(80px + (100% - 160px) * .70 - 2px)"></div>
+      <div class="tk" style="top: calc(80px + (100% - 160px) * .90 - 2px)"></div>
+      <div class="mk" id="mk"></div>
+    </div>
+    <div class="intro" style="grid-row:1">
+      <div>
+        <h2>Cinque assi, un sistema di riferimento</h2>
+        <p>Ogni modello di calcolo parte da un sistema di riferimento. Il nostro ha cinque assi, e sono gli stessi per chi lavora da Torino e per chi lavora da Crotone. Scorri per leggerli.</p>
+      </div>
+    </div>
+    <div class="step" style="grid-row:2"><div><h3>Sicurezza</h3><p>Una struttura deve reggere e proteggere chi ci sta dentro. Se un cliente ci chiede di tirare sui coefficienti, la risposta è no, anche a costo di perdere il lavoro.</p></div></div>
+    <div class="step" style="grid-row:3"><div><h3>BIM</h3><p>Un modello solo per ogni progetto, condiviso in cloud. Chi apre il file vede sempre l'ultima versione, da qualunque città stia lavorando.</p></div></div>
+    <div class="step" style="grid-row:4"><div><h3>Fiducia</h3><p>Tra noi ci fidiamo senza bisogno di controllare l'orario di nessuno. Con i clienti vale l'opposto: diciamo tutto, anche quando una verifica va male.</p></div></div>
+    <div class="step" style="grid-row:5"><div><h3>Condivisione</h3><p>Fogli di calcolo, dettagli costruttivi, errori già fatti: dentro la società girano tutti. Chi ha risolto un problema una volta lo spiega agli altri.</p></div></div>
+    <div class="step" style="grid-row:6"><div><h3>Crescita</h3><p>Chi entra giovane impara sui progetti veri, affiancato. Più diventiamo bravi, più grandi sono i lavori che possiamo prendere. Vale per le persone e per la società.</p></div></div>
+    <div class="end"></div>
+  </div>
+</section>
+
+<section id="numeri" class="numeri on-navy">
+  <div class="wrap">
+    <div class="txt">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2>AXENG. in numeri</h2>
+        <p class="intro">Siamo partiti nel 2024. Oggi lavoriamo da Torino, Milano, Cosenza e Crotone, e seguiamo cantieri in Piemonte, Lombardia e Calabria.</p>
+      </div>
+      <div class="counters" id="counters">
+        <div><b><small>+</small><span class="n" data-to="12">0</span></b><span>progetti seguiti</span></div>
+        <div><b><small>+</small><span class="n" data-to="8500">0</span></b><span>metri quadrati progettati</span></div>
+        <div><b><span class="n" data-to="4">0</span></b><span>città da cui lavoriamo</span></div>
+        <div><b><span class="n" data-to="3">0</span></b><span>regioni</span></div>
+      </div>
+    </div>
+    <div class="map">
+      <svg id="italy" viewBox="0 0 520 560" role="img" aria-label="Mappa d'Italia con le città da cui lavorano i professionisti di AXENG: Torino, Milano, Cosenza e Crotone"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="big">Progetti in evidenza</h2>
+      <p class="lead">Qualche lavoro recente: una scuola da adeguare, case da ristrutturare, carpenterie per l'industria. Le schede le stiamo completando con foto e tavole.</p>
+    </div>
+    <div class="feat" data-feat></div>
+    <div><a class="btn" href="#progetti">Vedi tutti i progetti</a></div>
+  </div>
+</section>
+
+<section class="plain grey">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="big">Cosa succede quando ci scrivi</h2>
+      <p class="lead">Il percorso è sempre questo, che si tratti di una scala o di un capannone.</p>
+    </div>
+    <div class="four" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))">
+      <div><h3>1. Ci racconti cosa vuoi fare</h3><p>Bastano due righe dal modulo, con una planimetria o una foto se le hai. Se serve, ti richiamiamo per capire meglio.</p></div>
+      <div><h3>2. Ti mandiamo il preventivo</h3><p>Di solito entro due giorni lavorativi. Dentro ci sono le prestazioni una per una, il prezzo, i tempi e cosa ci serve da te per partire.</p></div>
+      <div><h3>3. Si parte</h3><p>Calcolo, elaborati, pratiche, cantiere, collaudo. Ti aggiorniamo a ogni passaggio e puoi chiamare il tuo responsabile quando vuoi.</p></div>
+    </div>
+    <div class="note">
+      <a class="btn red" href="#contatti">Inizia dal primo passo</a>
+      <span>Risponde uno degli ingegneri, non una segreteria.</span>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="wrap">
+    <div class="sh"><h2 class="big">Scopri AXENG.</h2></div>
+    <div class="teaser">
+      <a href="#progetti"><h3>Progetti</h3><p>I lavori che abbiamo seguito finora, con dati, tavole e foto man mano che le carichiamo.</p><span>Vedi i progetti</span></a>
+      <a href="#servizi"><h3>Servizi</h3><p>Progettazione, sismica, strutture metalliche, direzione lavori e pratiche. Cosa facciamo e cosa no.</p><span>Vedi i servizi</span></a>
+      <a href="#societa"><h3>La società</h3><p>Chi siamo, perché non abbiamo una sede e come ci organizziamo a distanza.</p><span>Leggi</span></a>
+      <a href="#lavora"><h3>Lavora con noi</h3><p>Cerchiamo ingegneri, architetti e geometri che vogliano lavorare così. Da qualsiasi città.</p><span>Candidati</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Hai un edificio da progettare, verificare o adeguare? Scrivici, la prima valutazione non costa nulla.</h2>
+    <a class="btn" href="#contatti">Richiedi il preventivo</a>
+  </div>
+</section>
+</main>
+
+<!-- PROGETTI -->
+<main id="v-progetti" class="view">
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h1 class="big">Progetti</h1>
+      <p class="lead">I lavori seguiti dagli ingegneri di AXENG., in proprio o in raggruppamento con altri studi. Edilizia residenziale, scolastica e industriale.</p>
+    </div>
+    <div class="proj" data-proj></div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Hai un lavoro simile per le mani? Raccontacelo.</h2>
+    <a class="btn" href="#contatti">Richiedi il preventivo</a>
+  </div>
+</section>
+</main>
+
+<!-- SCHEDA PROGETTO -->
+<main id="v-progetto" class="view">
+<section class="plain scheda">
+  <div class="wrap">
+    <div class="top">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p class="kicker" id="s-kicker"></p>
+        <h1 class="big" id="s-title" style="max-width:16ch"></h1>
+      </div>
+      <p class="lead" id="s-sub"></p>
+    </div>
+    <div class="ph wide" id="s-hero"><span class="dot"></span><em>Foto principale in arrivo</em></div>
+    <div class="body">
+      <div class="txt" id="s-body"></div>
+      <dl class="data" id="s-data"></dl>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 style="font-size:30px">Immagini</h2>
+      <div class="gallery">
+        <div class="ph"><span class="dot"></span><em>Tavola o render</em></div>
+        <div class="ph"><span class="dot"></span><em>Cantiere</em></div>
+        <div class="ph"><span class="dot"></span><em>Dettaglio</em></div>
+      </div>
+    </div>
+    <div class="pn">
+      <a class="prev" id="s-prev" href="#progetti">Progetto precedente</a>
+      <a href="#progetti">Tutti i progetti</a>
+      <a class="next" id="s-next" href="#progetti">Progetto successivo</a>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Hai un edificio simile? Ti diciamo cosa serve e quanto costa.</h2>
+    <a class="btn" href="#contatti">Richiedi il preventivo</a>
+  </div>
+</section>
+</main>
+
+<!-- SERVIZI -->
+<main id="v-servizi" class="view">
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h1 class="big">Servizi</h1>
+      <p class="lead">Ci occupiamo di strutture, dal calcolo alla fine lavori. Non facciamo progettazione architettonica né impianti, ma lavoriamo ogni giorno con chi li fa.</p>
+    </div>
+    <div>
+      <div class="srv"><div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 8 h28 M8 36 h28 M14 8 v28 M30 8 v28 M14 22 h16"/></svg><h3>Progettazione strutturale</h3></div><div><p>Nuove costruzioni in cemento armato, acciaio e legno. Calcoli, relazioni ed elaborati esecutivi pronti per il deposito.</p><ul><li>NTC 2018</li><li>Eurocodici</li><li>Deposito al Genio Civile</li></ul></div></div>
+      <div class="srv"><div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 30 l6 -10 l6 14 l6 -20 l6 16 l6 -8 l4 4"/><path class="r" d="M8 38 h28"/></svg><h3>Sismica e costruito esistente</h3></div><div><p>Valutazione della vulnerabilità, miglioramento e adeguamento sismico di scuole, edifici pubblici, residenziale e industriale.</p><ul><li>Vulnerabilità sismica</li><li>Adeguamento</li><li>Miglioramento</li></ul></div></div>
+      <div class="srv"><div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 l14 8 v16 l-14 8 l-14 -8 v-16 z M22 22 l14 -8 M22 22 l-14 -8 M22 22 v16"/></svg><h3>Modello BIM e coordinamento</h3></div><div><p>Struttura, architettura e impianti in un modello unico. Verifica delle interferenze prima del cantiere e scambio con tutti i tecnici coinvolti.</p><ul><li>IFC</li><li>Verifica interferenze</li><li>Modello federato</li></ul></div></div>
+      <div class="srv"><div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 36 l10 -24 h12 l10 24 M16 12 l20 24 M26 12 l-20 24"/><path class="r" d="M4 36 h36"/></svg><h3>Strutture metalliche per l'industria</h3></div><div><p>Carpenterie, passerelle, strutture di accesso e di servizio per impianti e serbatoi, con disegni di officina pronti per la produzione.</p><ul><li>Carpenteria</li><li>Disegni di officina</li><li>Impianti</li></ul></div></div>
+      <div class="srv"><div><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 30 c0 -10 6 -18 14 -18 s14 8 14 18"/><path d="M4 30 h36 M22 12 v-4"/><path class="r" d="M18 34 h8"/></svg><h3>Direzione lavori e pratiche</h3></div><div><p>Assistenza in cantiere, varianti, depositi strutturali e fine lavori. Un solo interlocutore dall'inizio alla fine.</p><ul><li>SCIA e varianti</li><li>Direzione lavori</li><li>Fine lavori e collaudo</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Non sai bene cosa ti serve? Scrivici cosa hai in mano e ti diciamo noi da dove partire.</h2>
+    <a class="btn" href="#contatti">Parla con un ingegnere</a>
+  </div>
+</section>
+</main>
+
+<!-- SOCIETÀ -->
+<main id="v-societa" class="view">
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h1 class="big">Nata dalla passione per le strutture</h1>
+      <p class="lead">AXENG. è nata nel 2024 da un gruppo di ingegneri civili che si erano conosciuti tra università e primi lavori. Volevamo lavorare insieme senza dover vivere nella stessa città, con il metodo che avevamo visto nelle società grandi e la libertà di decidere da soli quali lavori prendere. Da lì è venuto tutto il resto: niente sede, un modello condiviso, regole scritte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain grey">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="big">Come siamo organizzati</h2>
+      <p class="lead">Ognuno lavora dalla propria città. I progetti stanno in cloud, le riunioni si fanno in videochiamata, i sopralluoghi li fa chi è più vicino. Le regole sono poche e le abbiamo scritte.</p>
+    </div>
+    <div class="four">
+      <div><h3>Quattro città, nessun ufficio</h3><p>Torino, Milano, Cosenza e Crotone. Il cliente parla con l'ingegnere più vicino, ma sul progetto lavora chi ha le competenze giuste, ovunque sia.</p></div>
+      <div><h3>Un file solo per progetto</h3><p>Il modello sta in cloud e ci lavoriamo tutti lì. Non ci mandiamo versioni per email e non capita più di calcolare su un disegno vecchio.</p></div>
+      <div><h3>Revisione obbligatoria</h3><p>Prima della consegna un secondo ingegnere controlla ipotesi, carichi e verifiche principali. Lo facciamo anche quando siamo di fretta, perché è lì che servono di più.</p></div>
+      <div><h3>Un responsabile per lavoro</h3><p>Ogni incarico ha un ingegnere che ne risponde dall'inizio alla fine, verso il cliente e verso gli altri soci.</p></div>
+      <div><h3>Preventivi dettagliati</h3><p>Prestazioni, prezzo e tempi, voce per voce. Se qualcosa cambia strada facendo, lo diciamo prima di andare avanti.</p></div>
+      <div><h3>Soci, non dipendenti</h3><p>Chi lavora con noi entra nella società, partecipa alle decisioni e ai risultati. Le regole su ruoli e compensi sono scritte e uguali per tutti.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="big">I cinque assi</h2>
+      <p class="lead">Li abbiamo scelti quando eravamo in tre e sono rimasti gli stessi. Chi entra li accetta, e li usiamo davvero quando dobbiamo decidere qualcosa.</p>
+    </div>
+    <div class="four">
+      <div><h3>Sicurezza</h3><p>La struttura deve reggere. Su questo non trattiamo con nessuno.</p></div>
+      <div><h3>BIM</h3><p>Un modello solo per progetto, in cloud, sempre aggiornato.</p></div>
+      <div><h3>Fiducia</h3><p>Tra noi ci fidiamo senza bisogno di controllare l'orario di nessuno. Con i clienti vale l'opposto: diciamo tutto, anche quando una verifica va male.</p></div>
+      <div><h3>Condivisione</h3><p>Fogli di calcolo, dettagli costruttivi, errori già fatti: dentro la società girano tutti. Chi ha risolto un problema una volta lo spiega agli altri.</p></div>
+      <div><h3>Crescita</h3><p>Chi entra impara, chi sa insegna, i lavori diventano più grandi.</p></div>
+    </div>
+    <div><a class="btn" href="#home">Vedili scorrere nella home</a></div>
+  </div>
+</section>
+
+<section class="manifesto on-navy" id="manifesto">
+  <div class="wrap">
+    <div class="head">
+      <h2>In cosa crediamo</h2>
+      <p>Cinque frasi che ci siamo scritti prima di aprire la partita IVA della società. Le rileggiamo quando c'è da prendere una decisione scomoda.</p>
+    </div>
+    <ol>
+      <li><b>I</b><div><h3>Tutto si può progettare. Basta crederci, e saperlo calcolare.</h3><p>Quasi sempre "non si può fare" vuol dire che nessuno si è messo a fare i conti. Noi i conti li facciamo, e poi decidiamo.</p></div></li>
+      <li><b>II</b><div><h3>La sicurezza non si negozia.</h3><p>Nessun risparmio e nessuna scadenza valgono una struttura che non regge. Se serve, perdiamo il lavoro.</p></div></li>
+      <li><b>III</b><div><h3>Diciamo le cose come stanno.</h3><p>Quanto costa, quanto ci vuole e cosa può andare storto lo diciamo subito, al cliente e tra di noi. Anche quando sarebbe più comodo tacere.</p></div></li>
+      <li><b>IV</b><div><h3>Quello che sappiamo lo condividiamo.</h3><p>Se uno di noi trova un modo migliore di fare una cosa, lo spiega agli altri. Nella società non ci sono fogli di calcolo privati.</p></div></li>
+      <li><b>V</b><div><h3>Cresciamo con chi cresce con noi.</h3><p>La società cresce se crescono le persone. Chi entra viene affiancato sui progetti veri, e chi ha esperienza la passa.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="big">Chi c'è dietro</h2>
+      <p class="lead">Siamo ingegneri civili iscritti ai rispettivi Ordini. Ogni progetto è firmato dal professionista che lo segue; la società mette metodo, revisione e continuità. A sostenere l'avvio ci sono anche alcuni investitori privati che hanno creduto nel modello.</p>
+    </div>
+    <div class="four">
+      <div><h3>I soci</h3><p>[Nome e cognome], ingegnere civile, Ordine degli Ingegneri di [provincia] n. [numero]. [Ruolo nella società.]</p><p>[Aggiungi qui gli altri soci, uno per riga.]</p></div>
+      <div><h3>Gli investitori</h3><p>Alcuni investitori privati hanno finanziato l'avvio della società e ne seguono la crescita. Non intervengono sui progetti: quelli restano in mano agli ingegneri. [Inserisci nomi o descrizione, se si possono pubblicare.]</p></div>
+      <div><h3>Dove siamo</h3><p>Torino, Milano, Cosenza e Crotone. Per i sopralluoghi ci spostiamo dove serve, in tutta Italia.</p></div>
+      <div><h3>Dati societari</h3><p>AXENG. Ingegneri civili associati. P.IVA [PARTITA IVA]. Sede legale: [INDIRIZZO]. Costituita nel 2024.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="claims">
+  <div class="wrap">
+    <div><b>Un responsabile.</b><p>Chi ti fa il preventivo è lo stesso che viene in cantiere.</p></div>
+    <div><b>Un modello.</b><p>Un file solo per progetto, in cloud, sempre aggiornato.</p></div>
+    <div><b>Un preventivo.</b><p>Prezzo, tempi e rischi scritti prima di cominciare.</p></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Ti piacerebbe lavorare così? Scrivici due righe su di te.</h2>
+    <a class="btn" href="#lavora">Candidati ora</a>
+  </div>
+</section>
+</main>
+
+<!-- LAVORA CON NOI -->
+<main id="v-lavora" class="view">
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h1 class="big">Chi entra ne fa parte</h1>
+      <p class="lead">In AXENG. non ci sono dipendenti: chi lavora con noi diventa socio. Cerchiamo ingegneri, architetti e geometri che sappiano lavorare da soli e abbiano voglia di farlo insieme ad altri.</p>
+    </div>
+    <div class="four">
+      <div><h3>Da dove vuoi</h3><p>Ti serve un computer decente, una connessione e la voglia di tenere il modello in ordine. Orari e posto li decidi tu.</p></div>
+      <div><h3>Socio, non collaboratore</h3><p>Partecipi alle decisioni e ai risultati. Ruoli, responsabilità e compensi sono scritti in un regolamento che leggi prima di entrare.</p></div>
+      <div><h3>Lavori tuoi e lavori della società</h3><p>Gli incarichi che arrivano alla società vanno a chi ha le competenze giuste. Se un lavoro lo porti tu, lo segui tu e la società ti dà revisione e supporto.</p></div>
+      <div><h3>Ingegneri, architetti, geometri</h3><p>Serve l'abilitazione per quello che firmi. Non guardiamo l'età né la lunghezza del curriculum: guardiamo come lavori.</p></div>
+    </div>
+    <div class="note">
+      <a class="btn red" href="#contatti">Candidati ora</a>
+      <span>Rispondiamo a tutti, anche quando la risposta è "adesso no".</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- CONTATTI -->
+<main id="v-contatti" class="view">
+<section id="contatti" class="contact on-navy">
+  <div class="wrap">
+    <div class="txt">
+      <h1 class="big">Richiedi un preventivo gratuito<span style="color:#D0102A">.</span></h1>
+      <p>Compila il modulo con quello che sai: dove si trova l'edificio, di cosa si tratta, a che punto sei. Ti rispondiamo di solito entro due giorni lavorativi con una prima valutazione. Se invece vuoi lavorare con noi, usa lo stesso modulo e raccontaci cosa fai.</p>
+      <div class="addr">
+        <span>[EMAIL]</span>
+        <span>[TELEFONO]</span>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <p class="fh">Dati del richiedente</p>
+      <div class="f2">
+        <div class="f"><label for="nome">Nome e cognome</label><input id="nome" name="nome" type="text" autocomplete="name"></div>
+        <div class="f"><label for="ente">Soggetto richiedente</label>
+          <div class="dd" data-dd><button type="button" class="dd-b" id="ente" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v" data-ph="Seleziona">Seleziona</span></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="Privato"><b>Privato</b><small>Proprietario o acquirente di un immobile</small></li><li role="option" data-v="Impresa di costruzioni"><b>Impresa di costruzioni</b></li><li role="option" data-v="Studio tecnico o professionista"><b>Studio tecnico o professionista</b><small>Architetto, geometra, ingegnere</small></li><li role="option" data-v="Ente pubblico"><b>Ente pubblico</b><small>Comune, scuola, azienda sanitaria</small></li><li role="option" data-v="Amministratore di condominio"><b>Amministratore di condominio</b></li><li role="option" data-v="Azienda o industria"><b>Azienda o industria</b><small>Impianti, capannoni, strutture di servizio</small></li><li role="option" data-v="Altro"><b>Altro</b></li></ul><input type="hidden" name="ente" id="ente-v"></div></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="email">Indirizzo email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="tel">Telefono <em>facoltativo</em></label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <p class="fh">Oggetto della richiesta</p>
+      <div class="f2">
+        <div class="f"><label for="tipo">Tipo di intervento</label>
+          <div class="dd" data-dd><button type="button" class="dd-b" id="tipo" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v" data-ph="Seleziona">Seleziona</span></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="Nuova costruzione"><b>Nuova costruzione</b><small>Progetto strutturale completo</small></li><li role="option" data-v="Ristrutturazione con opere strutturali"><b>Ristrutturazione con opere strutturali</b><small>Aperture, rinforzi, sopraelevazioni</small></li><li role="option" data-v="Adeguamento o miglioramento sismico"><b>Adeguamento o miglioramento sismico</b></li><li role="option" data-v="Verifica di vulnerabilità sismica"><b>Verifica di vulnerabilità sismica</b><small>Edificio esistente, pubblico o privato</small></li><li role="option" data-v="Struttura metallica industriale"><b>Struttura metallica industriale</b><small>Carpenterie, passerelle, accessi</small></li><li role="option" data-v="Direzione lavori o collaudo"><b>Direzione lavori o collaudo</b></li><li role="option" data-v="Pratiche edilizie"><b>Pratiche edilizie</b><small>SCIA, deposito strutturale, fine lavori</small></li><li role="option" data-v="Consulenza o parere tecnico"><b>Consulenza o parere tecnico</b></li><li role="option" data-v="Candidatura per entrare in AXENG"><b>Candidatura per entrare in AXENG.</b></li><li role="option" data-v="Altro"><b>Altro</b></li></ul><input type="hidden" name="tipo" id="tipo-v"></div></div>
+        <div class="f"><label for="edificio">Destinazione dell'edificio <em>facoltativo</em></label>
+          <div class="dd" data-dd><button type="button" class="dd-b" id="edificio" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v" data-ph="Seleziona">Seleziona</span></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="Residenziale"><b>Residenziale</b></li><li role="option" data-v="Scolastico o pubblico"><b>Scolastico o pubblico</b></li><li role="option" data-v="Industriale o capannone"><b>Industriale o capannone</b></li><li role="option" data-v="Commerciale o uffici"><b>Commerciale o uffici</b></li><li role="option" data-v="Agricolo"><b>Agricolo</b></li><li role="option" data-v="Infrastruttura o opera d'arte"><b>Infrastruttura o opera d'arte</b><small>Ponti, muri, opere di sostegno</small></li><li role="option" data-v="Da definire"><b>Da definire</b></li></ul><input type="hidden" name="edificio" id="edificio-v"></div></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="fase">Stato di avanzamento <em>facoltativo</em></label>
+          <div class="dd" data-dd><button type="button" class="dd-b" id="fase" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v" data-ph="Seleziona">Seleziona</span></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="Idea preliminare"><b>Idea preliminare</b><small>Nessun elaborato disponibile</small></li><li role="option" data-v="Progetto architettonico disponibile"><b>Progetto architettonico disponibile</b></li><li role="option" data-v="Occorre il progetto strutturale"><b>Occorre il progetto strutturale</b></li><li role="option" data-v="Cantiere in corso"><b>Cantiere in corso</b></li><li role="option" data-v="Lavori conclusi"><b>Lavori conclusi</b><small>Occorrono pratiche o collaudo</small></li></ul><input type="hidden" name="fase" id="fase-v"></div></div>
+        <div class="f"><label for="dove">Ubicazione <em>facoltativo</em></label><input id="dove" name="dove" type="text" placeholder="Comune e provincia"></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="mq">Superficie indicativa <em>facoltativo</em></label>
+          <div class="dd" data-dd><button type="button" class="dd-b" id="mq" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v" data-ph="Seleziona">Seleziona</span></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="Fino a 100 m²"><b>Fino a 100 m²</b></li><li role="option" data-v="Da 100 a 300 m²"><b>Da 100 a 300 m²</b></li><li role="option" data-v="Da 300 a 1.000 m²"><b>Da 300 a 1.000 m²</b></li><li role="option" data-v="Oltre 1.000 m²"><b>Oltre 1.000 m²</b></li><li role="option" data-v="Non determinata"><b>Non determinata</b></li></ul><input type="hidden" name="mq" id="mq-v"></div></div>
+        <div class="f"><label for="quando">Tempistica prevista <em>facoltativo</em></label>
+          <div class="dd" data-dd><button type="button" class="dd-b" id="quando" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v" data-ph="Seleziona">Seleziona</span></button><ul class="dd-l" role="listbox" hidden><li role="option" data-v="Immediata"><b>Immediata</b></li><li role="option" data-v="Entro 3 mesi"><b>Entro 3 mesi</b></li><li role="option" data-v="Entro 12 mesi"><b>Entro 12 mesi</b></li><li role="option" data-v="In fase di valutazione"><b>In fase di valutazione</b></li></ul><input type="hidden" name="quando" id="quando-v"></div></div>
+      </div>
+      <div class="f"><label for="msg">Descrizione sintetica</label><textarea id="msg" name="msg" rows="4" placeholder="Stato attuale, intervento desiderato, eventuali vincoli o scadenze."></textarea></div>
+      <div class="f"><label for="file">Documentazione <em>facoltativo</em></label><input id="file" name="file" type="file" multiple accept=".pdf,.dwg,.jpg,.jpeg,.png,.heic"><span class="hint">Planimetrie, fotografie, relazioni. PDF, DWG o immagini.</span></div>
+      <label class="chk"><input id="priv" name="priv" type="checkbox"> <span>Dichiaro di aver preso visione dell'informativa sul trattamento dei dati personali e autorizzo AXENG. a utilizzarli per rispondere alla presente richiesta.</span></label>
+      <div><button class="btn red" type="submit" id="send">Invia la richiesta</button></div>
+      <div class="ok" id="ok" hidden></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap top">
+    <div><a class="mark" href="#home" aria-label="AXENG"><span class="wm" style="font-size:26px">A<i>X</i>ENG<b></b></span></a><p class="fp">Ingegneri civili associati. Strutture sicure, un solo referente, ogni calcolo controllato due volte.</p></div>
+    <div><h4>Sito</h4><ul><li><a href="#home">Home</a></li><li><a href="#progetti">Progetti</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#societa">Società</a></li><li><a href="#lavora">Lavora con noi</a></li></ul></div>
+    <div><h4>Servizi</h4><ul><li><a href="#servizi">Progettazione strutturale</a></li><li><a href="#servizi">Sismica ed esistente</a></li><li><a href="#servizi">Strutture metalliche</a></li><li><a href="#servizi">Direzione lavori</a></li></ul></div>
+    <div><h4>Contatti</h4><ul><li>[EMAIL]</li><li>[TELEFONO]</li><li>Torino · Milano · Cosenza · Crotone</li><li><a href="#contatti">Richiedi un preventivo</a></li></ul></div>
+  </div>
+  <div class="wrap"><div class="big-mark" aria-hidden="true">AXENG.</div></div>
+  <div class="wrap bottom"><span>© 2024–2026 AXENG. Ingegneri civili associati · P.IVA [PARTITA IVA]</span><span>Ing. [NOME E COGNOME], Ordine degli Ingegneri di [PROVINCIA] n. [NUMERO] · <a href="#contatti" style="color:inherit">Privacy</a></span></div>
+</footer>
+
+<script>
+(function () {
+  /* ---------- pagine ---------- */
+  var views = ['home', 'progetti', 'progetto', 'servizi', 'societa', 'lavora', 'contatti'];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  function show() {
+    var h = (location.hash || '#home').replace('#', '');
+    var nav = h;
+    if (h.indexOf('progetto-') === 0) { if (fillScheda(h.replace('progetto-', ''))) { h = 'progetto'; nav = 'progetti'; } else { h = 'progetti'; nav = 'progetti'; } }
+    if (views.indexOf(h) === -1) { h = 'home'; nav = 'home'; }
+    views.forEach(function (v) { document.getElementById('v-' + v).classList.toggle('on', v === h); });
+    navLinks.forEach(function (a) { a.classList.toggle('cur', a.getAttribute('data-v') === nav); });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    counted = false;
+    onScroll();
+  }
+  window.addEventListener('hashchange', show);
+  var burger = document.getElementById('burger'), navEl = document.getElementById('nav');
+  burger.addEventListener('click', function () { var open = navEl.classList.toggle('open'); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); burger.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu'); });
+  navEl.addEventListener('click', function (e) { if (e.target.tagName === 'A') { navEl.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+  /* i pulsanti funzionano anche se il contenitore intercetta i link: gestiamo il clic noi */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var target = a.getAttribute('href');
+    if (location.hash === target) { show(); } else { try { location.hash = target; } catch (err) { history.replaceState(null, '', target); show(); } }
+  });
+
+  /* ---------- progetti: dati delle schede (aggiungi qui i prossimi) ---------- */
+  var projects = [
+    { id: 'rende', kicker: 'Edilizia scolastica · Adeguamento sismico', t: 'Scuola primaria, Rende (CS)', sub: 'Adeguamento sismico di un edificio scolastico, nell\'ambito del potenziamento delle infrastrutture per l\'istruzione.',
+      body: ['[Descrivi l\'edificio: anni di costruzione, struttura esistente, numero di piani, superficie.]', '[Descrivi l\'intervento: cosa è stato verificato, quale soluzione di adeguamento è stata scelta e perché.]', '[Descrivi il risultato: livello di sicurezza raggiunto, tempi, cosa ha imparato il team.]'],
+      data: { Luogo: 'Rende (CS)', Anno: '[ANNO]', Committente: 'Ente pubblico', Ruolo: 'Progettazione strutturale, in RTP', Intervento: 'Adeguamento sismico', Superficie: '[m²]', Stato: '[In corso / Concluso]' },
+      tags: ['Pubblico', 'Sismica', 'In RTP'] },
+    { id: 'bergamo', kicker: 'Residenziale · Ristrutturazione', t: 'Fabbricato residenziale, provincia di Bergamo', sub: 'Ristrutturazione con intervento strutturale su più piani. Pratiche edilizie, varianti e direzione lavori.',
+      body: ['[Descrivi l\'edificio: tipologia, epoca, struttura, piani interessati.]', '[Descrivi l\'intervento: opere strutturali, pratiche presentate, varianti in corso d\'opera.]', '[Descrivi il risultato e il rapporto con committente e impresa.]'],
+      data: { Luogo: 'Provincia di Bergamo', Anno: '[ANNO]', Committente: 'Privato', Ruolo: 'Progettazione e direzione lavori', Intervento: 'Ristrutturazione con opere strutturali', Superficie: '[m²]', Stato: '[In corso / Concluso]' },
+      tags: ['Residenziale', 'Esistente', 'Direzione lavori'] },
+    { id: 'serbatoi', kicker: 'Industriale · Strutture metalliche', t: 'Strutture di accesso a serbatoi', sub: 'Carpenterie metalliche di accesso e servizio per impianti industriali in acciaio inox, con disegni di officina.',
+      body: ['[Descrivi il contesto: tipo di impianto, esigenze di accesso e manutenzione, vincoli.]', '[Descrivi la soluzione: passerelle, scale, parapetti, collegamenti, materiali.]', '[Descrivi la produzione: disegni di officina, montaggio, tempi.]'],
+      data: { Luogo: '[LUOGO]', Anno: '[ANNO]', Committente: 'Produttore di impianti in acciaio inox', Ruolo: 'Progettazione strutturale e disegni di officina', Intervento: 'Carpenteria metallica', Superficie: 'n.d.', Stato: '[In corso / Concluso]' },
+      tags: ['Industriale', 'Acciaio', 'Officina'] },
+    { id: 'canonica', kicker: 'Residenziale · Ristrutturazione con ampliamento', t: 'Edificio residenziale a tre piani, Canonica d\'Adda (BG)', sub: 'Ristrutturazione di un fabbricato esistente su tre piani con aumento di volumetria. Progetto strutturale, pratiche edilizie e varianti in corso d\'opera.',
+      body: ['[Descrivi l\'edificio: epoca, struttura esistente, stato di conservazione.]', '[Descrivi l\'intervento: nuove volumetrie, rinforzi, interazione tra parte nuova ed esistente, verifiche sismiche.]', '[Descrivi le pratiche e il cantiere: SCIA, varianti, direzione lavori, tempi.]'],
+      data: { Luogo: 'Canonica d\'Adda (BG)', Anno: '[ANNO]', Committente: 'Privato', Ruolo: 'Progettazione strutturale, pratiche e varianti', Intervento: 'Ristrutturazione con aumento di volumetria', Piani: '3', Superficie: '[m²]', Stato: '[In corso / Concluso]' },
+      tags: ['Residenziale', 'Ampliamento', 'Esistente'] },
+    { id: 'ristrutturazione', kicker: 'Residenziale · Ristrutturazione edilizia', t: 'Ristrutturazione edilizia, [LUOGO]', sub: 'Ristrutturazione di un\'unità residenziale con riorganizzazione degli spazi interni e opere strutturali puntuali.',
+      body: ['[Descrivi l\'immobile: tipologia, piani, struttura.]', '[Descrivi l\'intervento: aperture nei muri portanti, nuovi solai o rinforzi, impianti.]', '[Descrivi pratiche e risultato.]'],
+      data: { Luogo: '[LUOGO]', Anno: '[ANNO]', Committente: 'Privato', Ruolo: 'Progettazione e pratiche edilizie', Intervento: 'Ristrutturazione edilizia', Superficie: '[m²]', Stato: '[In corso / Concluso]' },
+      tags: ['Residenziale', 'Ristrutturazione', 'Pratiche'] }
+  ];
+  function ph(cls, label) { var d = document.createElement('div'); d.className = 'ph' + (cls ? ' ' + cls : ''); var s = document.createElement('span'); s.className = 'dot'; d.appendChild(s); var e = document.createElement('em'); e.textContent = label; d.appendChild(e); return d; }
+  function card(p, feat) {
+    var a = document.createElement('a'); a.href = '#progetto-' + p.id;
+    a.appendChild(ph('', 'Foto in arrivo'));
+    var h = document.createElement('h3'); h.textContent = p.t; a.appendChild(h);
+    if (feat) { var s = document.createElement('span'); s.textContent = p.kicker; a.appendChild(s); return a; }
+    var m = document.createElement('div'); m.className = 'meta';
+    [['Luogo', p.data.Luogo], ['Anno', p.data.Anno], ['Ruolo', p.data.Ruolo]].forEach(function (x) { var b = document.createElement('span'); var bb = document.createElement('b'); bb.textContent = x[0] + ' '; b.appendChild(bb); b.appendChild(document.createTextNode(x[1])); m.appendChild(b); });
+    a.appendChild(m);
+    var d = document.createElement('p'); d.textContent = p.sub; a.appendChild(d);
+    var tg = document.createElement('div'); tg.className = 'tags'; p.tags.forEach(function (x) { var s2 = document.createElement('span'); s2.textContent = x; tg.appendChild(s2); }); a.appendChild(tg);
+    return a;
+  }
+  document.querySelectorAll('[data-proj]').forEach(function (box) { projects.forEach(function (p) { box.appendChild(card(p, false)); }); });
+  document.querySelectorAll('[data-feat]').forEach(function (box) { projects.slice(0, 3).forEach(function (p) { box.appendChild(card(p, true)); }); });
+  function fillScheda(id) {
+    var i = -1; projects.forEach(function (p, k) { if (p.id === id) i = k; });
+    if (i < 0) return false;
+    var p = projects[i];
+    document.getElementById('s-kicker').textContent = p.kicker;
+    document.getElementById('s-title').textContent = p.t;
+    document.getElementById('s-sub').textContent = p.sub;
+    var b = document.getElementById('s-body'); b.textContent = '';
+    var h2 = document.createElement('h2'); h2.textContent = 'Il progetto'; b.appendChild(h2);
+    p.body.forEach(function (t) { var e = document.createElement('p'); e.textContent = t; b.appendChild(e); });
+    var dl = document.getElementById('s-data'); dl.textContent = '';
+    Object.keys(p.data).forEach(function (k) { var row = document.createElement('div'); var dt = document.createElement('dt'); dt.textContent = k; var dd = document.createElement('dd'); dd.textContent = p.data[k]; row.appendChild(dt); row.appendChild(dd); dl.appendChild(row); });
+    var prev = projects[(i - 1 + projects.length) % projects.length], next = projects[(i + 1) % projects.length];
+    document.getElementById('s-prev').href = '#progetto-' + prev.id; document.getElementById('s-prev').textContent = prev.t;
+    document.getElementById('s-next').href = '#progetto-' + next.id; document.getElementById('s-next').textContent = next.t;
+    return true;
+  }
+
+  /* ---------- i cinque assi a scorrimento ---------- */
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var ticks = Array.prototype.slice.call(document.querySelectorAll('.rail .tk'));
+  var mk = document.getElementById('mk');
+  var rail = document.querySelector('.rail');
+  var ticking = false;
+  function update() {
+    ticking = false;
+    if (!document.getElementById('v-home').classList.contains('on')) return;
+    var vh = window.innerHeight || 800, mid = vh * 0.5;
+    var f = steps[0].getBoundingClientRect(), l = steps[steps.length - 1].getBoundingClientRect();
+    var start = f.top + f.height / 2, end = l.top + l.height / 2;
+    var p = (mid - start) / (end - start); p = Math.max(0, Math.min(1, p));
+    var active = -1;
+    for (var i = 0; i < steps.length; i++) { var r = steps[i].getBoundingClientRect(); if (r.top < mid && r.bottom > mid) active = i; }
+    if (active === -1 && p >= 1) active = steps.length - 1;
+    steps.forEach(function (s, i) { s.classList.toggle('on', i === active); });
+    ticks.forEach(function (t, i) { t.classList.toggle('on', i === active); t.classList.toggle('seen', i <= active); });
+    mk.style.top = (80 + (rail.clientHeight - 160) * (0.10 + p * 0.80) - 12) + 'px';
+    var c = document.getElementById('counters').getBoundingClientRect();
+    if (c.top < vh * 0.8 && c.bottom > 0) count();
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  function setAxl() { var w = document.querySelector('.hero .wrap'); if (w) document.documentElement.style.setProperty('--axl', (w.getBoundingClientRect().left + parseFloat(getComputedStyle(w).paddingLeft)) + 'px'); }
+  setAxl();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { setAxl(); onScroll(); });
+
+  /* ---------- menu a tendina ---------- */
+  var dds = Array.prototype.slice.call(document.querySelectorAll('[data-dd]'));
+  function closeAll(except) { dds.forEach(function (d) { if (d !== except) { d.querySelector('.dd-l').hidden = true; d.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); } }); }
+  dds.forEach(function (d) {
+    var btn = d.querySelector('.dd-b'), list = d.querySelector('.dd-l'), val = d.querySelector('.dd-v'), hid = d.querySelector('input[type=hidden]');
+    var items = Array.prototype.slice.call(list.querySelectorAll('li'));
+    function pick(li) { items.forEach(function (x) { x.setAttribute('aria-selected', x === li ? 'true' : 'false'); }); val.textContent = li.getAttribute('data-v'); val.classList.add('set'); hid.value = li.getAttribute('data-v'); list.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    btn.addEventListener('click', function () { var open = list.hidden; closeAll(d); list.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { var sel = list.querySelector('[aria-selected=true]') || items[0]; sel.focus(); } });
+    items.forEach(function (li) { li.tabIndex = -1; li.addEventListener('click', function () { pick(li); }); li.addEventListener('keydown', function (e) { var i = items.indexOf(li); if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(li); } else if (e.key === 'Escape') { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } }); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); btn.click(); } });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('[data-dd]')) closeAll(null); });
+
+  /* ---------- modulo ---------- */
+  var form = document.getElementById('form'), ok = document.getElementById('ok');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var req = [['nome','nome'],['ente-v','ente'],['email','email'],['tipo-v','tipo'],['msg','msg']];
+    var missing = req.filter(function (r) { return !document.getElementById(r[0]).value.trim(); });
+    if (missing.length) { document.getElementById(missing[0][1]).focus(); ok.hidden = false; ok.textContent = 'Per procedere sono necessari: nome e cognome, soggetto richiedente, email, tipo di intervento e una breve descrizione.'; return; }
+    if (!document.getElementById('priv').checked) { document.getElementById('priv').focus(); ok.hidden = false; ok.textContent = 'Per inviare la richiesta è necessario autorizzare il trattamento dei dati personali.'; return; }
+    ok.hidden = false; ok.textContent = 'Richiesta registrata. Il modulo è in fase di attivazione: fino alla messa online del sito, la preghiamo di scrivere all\'indirizzo indicato a fianco.';
+    document.getElementById('send').textContent = 'Richiesta inviata';
+  });
+
+  /* ---------- mappa d'Italia (coordinate geografiche semplificate) ---------- */
+  var svg = document.getElementById('italy');
+  function X(lon) { return (lon - 6.3) * 40; }
+  function Y(lat) { return (47.3 - lat) * 52; }
+  function path(pts) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join(' ') + ' Z'; }
+  var mainland = [[7.5,43.8],[8.2,44.3],[8.9,44.4],[9.8,44.1],[10.3,43.5],[10.5,43.0],[10.9,42.6],[11.8,42.1],[12.2,41.7],[13.0,41.3],[13.6,41.2],[14.0,40.9],[14.4,40.6],[14.9,40.4],[15.3,40.1],[15.7,39.9],[16.0,39.4],[16.1,38.9],[15.9,38.4],[15.6,38.1],[15.7,37.95],[16.1,37.95],[16.5,38.4],[16.9,38.9],[17.15,39.1],[17.1,39.5],[16.6,39.7],[16.5,40.0],[17.0,40.4],[17.5,40.3],[18.0,40.0],[18.4,39.8],[18.5,40.2],[18.0,40.65],[17.3,40.95],[16.9,41.15],[16.1,41.9],[15.8,41.9],[15.1,41.95],[14.7,42.2],[14.2,42.5],[13.6,43.3],[13.5,43.65],[12.9,43.95],[12.4,44.25],[12.3,44.6],[12.3,45.1],[12.5,45.5],[13.2,45.7],[13.8,45.6],[13.6,46.1],[13.7,46.5],[12.4,46.9],[11.5,47.05],[10.5,46.85],[10.0,46.4],[9.4,46.45],[9.1,46.0],[8.5,46.3],[8.1,46.2],[7.6,45.95],[7.0,45.8],[6.8,45.4],[6.7,45.0],[7.0,44.6],[7.5,44.1]];
+  var sicily = [[15.6,38.25],[15.2,38.3],[14.5,38.1],[13.9,38.05],[13.4,38.2],[13.0,38.1],[12.5,38.0],[12.45,37.6],[12.8,37.5],[13.4,37.3],[13.9,37.15],[14.4,37.0],[14.9,36.7],[15.2,36.9],[15.3,37.2],[15.1,37.5],[15.3,37.8]];
+  var sardinia = [[9.2,41.25],[9.6,41.0],[9.7,40.6],[9.8,40.1],[9.6,39.6],[9.3,39.2],[9.0,39.0],[8.6,38.9],[8.4,39.2],[8.4,39.7],[8.5,40.0],[8.3,40.5],[8.2,40.9],[8.4,41.1],[8.8,41.1]];
+  var ns = 'http://www.w3.org/2000/svg';
+  function el(n, a) { var e = document.createElementNS(ns, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  [mainland, sicily, sardinia].forEach(function (pts) { svg.appendChild(el('path', { d: path(pts), 'class': 'land' })); });
+  var cities = [
+    { n: 'Torino', lon: 7.69, lat: 45.07, dx: -10, dy: -12, anchor: 'end' },
+    { n: 'Milano', lon: 9.19, lat: 45.46, dx: 12, dy: -8, anchor: 'start' },
+    { n: 'Cosenza', lon: 16.25, lat: 39.3, dx: -12, dy: 4, anchor: 'end' },
+    { n: 'Crotone', lon: 17.13, lat: 39.08, dx: 12, dy: 16, anchor: 'start' }
+  ];
+  var link = cities.map(function (c, i) { return (i ? 'L' : 'M') + X(c.lon).toFixed(1) + ' ' + Y(c.lat).toFixed(1); }).join(' ');
+  svg.appendChild(el('path', { d: link, 'class': 'link' }));
+  cities.forEach(function (c, i) {
+    var g = el('g', { 'class': 'city' });
+    var ring = el('circle', { cx: X(c.lon), cy: Y(c.lat), r: 7, 'class': 'ring' }); ring.style.animationDelay = (i * .5) + 's';
+    g.appendChild(ring);
+    g.appendChild(el('circle', { cx: X(c.lon), cy: Y(c.lat), r: 6 }));
+    var t = el('text', { x: X(c.lon) + c.dx, y: Y(c.lat) + c.dy, 'text-anchor': c.anchor }); t.textContent = c.n; g.appendChild(t);
+    svg.appendChild(g);
+  });
+
+  /* ---------- contatori che partono da zero ---------- */
+  var nums = Array.prototype.slice.call(document.querySelectorAll('#counters .n')), counted = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function count() {
+    if (counted) return; counted = true;
+    if (reduce) { nums.forEach(function (n) { n.textContent = fmt(+n.getAttribute('data-to')); }); return; }
+    var t0 = null, dur = 1800;
+    function tick(ts) {
+      if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / dur); var e = 1 - Math.pow(1 - p, 3);
+      nums.forEach(function (n) { n.textContent = fmt(+n.getAttribute('data-to') * e); });
+      if (p < 1) window.requestAnimationFrame(tick);
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  show();
+})();
+</script>
+
+</body>
+</html>
