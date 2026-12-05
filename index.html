@@ -43,6 +43,7 @@ h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -.03em; line-height: 1.0; f
 a { color: inherit }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px }
 .wrap { max-width: var(--max); margin: 0 auto; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)) }
+#v-privacy h3 { margin: 28px 0 6px; font-size: 18px } #v-privacy h3:first-child { margin-top: 0 } #v-privacy p { margin: 0; line-height: 1.6 }
 .view { display: none } .view.on { display: block; animation: vin .5s var(--ease) both }
 @keyframes vin { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
 
@@ -695,7 +696,7 @@ footer .big-mark { font-family: var(--font); font-weight: 900; font-size: clamp(
       <p class="lead">Siamo ingegneri civili iscritti ai rispettivi Ordini. Ogni progetto è firmato dal professionista che lo segue; la società mette metodo, revisione e continuità. A sostenere l'avvio ci sono anche alcuni investitori privati che hanno creduto nel modello.</p>
     </div>
     <div class="four">
-      <div><h3>I soci</h3><p>[Nome e cognome], ingegnere civile, Ordine degli Ingegneri di [provincia] n. [numero]. [Ruolo nella società.]</p><p>[Aggiungi qui gli altri soci, uno per riga.]</p></div>
+      <div><h3>I soci</h3><p>Marco Defranco, ingegnere civile iunior, iscritto all'Ordine degli Ingegneri della provincia di Crotone, sezione B, n. 77. Fondatore.</p><p>[Aggiungi qui gli altri soci, uno per riga.]</p></div>
       <div><h3>Gli investitori</h3><p>Alcuni investitori privati hanno finanziato l'avvio della società e ne seguono la crescita. Non intervengono sui progetti: quelli restano in mano agli ingegneri. [Inserisci nomi o descrizione, se si possono pubblicare.]</p></div>
       <div><h3>Dove siamo</h3><p>Torino, Milano, Cosenza e Crotone. Per i sopralluoghi ci spostiamo dove serve, in tutta Italia.</p></div>
       <div><h3>Dati societari</h3><p>AXENG. Ingegneri civili associati. P.IVA [PARTITA IVA]. Sede legale: [INDIRIZZO]. Costituita nel 2024.</p></div>
@@ -742,6 +743,24 @@ footer .big-mark { font-family: var(--font); font-weight: 900; font-size: clamp(
 </main>
 
 <!-- CONTATTI -->
+<main id="v-privacy" class="view">
+<section class="plain">
+  <div class="wrap">
+    <div class="two">
+      <h1 class="big">Informativa sulla privacy<span style="color:#D0102A">.</span></h1>
+      <div>
+        <h3>Chi tratta i dati</h3><p>Titolare del trattamento è Marco Defranco, ingegnere civile iunior, iscritto all'Ordine degli Ingegneri della provincia di Crotone n. 77 (Sez. B), per conto di AXENG. Ingegneri civili associati. Contatto: marco.defranco1@ingpec.eu.</p>
+        <h3>Quali dati e perché</h3><p>Raccogliamo i dati che inserisci nel modulo (nome, email, telefono, descrizione della richiesta ed eventuali allegati) solo per rispondere alla tua richiesta di preventivo o di collaborazione e, se ne nasce un incarico, per eseguirlo. La base giuridica è l'esecuzione di misure precontrattuali richieste da te (art. 6.1.b GDPR).</p>
+        <h3>Per quanto tempo</h3><p>Se non ne nasce un incarico, conserviamo la richiesta per un massimo di 12 mesi. Se ne nasce un incarico, i dati restano per il tempo richiesto dagli obblighi di legge e professionali.</p>
+        <h3>A chi vanno</h3><p>I dati non vengono venduti né usati per pubblicità. Possono essere visti dai professionisti associati che lavorano alla tua richiesta e dai fornitori tecnici che ospitano il sito e la posta.</p>
+        <h3>I tuoi diritti</h3><p>Puoi chiedere accesso, correzione, cancellazione, limitazione e portabilità dei dati, e opporti al trattamento, scrivendo all'indirizzo qui sopra. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+        <h3>Cookie</h3><p>Questo sito non usa cookie di profilazione né strumenti di tracciamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
 <main id="v-contatti" class="view">
 <section id="contatti" class="contact on-navy">
   <div class="wrap">
@@ -749,8 +768,8 @@ footer .big-mark { font-family: var(--font); font-weight: 900; font-size: clamp(
       <h1 class="big">Richiedi un preventivo gratuito<span style="color:#D0102A">.</span></h1>
       <p>Compila il modulo con quello che sai: dove si trova l'edificio, di cosa si tratta, a che punto sei. Ti rispondiamo di solito entro due giorni lavorativi con una prima valutazione. Se invece vuoi lavorare con noi, usa lo stesso modulo e raccontaci cosa fai.</p>
       <div class="addr">
-        <span>[EMAIL]</span>
-        <span>[TELEFONO]</span>
+        <span>marco.defranco1@ingpec.eu</span>
+        <span>389 329 5455</span>
       </div>
     </div>
     <form id="form" novalidate>
@@ -784,7 +803,7 @@ footer .big-mark { font-family: var(--font); font-weight: 900; font-size: clamp(
       </div>
       <div class="f"><label for="msg">Descrizione sintetica</label><textarea id="msg" name="msg" rows="4" placeholder="Stato attuale, intervento desiderato, eventuali vincoli o scadenze."></textarea></div>
       <div class="f"><label for="file">Documentazione <em>facoltativo</em></label><input id="file" name="file" type="file" multiple accept=".pdf,.dwg,.jpg,.jpeg,.png,.heic"><span class="hint">Planimetrie, fotografie, relazioni. PDF, DWG o immagini.</span></div>
-      <label class="chk"><input id="priv" name="priv" type="checkbox"> <span>Dichiaro di aver preso visione dell'informativa sul trattamento dei dati personali e autorizzo AXENG. a utilizzarli per rispondere alla presente richiesta.</span></label>
+      <label class="chk"><input id="priv" name="priv" type="checkbox"> <span>Dichiaro di aver preso visione dell'<a href="#privacy" style="color:inherit;text-decoration:underline">informativa</a> sul trattamento dei dati personali e autorizzo AXENG. a utilizzarli per rispondere alla presente richiesta.</span></label>
       <div><button class="btn red" type="submit" id="send">Invia la richiesta</button></div>
       <div class="ok" id="ok" hidden></div>
     </form>
@@ -797,16 +816,16 @@ footer .big-mark { font-family: var(--font); font-weight: 900; font-size: clamp(
     <div><a class="mark" href="#home" aria-label="AXENG"><span class="wm" style="font-size:26px">A<i>X</i>ENG<b></b></span></a><p class="fp">Ingegneri civili associati. Strutture sicure, un solo referente, ogni calcolo controllato due volte.</p></div>
     <div><h4>Sito</h4><ul><li><a href="#home">Home</a></li><li><a href="#progetti">Progetti</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#societa">Società</a></li><li><a href="#lavora">Lavora con noi</a></li></ul></div>
     <div><h4>Servizi</h4><ul><li><a href="#servizi">Progettazione strutturale</a></li><li><a href="#servizi">Sismica ed esistente</a></li><li><a href="#servizi">Strutture metalliche</a></li><li><a href="#servizi">Direzione lavori</a></li></ul></div>
-    <div><h4>Contatti</h4><ul><li>[EMAIL]</li><li>[TELEFONO]</li><li>Torino · Milano · Cosenza · Crotone</li><li><a href="#contatti">Richiedi un preventivo</a></li></ul></div>
+    <div><h4>Contatti</h4><ul><li>marco.defranco1@ingpec.eu</li><li>389 329 5455</li><li>Torino · Milano · Cosenza · Crotone</li><li><a href="#contatti">Richiedi un preventivo</a></li></ul></div>
   </div>
   <div class="wrap"><div class="big-mark" aria-hidden="true">AXENG.</div></div>
-  <div class="wrap bottom"><span>© 2024–2026 AXENG. Ingegneri civili associati · P.IVA [PARTITA IVA]</span><span>Ing. [NOME E COGNOME], Ordine degli Ingegneri di [PROVINCIA] n. [NUMERO] · <a href="#contatti" style="color:inherit">Privacy</a></span></div>
+  <div class="wrap bottom"><span>© 2024–2026 AXENG. Ingegneri civili associati · P.IVA [PARTITA IVA]</span><span>Ing. Marco Defranco, Ordine degli Ingegneri di Crotone n. 77 (Sez. B) · <a href="#privacy" style="color:inherit">Privacy</a></span></div>
 </footer>
 
 <script>
 (function () {
   /* ---------- pagine ---------- */
-  var views = ['home', 'progetti', 'progetto', 'servizi', 'societa', 'lavora', 'contatti'];
+  var views = ['home', 'progetti', 'progetto', 'servizi', 'societa', 'lavora', 'contatti', 'privacy'];
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
   function show() {
     var h = (location.hash || '#home').replace('#', '');
