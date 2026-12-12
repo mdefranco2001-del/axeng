@@ -44,8 +44,8 @@ html{scroll-padding-top:80px}
 @media(max-width:1000px){.menu{display:none}}
 </style>
 <nav><div class="in"><a class="mini" href="#"><span class="bar"></span><b>AXENG.</b></a>
-<ul class="menu"><li><a href="#servizi">Servizi</a></li><li><a href="#" data-open="progetti">Progetti</a></li><li><a href="#persone">Chi siamo</a></li><li><a href="#valori">Valori</a></li><li><a href="#" data-open="lavora">Lavora con noi</a></li><li><a href="#faq">Domande</a></li></ul><span id="clk" hidden></span>
-<a class="btn" href="#" data-open="contatti">Richiedi preventivo</a></div></nav>
+<ul class="menu"><li><a href="servizi.html">Servizi</a></li><li><a href="progetti.html">Progetti</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="lavora.html">Lavora con noi</a></li><li><a href="domande.html">Domande</a></li></ul><span id="clk" hidden></span>
+<a class="btn" href="contatti.html">Richiedi preventivo</a></div></nav>
 
 <style>
 main{position:relative;z-index:1;padding-bottom:40px}
@@ -165,6 +165,21 @@ body.ready .proof li{opacity:1;transform:none}
 /* chiusura */
 .final{padding-block:clamp(70px,10vw,140px) 50px}.final .fk{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
 .final h2{font-weight:900;font-size:clamp(46px,7vw,120px);letter-spacing:-.04em;line-height:.92;margin:14px 0 30px;max-width:14ch}
+
+/* anteprime che portano alle pagine */
+.rvh{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1)}.rvh.in{opacity:1;transform:none}
+.teaser{padding-top:40px}
+.tz{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:30px 56px;align-items:center;background:rgba(255,255,255,.92);border:1px solid var(--ln);padding:clamp(22px,3vw,44px)}
+.tzp .ph{max-width:260px}
+.tzq{font-weight:900;font-size:clamp(34px,4.2vw,68px);letter-spacing:-.035em;line-height:.98;margin:14px 0 16px}
+.tzs{color:var(--ink2);font-size:17px;max-width:56ch;line-height:1.5}
+.vmini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:16px;background:rgba(246,245,242,.92)}
+.vmini li{padding:16px 16px 18px 0;display:flex;flex-direction:column;gap:4px}.vmini li+li{padding-left:16px;border-left:1px solid var(--ln)}
+.vmini b{font-weight:900;font-size:clamp(22px,2vw,32px);letter-spacing:-.03em}.vmini span{font-size:14px;color:var(--ink2)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fe{background:rgba(255,255,255,.92);border:1px solid var(--ln);padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:transform .4s,border-color .3s}.fe:hover{transform:translateY(-6px);border-color:var(--ink)}
+.fe svg{width:100%;height:auto;max-height:160px;stroke:var(--ink);fill:none;stroke-width:1.4}.fe h3{font-size:clamp(20px,1.7vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+@media(max-width:900px){.tz{grid-template-columns:minmax(0,1fr)}.vmini{grid-template-columns:minmax(0,1fr)}.vmini li+li{padding-left:0;border-left:0;border-top:1px solid var(--ln)}.feat{grid-template-columns:minmax(0,1fr)}}
 /* barra fissa sul telefono */
 .dock{display:none}
 @media(max-width:760px){#bg{opacity:.4}}
@@ -189,8 +204,8 @@ body.ready .proof li{opacity:1;transform:none}
   <div class="audg">
     <a class="au" href="#pratica"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 44V22L32 6l26 16v22H6zM26 44V30h12v14"/></svg><h3>Ristrutturi casa</h3><p>Dal sopralluogo alla pratica in Comune, con una persona sola che segue progetto, strutture e permessi.</p><span class="more">Che pratica ti serve? →</span></a>
     <a class="au" href="#pratica"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 44V10h20v34M28 44V20h28v24M14 16h8M14 24h8M14 32h8M34 26h16M34 34h16M4 44h56"/></svg><h3>Costruisci o ampli</h3><p>Progetto strutturale in cemento armato o acciaio, deposito al Genio Civile e direzione lavori.</p><span class="more">Parliamone →</span></a>
-    <a class="au" href="#" data-open="contatti"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 44h52M12 44V18h40v26M12 30h40M26 18V8h12v10M20 44V34h8v10"/></svg><h3>Sei un'impresa edile</h3><p>Calcoli, varianti e pratiche quando servono al cantiere, con tempi scritti e un riferimento sempre raggiungibile.</p><span class="more">Lavoriamo insieme →</span></a>
-    <a class="au" href="#" data-open="contatti"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M10 44V12M10 12h44M54 12v32M10 22l10 10 10-10 10 10 10-10 4 4M4 44h56"/></svg><h3>Hai un'azienda o un impianto</h3><p>Scale, passerelle, accessi a serbatoi e carpenterie, con calcolo dei nodi e disegni d'officina pronti.</p><span class="more">Chiedi una valutazione →</span></a>
+    <a class="au" href="contatti.html"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 44h52M12 44V18h40v26M12 30h40M26 18V8h12v10M20 44V34h8v10"/></svg><h3>Sei un'impresa edile</h3><p>Calcoli, varianti e pratiche quando servono al cantiere, con tempi scritti e un riferimento sempre raggiungibile.</p><span class="more">Lavoriamo insieme →</span></a>
+    <a class="au" href="contatti.html"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M10 44V12M10 12h44M54 12v32M10 22l10 10 10-10 10 10 10-10 4 4M4 44h56"/></svg><h3>Hai un'azienda o un impianto</h3><p>Scale, passerelle, accessi a serbatoi e carpenterie, con calcolo dei nodi e disegni d'officina pronti.</p><span class="more">Chiedi una valutazione →</span></a>
   </div>
 </section>
 
@@ -214,6 +229,7 @@ body.ready .proof li{opacity:1;transform:none}
 .t{position:relative;grid-column:span 4;background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--ln);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;cursor:pointer;text-align:left;
   opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1),border-color .3s,background .3s}
 .t.on{opacity:1;transform:none}
+a.t{text-decoration:none;color:var(--ink)}
 .t:hover{border-color:var(--ink);background:rgba(255,255,255,.86)}
 .t h3{font-size:clamp(21px,1.7vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
 .t p{color:var(--ink2);font-size:14.5px;line-height:1.45}
@@ -267,49 +283,39 @@ body.ready .proof li{opacity:1;transform:none}
 .t .big2{font-weight:900;font-size:clamp(56px,6vw,104px);letter-spacing:-.04em;line-height:.9}
 .tel{font-weight:700;font-size:22px;letter-spacing:-.01em}
 </style>
-<section class="vals in" id="valori">
-  <div class="blkh"><div><span class="k"><i></i>I nostri valori</span><h2 class="sp">Cinque promesse, scritte prima di iniziare.</h2></div><p>Ogni valore è un impegno che puoi verificare nel lavoro, non una parola sul sito.</p></div>
-  <ol class="vlist" id="vlist"></ol>
-</section>
-<section class="ppl2 in" id="persone">
-  <div class="blkh"><div><span class="k"><i></i>Le persone</span><h2 class="sp">Dietro ogni progetto c'è un nome e un numero di telefono.</h2></div><p>Ingegneri associati in quattro città, sullo stesso progetto e con le stesse regole.</p></div>
-  <div class="letter">
-    <div class="who2"><div class="ph">MD<small>foto da inserire</small></div><b>Marco Defranco</b><span>Ingegnere civile iunior · fondatore</span><span>Ordine degli Ingegneri di Crotone n. 77 · Torino</span></div>
-    <div class="lt"><p class="q">«Ho fondato AXENG. perché credo che progettare bene voglia dire prima di tutto ascoltare.»</p>
-      <p>Chi ristruttura casa o costruisce qualcosa di suo ci mette risparmi, tempo e progetti di vita. Merita un ingegnere che risponde al telefono, che spiega le cose e che firma solo quello che ha verificato.</p>
-      <p>Per questo lavoriamo da associati: ognuno porta la sua esperienza, nessuno lavora da solo e ogni calcolo passa per le mani di due persone. È il modo in cui vorrei fosse seguito un lavoro mio.</p>
-      <p class="sig">Marco Defranco</p></div>
-  </div>
-  <div class="team">
-    <div class="tm"><div class="ph e">MI</div><b>Nome da inserire</b><span>Socio · Milano</span></div>
-    <div class="tm"><div class="ph e">CS</div><b>Nome da inserire</b><span>Socio · Cosenza</span></div>
-    <div class="tm"><div class="ph e">KR</div><b>Nome da inserire</b><span>Socio · Crotone</span></div>
-    <a class="tm join" href="#" data-open="lavora"><div class="ph j">+</div><b>Il prossimo sei tu</b><span>Chi entra ne fa parte →</span></a>
-  </div>
-  <div class="blkh"><div><span class="k"><i></i>Cosa dicono di noi</span><h2 class="sp">Le parole dei nostri clienti.</h2></div><p>Le chiediamo a lavoro chiuso e le pubblichiamo così come ce le scrivono.</p></div>
-  <div class="revs"><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Ristrutturazione · Torino</figcaption></figure><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Recupero sottotetto · Lombardia</figcaption></figure><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Impresa edile</figcaption></figure></div>
+<section class="in teaser">
+  <div class="tz rvh"><div class="tzp"><div class="ph">MD<small>foto da inserire</small></div></div>
+    <div><span class="k"><i></i>Chi siamo</span><p class="tzq sp">«Progettare bene vuol dire prima di tutto ascoltare.»</p><p class="tzs">Ingegneri associati a Torino, Milano, Cosenza e Crotone. Un nome e un numero di telefono per ogni lavoro, e ogni calcolo controllato da due persone.</p>
+    <div class="cta"><a class="btn" href="chi-siamo.html">Conosci la squadra</a><a class="btn o" href="chi-siamo.html#valori">I nostri valori</a></div></div></div>
+  <ul class="vmini rvh">
+    <li><b>Rispetto</b><span>Del tuo tempo e dei tuoi soldi.</span></li><li><b>Crescita</b><span>Cresciamo con i lavori che ci affidi.</span></li><li><b>Formazione</b><span>Studiamo, perché il tuo progetto lo merita.</span></li><li><b>Fiducia</b><span>Ti diciamo le cose come stanno.</span></li><li><b>Sicurezza</b><span>La struttura deve reggere. Punto.</span></li>
+  </ul>
 </section>
 <section class="stage" aria-hidden="true"><div class="run b" id="run2"><div></div></div></section>
 <section class="in"><div class="blkh" style="margin-top:20px"><div><span class="k"><i></i>Esplora</span><h2 class="sp">Tutto lo studio, in una pagina.</h2></div><p>Ogni riquadro apre la sua sezione.</p></div></section>
 <section class="in"><div class="grid" id="grid">
-  <button class="t w5" data-open="servizi"><span class="go">→</span><span class="k"><i></i>Servizi</span><div><p class="rot" id="rot">Strutture</p></div><div class="chips" id="chips"></div></button>
-  <button class="t w3" data-open="numeri"><span class="go">→</span><span class="k"><i></i>In numeri</span><div class="nums"><div><b data-to="6">0</b><span>lavori seguiti</span></div><div><b data-to="4">0</b><span>città</span></div><div><b data-to="1">0</b><span>responsabile per lavoro</span></div><div><b data-to="2">0</b><span>ingegneri su ogni calcolo</span></div></div></button>
-  <button class="t w4 h2" data-open="progetti"><span class="go">→</span><span class="k"><i></i>Progetti</span><svg class="map" id="map" viewBox="0 0 320 370" aria-hidden="true"></svg><p class="pname" id="pname"></p></button>
-  <button class="t w6" data-open="processo"><span class="go">→</span><span class="k"><i></i>Come lavoriamo</span><h3>Dal sopralluogo alle chiavi</h3><ol class="st" id="st"><div class="tr"><i></i></div></ol></button>
-  <button class="t w4" data-open="recensioni"><span class="go">→</span><span class="k"><i></i>Cosa dicono di noi</span><div class="qt">“</div><p class="qtx" id="qtx2"></p><p class="who"><b>Nome e cognome</b>Spazio per una recensione vera</p></button>
-  <button class="t w4" data-open="garanzie"><span class="go">→</span><span class="k"><i></i>Perché fidarti</span><div class="tick"><ul id="tick"></ul></div></button>
-  <button class="t w4" data-open="lavora"><span class="go">→</span><canvas class="net" id="net" aria-hidden="true"></canvas><span class="k"><i></i>Lavora con noi</span><h3>Chi entra ne fa parte.</h3><p>Ingegneri, architetti, geometri, da qualunque città.</p></button>
-  <button class="t w4" data-open="area"><span class="go">→</span><span class="k"><i></i>Area clienti</span><h3>La tua commessa, in chiaro</h3><div class="bars" id="bars"></div></button>
-  <button class="t w4" data-open="approfondimenti"><span class="go">→</span><span class="k"><i></i>Approfondimenti</span><div class="stack" id="stack"></div></button>
-  <button class="t w12" data-open="contatti" style="grid-column:1/-1"><span class="go">→</span><span class="k"><i></i>Contatti</span><p class="big2" id="parl">Parliamone.</p><div style="display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline"><span class="tel">389 329 5455</span><span style="color:var(--ink2);font-size:15px">marco.defranco1@ingpec.eu · rispondiamo entro due giorni lavorativi</span></div></button>
+  <a class="t w5" href="servizi.html"><span class="go">→</span><span class="k"><i></i>Servizi</span><div><p class="rot" id="rot">Strutture</p></div><div class="chips" id="chips"></div></a>
+  <a class="t w3" href="chi-siamo.html"><span class="go">→</span><span class="k"><i></i>In numeri</span><div class="nums"><div><b data-to="6">0</b><span>lavori seguiti</span></div><div><b data-to="4">0</b><span>città</span></div><div><b data-to="1">0</b><span>responsabile per lavoro</span></div><div><b data-to="2">0</b><span>ingegneri su ogni calcolo</span></div></div></a>
+  <a class="t w4 h2" href="progetti.html"><span class="go">→</span><span class="k"><i></i>Progetti</span><svg class="map" id="map" viewBox="0 0 320 370" aria-hidden="true"></svg><p class="pname" id="pname"></p></a>
+  <a class="t w8" href="servizi.html#processo"><span class="go">→</span><span class="k"><i></i>Come lavoriamo</span><h3>Dal sopralluogo alle chiavi</h3><ol class="st" id="st"><div class="tr"><i></i></div></ol></a>
+  <a class="t w4" href="chi-siamo.html#recensioni"><span class="go">→</span><span class="k"><i></i>Cosa dicono di noi</span><div class="qt">“</div><p class="qtx" id="qtx2"></p><p class="who"><b>Nome e cognome</b>Spazio per una recensione vera</p></a>
+  <a class="t w4" href="chi-siamo.html"><span class="go">→</span><span class="k"><i></i>Perché fidarti</span><div class="tick"><ul id="tick"></ul></div></a>
+  <a class="t w4" href="lavora.html"><span class="go">→</span><canvas class="net" id="net" aria-hidden="true"></canvas><span class="k"><i></i>Lavora con noi</span><h3>Chi entra ne fa parte.</h3><p>Ingegneri, architetti, geometri, da qualunque città.</p></a>
+  <a class="t w4" href="area-clienti.html"><span class="go">→</span><span class="k"><i></i>Area clienti</span><h3>La tua commessa, in chiaro</h3><div class="bars" id="bars"></div></a>
+  <a class="t w8" href="domande.html"><span class="go">→</span><span class="k"><i></i>Approfondimenti</span><div class="stack" id="stack"></div></a>
+  <a class="t w12" href="contatti.html" style="grid-column:1/-1"><span class="go">→</span><span class="k"><i></i>Contatti</span><p class="big2" id="parl">Parliamone.</p><div style="display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline"><span class="tel">389 329 5455</span><span style="color:var(--ink2);font-size:15px">marco.defranco1@ingpec.eu · rispondiamo entro due giorni lavorativi</span></div></a>
 </div></section>
 <section class="in">
-  <div class="blkh" id="servizi"><div><span class="k"><i></i>Servizi</span><h2>Cosa ti serve, cosa ricevi.</h2></div><p>Strutture solo in cemento armato e acciaio. Ogni lavoro ha un responsabile e un preventivo scritto prima di iniziare.</p></div>
-  <div class="svc" id="svc"></div>
-  <div class="blkh"><div><span class="k"><i></i>Domande frequenti</span><h2>Prima di chiamarci.</h2></div><p>Le domande che ci fanno più spesso al primo contatto.</p></div>
+  <div class="blkh"><div><span class="k"><i></i>Lavori in evidenza</span><h2 class="sp">Dalla scuola al sottotetto.</h2></div><p><a class="btn o" href="progetti.html">Tutti i progetti</a></p></div>
+  <div class="feat">
+    <a class="fe rvh" href="progetti.html"><svg viewBox="0 0 300 170"><path d="M80 160V40M130 160V40M180 160V40M230 160V40M80 40H230M80 80H230M80 120H230"/><path d="M80 40L130 80M130 40L80 80" stroke="#D0102A"/><path d="M40 164H270" stroke-dasharray="5 6"/></svg><span class="k"><i></i>Sismica · Rende (CS)</span><h3>Adeguamento sismico di una scuola primaria</h3></a>
+    <a class="fe rvh" href="progetti.html"><svg viewBox="0 0 300 170"><path d="M90 160V80H210V160ZM90 105H210M90 130H210"/><path d="M75 80L150 30L225 80" stroke="#D0102A"/><path d="M60 164H240"/></svg><span class="k"><i></i>Residenziale · Canonica d'Adda (BG)</span><h3>Tre piani, ristrutturazione con aumento di volumetria</h3></a>
+    <a class="fe rvh" href="progetti.html"><svg viewBox="0 0 300 170"><ellipse cx="220" cy="40" rx="40" ry="11"/><path d="M180 40V160M260 40V160M70 160h15v-15h15v-15h15v-15h15v-15h15v-15h15v-15h15v-15"/><path d="M60 160L180 50" stroke="#D0102A"/></svg><span class="k"><i></i>Industria · Nerviano (MI)</span><h3>Scale e piattaforme inox per serbatoi</h3></a>
+  </div>
+  <div class="blkh"><div><span class="k"><i></i>Domande frequenti</span><h2 class="sp">Prima di chiamarci.</h2></div><p><a class="btn o" href="domande.html">Tutte le domande</a></p></div>
   <div class="faq" id="faq"></div>
 </section>
-<section class="final in"><p class="fk">Hai un progetto in testa?</p><h2 class="sp">Raccontacelo. Al resto pensiamo noi.</h2><div class="cta"><a class="btn mag" href="#pratica">Che pratica ti serve?</a><a class="btn o mag" href="tel:+393893295455">Chiama 389 329 5455</a><a class="btn o mag" href="#" data-open="contatti">Scrivici</a></div></section>
+<section class="final in"><p class="fk">Hai un progetto in testa?</p><h2 class="sp">Raccontacelo. Al resto pensiamo noi.</h2><div class="cta"><a class="btn mag" href="#pratica">Che pratica ti serve?</a><a class="btn o mag" href="tel:+393893295455">Chiama 389 329 5455</a><a class="btn o mag" href="contatti.html">Scrivici</a></div></section>
 </main>
 <div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893295455">Chiama</a><a href="#pratica">Che pratica ti serve?</a></div>
 
@@ -340,7 +346,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 3
 .ok{display:none;margin-top:16px;border-left:3px solid var(--r);padding:12px 16px;background:#f4f4f3}.ok.on{display:block}
 @media(max-width:700px){.fm{grid-template-columns:minmax(0,1fr)}}
 </style>
-<footer><div class="in"><div class="wm" aria-hidden="true"><i></i><b>AXENG.</b></div><div class="row"><span>AXENG. Ingegneri civili associati · Ing. iunior Marco Defranco, Ordine degli Ingegneri di Crotone n. 77</span><span>389 329 5455 · marco.defranco1@ingpec.eu</span><span>Torino · Milano · Cosenza · Crotone · <a href="#" data-open="privacy">Privacy</a></span></div></div></footer>
+<footer><div class="in"><div class="wm" aria-hidden="true"><i></i><b>AXENG.</b></div><div class="row"><span>AXENG. Ingegneri civili associati · Ing. iunior Marco Defranco, Ordine degli Ingegneri di Crotone n. 77</span><span>389 329 5455 · marco.defranco1@ingpec.eu</span><span>Torino · Milano · Cosenza · Crotone · <a href="privacy.html">Privacy</a></span></div></div></footer>
 <div class="pnl" id="pnl" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="pbar"><div class="in"><a class="mini" href="#" id="pHome"><span class="bar"></span><b>AXENG.</b></a><button class="x" id="pX" aria-label="Chiudi e torna alla plancia">✕</button></div></div><div class="in" id="pB"></div></div>
 
 <script type="module">
@@ -402,14 +408,14 @@ const SVC2 = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti
   ['Esistente e sismica', 'Valutazione, miglioramento, adeguamento', 'I documenti dell\'edificio e un sopralluogo', 'Valutazione della sicurezza e progetto dell\'intervento'],
   ['Aperture nei muri portanti', 'Porte e varchi in muratura o c.a.', 'Planimetria e foto della parete', 'Verifica, progetto della cerchiatura e pratica'],
   ['Carpenterie metalliche', 'Scale, passerelle, accessi a serbatoi', 'Ingombri, carichi e materiale richiesto', 'Calcolo, nodi e disegni d\'officina']];
-$('#svc').innerHTML = SVC2.map(s => `<a class="t on" href="#pratica"><span class="go">→</span><div><span class="k"><i></i>${s[1]}</span><h3 style="margin-top:10px">${s[0]}</h3></div><dl><dt>Cosa ti serve</dt><dd>${s[2]}</dd><dt>Cosa ricevi</dt><dd>${s[3]}</dd></dl></a>`).join('');
+if ($('#svc')) $('#svc').innerHTML = SVC2.map(s => `<a class="t on" href="#pratica"><span class="go">→</span><div><span class="k"><i></i>${s[1]}</span><h3 style="margin-top:10px">${s[0]}</h3></div><dl><dt>Cosa ti serve</dt><dd>${s[2]}</dd><dt>Cosa ricevi</dt><dd>${s[3]}</dd></dl></a>`).join('');
 const FAQ = [['CILA o SCIA: come capisco quale serve?', 'Dipende da cosa tocchi. Se lavori solo all\'interno senza toccare le strutture, di norma basta una CILA. Se intervieni sulle strutture, cambi i prospetti o i volumi, servono la SCIA o il permesso di costruire. Te lo diciamo dopo aver visto l\'immobile.'],
   ['Quanto costa una pratica?', 'Il compenso lo calcoliamo sui parametri del DM 17/06/2016 e lo mettiamo per iscritto prima di iniziare, voce per voce. Dopo il primo contatto ti mandiamo il preventivo; se il lavoro non è nostro, te lo diciamo.'],
   ['Quanto tempo ci vuole?', 'Dipende dal tipo di pratica e dal Comune. Nel preventivo scriviamo i tempi del nostro lavoro; per i tempi del Comune ti diciamo cosa aspettarti in base all\'ufficio.'],
   ['Devo aprire una porta in un muro portante: serve l\'ingegnere?', 'Sì. Il muro va verificato, la cerchiatura va calcolata e l\'intervento va depositato prima di iniziare. Lo facciamo noi insieme alla pratica edilizia.'],
   ['Lavorate solo a Torino?', 'Lavoriamo soprattutto a Torino e nella provincia di Milano, con ingegneri anche a Cosenza e Crotone. Per lavori in altre zone, chiedici.'],
   ['Cosa devo preparare per il primo incontro?', 'Se le hai: planimetria catastale, atto di provenienza, foto e due righe su cosa vuoi fare. Il resto lo recuperiamo noi.']];
-$('#faq').innerHTML = FAQ.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+$('#faq').innerHTML = FAQ.slice(0, 3).map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 /* processo */
 $('#st').insertAdjacentHTML('beforeend', STEPS.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join(''));
 let si = 0; const showS = () => { $$('#st li').forEach((l, k) => l.classList.toggle('on', k <= si)); $('#st .tr i').style.setProperty('--k', si / 3); };
@@ -451,20 +457,14 @@ const tick = () => { try { $('#clk').textContent = new Intl.DateTimeFormat('it-I
 /* titoli che salgono parola per parola, schede che entrano */
 $$('.sp').forEach(el => { let i = 0; el.innerHTML = el.textContent.split(' ').map(w => `<span class="w3"><span style="transition-delay:${(i++ * .06).toFixed(2)}s">${w}</span></span>`).join(' '); });
 const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io2.unobserve(e.target); const d = e.target.classList.contains('au') ? $$('.au').indexOf(e.target) * 110 : 0; setTimeout(() => e.target.classList.add('in'), d); }), { threshold: .2 });
-$$('.sp,.au').forEach(x => io2.observe(x));
+$$('.sp,.au,.rvh').forEach(x => io2.observe(x));
 /* valori legati allo scorrimento */
 const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritto prima di iniziare. Le date che ti diamo le teniamo, e al telefono rispondiamo.'],
   ['Crescita', 'Cresciamo con i lavori che ci affidi.', 'Ogni lavoro chiuso diventa metodo per il prossimo. Chi entra impara sui progetti veri, affiancato.'],
   ['Formazione', 'Studiamo, perché il tuo progetto lo merita.', 'La norma si legge sul testo, non a memoria. Quello che impara uno di noi lo sa tutto lo studio.'],
   ['Fiducia', 'Ti diciamo le cose come stanno.', 'Se una verifica non torna te lo diciamo subito, insieme alla soluzione. Niente sorprese a lavoro iniziato.'],
   ['Sicurezza', 'La struttura deve reggere. Punto.', 'Ogni calcolo è fatto sulle NTC 2018 e ricontrollato da un secondo ingegnere, con articolo e tabella citati.']];
-$('#vlist').innerHTML = VV.map((v, i) => `<li><span class="vn">0${i + 1}</span><span class="vw">${v[0]}</span><span class="vt"><b>${v[1]}</b><span>${v[2]}</span></span></li>`).join('');
-const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io3.unobserve(e.target); } }), { threshold: .3 });
-$$('#vlist li').forEach(l => io3.observe(l));
-/* voce del menu evidenziata mentre scorri */
-const MS = [['servizi', 'Servizi'], ['persone', 'Chi siamo'], ['valori', 'Valori'], ['faq', 'Domande']];
-const mlinks = $$('.menu a');
-addEventListener('scroll', () => { let cur = ''; MS.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = id; }); mlinks.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + cur)); }, { passive: true });
+
 /* movimento continuo: righe del titolo, nastri di testo, "Parliamone." */
 const lines = $$('#h1 .ln>span'), r1 = $('#run1>div'), r2 = $('#run2>div'), parl = $('#parl');
 const loop = t => { vel *= .9; const sp = 1 + Math.min(14, Math.abs(vel));
