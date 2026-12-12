@@ -11,7 +11,7 @@
 /* IDEA dopo la sigla d'ingresso si arriva alla plancia: riquadri di vetro bianco su un'animazione astratta che non spiega niente, sta lì e respira; ogni riquadro si muove e apre la sua pagina
    COLOUR bianco e vetro, nero #0B0B0B, grigi, rosso #D0102A come accento
    TYPE solo Archivo: 900 nome e parole grandi, 700 titoli ed etichette, 500 menu, 400 testo */
-:root{color-scheme:light;--ink:#0B0B0B;--ink2:#5C5C5C;--ink3:#9a9a98;--ln:rgba(11,11,11,.1);--r:#D0102A;--bg:#f6f5f2;--glass:rgba(255,255,255,.66)}
+:root{color-scheme:light;--ink:#0B0B0B;--ink2:#5C5C5C;--ink3:#9a9a98;--ln:rgba(11,11,11,.1);--r:#D0102A;--bg:#f6f5f2;--glass:rgba(255,255,255,.5)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -23,6 +23,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 .k{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}.k i{width:8px;height:8px;background:var(--r)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AXENG. Ingegneri civili associati","description":"Pratiche edilizie, ristrutturazioni, strutture in cemento armato e acciaio, sismica ed esistente.","telephone":"+39 389 329 5455","email":"marco.defranco1@ingpec.eu","areaServed":["Torino","Milano","Cosenza","Crotone"],"url":"https://mdefranco2001-del.github.io/axeng/"}</script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block"></canvas>
@@ -59,18 +60,90 @@ html.splash{overflow:hidden}
 .run span{font-weight:900;font-size:clamp(26px,3.2vw,50px);letter-spacing:-.02em;padding-right:.6em}
 .run span::after{content:"";display:inline-block;width:.22em;height:.22em;background:var(--r);margin-left:.6em;vertical-align:.2em}
 .run.b span{font-weight:400;color:var(--ink3)}.run.b span::after{background:var(--ink3)}
+.pitch{font-size:clamp(17px,1.4vw,21px)!important;max-width:52ch!important;color:var(--ink2)}.pitch b{color:var(--ink);font-weight:700}
+.btn .sm{font-weight:500;font-size:12px;opacity:.7;margin-left:2px}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.proof li{padding:14px 16px 0 0;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .8s cubic-bezier(.16,.8,.2,1)}
+.proof li+li{padding-left:16px;border-left:1px solid var(--ln)}
+body.ready .proof li{opacity:1;transform:none}
+.proof b{font-size:16px;font-weight:700}.proof span{font-size:14px;color:var(--ink2)}
+@media(max-width:800px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof li:nth-child(3){padding-left:0;border-left:0}}
+/* fascia libera: qui il flusso si vede pieno */
+.stage{height:62vh;min-height:380px;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.stage .run{border:0;margin:0}.stage .run span{font-size:clamp(56px,9vw,150px);letter-spacing:-.035em}
+.stg{position:absolute;left:0;right:0;bottom:18px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+/* che pratica ti serve: il centro della pagina */
+.quiz{padding-block:10px 40px}
+.qhd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:18px}
+.qhd h2{font-weight:900;font-size:clamp(40px,5vw,80px);letter-spacing:-.035em;line-height:.95}
+.qhd p{color:var(--ink2);max-width:44ch}
+.qbox{background:rgba(255,255,255,.9);border:1px solid var(--ink);padding:clamp(20px,3vw,40px);min-height:330px;position:relative}
+.qsteps{display:flex;gap:6px;margin-bottom:26px;counter-reset:q}
+.qsteps li{flex:1;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding-top:10px;border-top:3px solid var(--ln);counter-increment:q;transition:color .3s,border-color .3s}
+.qsteps li::before{content:counter(q) "  "}
+.qsteps li.on{color:var(--ink);border-color:var(--ink)}.qsteps li.done{color:var(--ink2);border-color:var(--r)}
+.qpane{display:none}.qpane.on{display:block;animation:qin .5s cubic-bezier(.16,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.qpane h3{font-size:clamp(22px,2vw,30px);font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+.opts.big button{font-size:16px;min-height:52px;padding:0 20px}
+.qrow{display:flex;flex-wrap:wrap;gap:10px}
+.qrow input{flex:1 1 220px;font:16px Archivo,Arial,sans-serif;border:1.5px solid var(--ink);padding:0 14px;min-height:52px;background:#fff;color:var(--ink)}
+.qhint{font-size:13.5px;color:var(--ink2);margin-top:10px}
+.qres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 26px;align-items:center;border-left:4px solid var(--r);padding:6px 0 6px 22px;margin-bottom:22px}
+.qres .ti{font-weight:900;font-size:clamp(44px,5vw,76px);letter-spacing:-.035em;line-height:1}
+.qres .qtx{font-size:18px;line-height:1.45}.qres small{display:block;color:var(--ink2);font-size:13.5px;margin-top:6px}
+.qform{border-top:1px solid var(--ln);padding-top:18px}.qform h3{font-size:20px;margin-bottom:12px}
+.qagain{position:absolute;right:20px;top:20px;border:0;background:none;text-decoration:underline;cursor:pointer;font-size:14px;color:var(--ink2)}
+/* servizi: cosa ti serve, cosa ricevi */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.svc .t{min-height:0;grid-column:auto;text-decoration:none;color:var(--ink)}.svc dl{margin:0;display:grid;gap:8px}.svc dt{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}.svc dd{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.45}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}}
+.blkh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin:56px 0 18px}
+.blkh h2{font-weight:900;font-size:clamp(34px,4vw,64px);letter-spacing:-.035em;line-height:.95}
+.blkh p{color:var(--ink2);max-width:46ch}
+/* domande frequenti */
+.faq{border-top:2px solid var(--ink);background:rgba(255,255,255,.82)}
+.faq details{border-bottom:1px solid var(--ln);padding:0 18px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;font-size:clamp(17px,1.4vw,21px);font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:28px;transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--ink2);max-width:72ch;padding-bottom:18px}
+/* barra fissa sul telefono */
+.dock{display:none}
+@media(max-width:760px){#bg{opacity:.4}}
+@media(max-width:760px){.dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(110%);transition:transform .4s}body.ready .dock{transform:none}.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:700;text-decoration:none}.dock a:first-child{background:#fff;color:var(--ink);border-top:1px solid var(--ink)}.dock a:last-child{background:var(--ink);color:#fff}footer{padding-bottom:90px}}
 </style>
 <main>
 <section class="top in">
   <h1 id="h1"><span class="ln"><span data-dx="-.06">Al tuo fianco,</span></span><span class="ln"><span data-dx=".09">in ogni progetto.</span></span></h1>
-  <div class="row"><p>Siamo ingegneri civili associati. Strutture in cemento armato e acciaio, esistente e sismica, pratiche e cantiere. Un solo responsabile dal primo sopralluogo alle chiavi.</p>
-  <div class="cta"><a class="btn mag" href="#" data-open="contatti">Richiedi un preventivo</a><a class="btn o mag" href="#" data-open="servizi">Cosa facciamo</a></div></div>
+  <div class="row"><p class="pitch">Ristrutturi casa o devi fare una pratica a Torino? <b>Progetto, strutture e pratica li segue una persona sola</b>, dal sopralluogo al Comune. Ingegneri civili associati, anche a Milano, Cosenza e Crotone.</p>
+  <div class="cta"><a class="btn mag" href="#pratica">Che pratica ti serve? <span class="sm">30 secondi</span></a><a class="btn o mag" href="tel:+393893295455">Chiama 389 329 5455</a></div></div>
+  <ul class="proof" id="proof">
+    <li><b>Iscritti all'Ordine</b><span>Ingegneri di Crotone, n. 77</span></li>
+    <li><b>Un solo responsabile</b><span>dal sopralluogo alla fine lavori</span></li>
+    <li><b>Preventivo scritto</b><span>prima di iniziare, voce per voce</span></li>
+    <li><b>Due ingegneri per calcolo</b><span>chi lo fa e chi lo ricontrolla</span></li>
+  </ul>
 </section>
-<div class="run" id="run1"><div></div></div>
+<section class="stage" aria-hidden="true"><div class="run" id="run1"><div></div></div><p class="stg in" id="stg"><span>Pratiche</span> · <span>Ristrutturazioni</span> · <span>Strutture in c.a. e acciaio</span> · <span>Sismica</span></p></section>
+
+<section class="quiz in" id="pratica">
+  <div class="qhd"><div><span class="k"><i></i>Prima di iniziare</span><h2>Che pratica ti serve?</h2></div><p>Tre domande, una risposta di massima e, se vuoi, ti richiamiamo noi per confermarla.</p></div>
+  <div class="qbox">
+    <ol class="qsteps" id="qsteps"><li class="on">Intervento</li><li>Dove</li><li>Quando</li><li>Risposta</li></ol>
+    <div class="qpane on" data-p="0"><h3>Cosa vuoi fare?</h3><div class="opts big" id="qopts"></div></div>
+    <div class="qpane" data-p="1"><h3>In quale Comune si trova l'immobile?</h3><div class="qrow"><input id="qcom" placeholder="Es. Torino, Grezzago, Canonica d'Adda" autocomplete="address-level2"><button class="btn" type="button" id="qnext1">Avanti</button></div><p class="qhint">Conta perché le regole cambiano da Regione a Regione e da Comune a Comune.</p></div>
+    <div class="qpane" data-p="2"><h3>Quando vorresti iniziare?</h3><div class="opts big" id="qwhen"><button type="button">Il prima possibile</button><button type="button">Entro tre mesi</button><button type="button">Sto valutando</button></div></div>
+    <div class="qpane" data-p="3"><div class="qres"><div class="ti" id="qti">?</div><div><p class="qtx" id="qtx"></p><small id="qsm"></small></div></div>
+      <form class="qform" id="qform"><h3>Te lo confermiamo con una chiamata</h3><div class="qrow"><input id="qnm" placeholder="Nome" autocomplete="given-name" required><input id="qtel" type="tel" placeholder="Telefono" autocomplete="tel" required><button class="btn" type="submit">Richiamami</button></div>
+      <p class="qhint" id="qout">Si apre la tua posta con la richiesta già scritta. Oppure chiama il 389 329 5455.</p></form>
+      <button type="button" class="qagain" id="qagain">Ricomincia</button></div>
+  </div>
+</section>
 
 <style>
 /* la plancia */
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(210px,auto);gap:12px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(210px,auto);gap:16px}
 .t{position:relative;grid-column:span 4;background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--ln);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;cursor:pointer;text-align:left;
   opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1),border-color .3s,background .3s}
 .t.on{opacity:1;transform:none}
@@ -131,7 +204,6 @@ html.splash{overflow:hidden}
   <button class="t w5" data-open="servizi"><span class="go">→</span><span class="k"><i></i>Servizi</span><div><p class="rot" id="rot">Strutture</p></div><div class="chips" id="chips"></div></button>
   <button class="t w3" data-open="numeri"><span class="go">→</span><span class="k"><i></i>In numeri</span><div class="nums"><div><b data-to="6">0</b><span>lavori seguiti</span></div><div><b data-to="4">0</b><span>città</span></div><div><b data-to="1">0</b><span>responsabile per lavoro</span></div><div><b data-to="2">0</b><span>ingegneri su ogni calcolo</span></div></div></button>
   <button class="t w4 h2" data-open="progetti"><span class="go">→</span><span class="k"><i></i>Progetti</span><svg class="map" id="map" viewBox="0 0 320 370" aria-hidden="true"></svg><p class="pname" id="pname"></p></button>
-  <div class="t w8" id="qz"><span class="k"><i></i>Prima di iniziare</span><h3>Che pratica ti serve?</h3><div class="opts" id="qopts"></div><div class="ans" aria-live="polite"><div class="ti" id="qti">?</div><p id="qtx">Tocca un intervento qui sopra.</p><small id="qsm">Indicazione di massima: il titolo esatto dipende da Comune e Regione.</small></div></div>
   <button class="t w6" data-open="societa"><span class="go">→</span><span class="k"><i></i>I cinque assi</span><div><p class="axbig" id="axbig">Rispetto</p><p class="axtx" id="axtx"></p></div><ul class="ax" id="ax"></ul></button>
   <button class="t w6" data-open="processo"><span class="go">→</span><span class="k"><i></i>Come lavoriamo</span><h3>Dal sopralluogo alle chiavi</h3><ol class="st" id="st"><div class="tr"><i></i></div></ol></button>
   <button class="t w4" data-open="persone"><span class="go">→</span><span class="k"><i></i>Le persone</span><div class="ppl" id="ppl"></div><p class="who" id="who"></p></button>
@@ -140,11 +212,17 @@ html.splash{overflow:hidden}
   <button class="t w4" data-open="lavora"><span class="go">→</span><canvas class="net" id="net" aria-hidden="true"></canvas><span class="k"><i></i>Lavora con noi</span><h3>Chi entra ne fa parte.</h3><p>Ingegneri, architetti, geometri, da qualunque città.</p></button>
   <button class="t w4" data-open="area"><span class="go">→</span><span class="k"><i></i>Area clienti</span><h3>La tua commessa, in chiaro</h3><div class="bars" id="bars"></div></button>
   <button class="t w4" data-open="approfondimenti"><span class="go">→</span><span class="k"><i></i>Approfondimenti</span><div class="stack" id="stack"></div></button>
-  <button class="t w8" data-open="contatti"><span class="go">→</span><span class="k"><i></i>Contatti</span><p class="big2" id="parl">Parliamone.</p><div style="display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline"><span class="tel">389 329 5455</span><span style="color:var(--ink2);font-size:15px">marco.defranco1@ingpec.eu · rispondiamo entro due giorni lavorativi</span></div></button>
-  <div class="t w4" style="cursor:default"><span class="k"><i></i>Sfondo</span><h3>Scegli l'animazione</h3><div class="opts" id="bgsel"><button data-m="0" class="on">Particelle e flussi</button><button data-m="1">Seta</button><button data-m="2">Vetro e metallo</button></div></div>
+  <button class="t w12" data-open="contatti" style="grid-column:1/-1"><span class="go">→</span><span class="k"><i></i>Contatti</span><p class="big2" id="parl">Parliamone.</p><div style="display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline"><span class="tel">389 329 5455</span><span style="color:var(--ink2);font-size:15px">marco.defranco1@ingpec.eu · rispondiamo entro due giorni lavorativi</span></div></button>
 </div></section>
+<section class="in">
+  <div class="blkh"><div><span class="k"><i></i>Servizi</span><h2>Cosa ti serve, cosa ricevi.</h2></div><p>Strutture solo in cemento armato e acciaio. Ogni lavoro ha un responsabile e un preventivo scritto prima di iniziare.</p></div>
+  <div class="svc" id="svc"></div>
+  <div class="blkh"><div><span class="k"><i></i>Domande frequenti</span><h2>Prima di chiamarci.</h2></div><p>Le domande che ci fanno più spesso al primo contatto.</p></div>
+  <div class="faq" id="faq"></div>
+</section>
 <div class="run b" id="run2"><div></div></div>
 </main>
+<div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893295455">Chiama</a><a href="#pratica">Che pratica ti serve?</a></div>
 
 <style>
 footer{position:relative;z-index:1;background:#fff;padding-block:clamp(50px,7vw,90px) 40px}
@@ -181,7 +259,6 @@ import { start } from './bg.js';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 let BG; try { BG = start($('#bg')); } catch (e) { console.warn(e); }
-$('#bgsel').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#bgsel button').forEach(x => x.classList.toggle('on', x === b)); BG && BG.set(+b.dataset.m); });
 
 /* --- contenuti --- */
 const SRV = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti, fine lavori e agibilità.'], ['Ristrutturazioni', 'Rilievo, progetto e direzione lavori, dall\'appartamento all\'edificio intero.'], ['Strutture', 'Nuove costruzioni e ampliamenti in cemento armato e acciaio: calcolo, relazione, tavole, deposito al Genio Civile.'], ['Sismica', 'Valutazione della sicurezza dell\'esistente, interventi locali, miglioramento e adeguamento sismico.'], ['Carpenterie', 'Scale, passerelle, accessi a serbatoi e disegni d\'officina.'], ['Cantiere', 'Direzione lavori, contabilità, fine lavori e collaudo.']];
@@ -214,9 +291,36 @@ const mp = (lo, la) => [(lo - 6.4) * .74 * 34, (47.3 - la) * 34], poly = a => 'M
 $('#map').innerHTML = `<path class="it" d="${poly(IT)}"/><path class="it" d="${poly(SI)}"/><path class="it" d="${poly(SA)}"/>` + PRJ.map(p => { const b = mp(p[2], p[3]); return `<path class="ln2" d="M${TO[0]} ${TO[1]}Q${(TO[0] + b[0]) / 2} ${Math.min(TO[1], b[1]) - 30} ${b[0]} ${b[1]}"/>`; }).join('') + PRJ.map((p, i) => { const b = mp(p[2], p[3]); return `<circle class="rg" id="rg${i}" cx="${b[0]}" cy="${b[1]}" r="5" opacity="0"/><circle class="pin" id="pn${i}" cx="${b[0]}" cy="${b[1]}" r="3.5"/>`; }).join('') + `<rect x="${TO[0] - 4}" y="${TO[1] - 4}" width="8" height="8" fill="#D0102A"/>`;
 let pi = 0; const showP = () => { $$('#map .pin').forEach((p, k) => p.classList.toggle('on', k === pi)); $('#pname').innerHTML = `<b>${PRJ[pi][0]}</b>${PRJ[pi][1]}`; };
 showP(); setInterval(() => { if (RM) return; pi = (pi + 1) % PRJ.length; showP(); }, 2600);
-/* quiz */
+/* che pratica ti serve: tre passi, poi la richiesta di richiamata */
+const Q = { i: -1, com: '', when: '' };
+const qgo = p => { $$('.qpane').forEach(x => x.classList.toggle('on', +x.dataset.p === p)); $$('#qsteps li').forEach((l, k) => { l.classList.toggle('on', k === p); l.classList.toggle('done', k < p); }); };
 $('#qopts').innerHTML = QZ.map((q, i) => `<button type="button" data-i="${i}">${q[0]}</button>`).join('');
-$('#qopts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const q = QZ[+b.dataset.i]; $$('#qopts button').forEach(x => x.classList.toggle('on', x === b)); scr($('#qti'), q[1]); $('#qtx').textContent = q[2]; $('#qsm').textContent = q[3] + ' Il titolo esatto dipende da Comune e Regione.'; });
+$('#qopts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Q.i = +b.dataset.i; $$('#qopts button').forEach(x => x.classList.toggle('on', x === b)); setTimeout(() => { qgo(1); $('#qcom').focus(); }, 180); });
+const n1 = () => { Q.com = $('#qcom').value.trim(); qgo(2); };
+$('#qnext1').addEventListener('click', n1); $('#qcom').addEventListener('keydown', e => { if (e.key === 'Enter') n1(); });
+$('#qwhen').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Q.when = b.textContent; const q = QZ[Q.i]; qgo(3); scr($('#qti'), q[1]); $('#qtx').textContent = q[2];
+  const reg = /torino|piemonte/i.test(Q.com) ? 'In Piemonte ' : /(milano|bergamo|bg|mi|lombardia|grezzago|canonica|boltiere|brembate)/i.test(Q.com) ? 'In Lombardia ' : '';
+  $('#qsm').textContent = q[3] + ' ' + (reg ? reg + 'lo verifichiamo sul regolamento del tuo Comune.' : 'Il titolo esatto dipende da Comune e Regione.'); });
+$('#qagain').addEventListener('click', () => { Q.i = -1; $$('#qopts button').forEach(x => x.classList.remove('on')); qgo(0); });
+$('#qform').addEventListener('submit', e => { e.preventDefault(); const nm = $('#qnm').value.trim(), tel = $('#qtel').value.trim(); if (!nm || !tel) { $('#qout').textContent = 'Scrivi nome e telefono, oppure chiama il 389 329 5455.'; return; }
+  const q = QZ[Q.i] || ['', ''], body = `Nome: ${nm}\nTelefono: ${tel}\nIntervento: ${q[0]}\nComune: ${Q.com || '-'}\nQuando: ${Q.when || '-'}\nIndicazione del sito: ${q[1]}`;
+  location.href = 'mailto:marco.defranco1@ingpec.eu?subject=' + encodeURIComponent('Richiamami: ' + q[0]) + '&body=' + encodeURIComponent(body);
+  $('#qout').textContent = 'Se la posta non si è aperta, chiama il 389 329 5455 o scrivi a marco.defranco1@ingpec.eu.'; });
+/* servizi e domande frequenti */
+const SVC2 = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti, agibilità', 'Planimetria catastale, atto di provenienza, qualche foto', 'La pratica completa, asseverata e depositata in Comune'],
+  ['Ristrutturazioni', 'Dall\'appartamento all\'edificio intero', 'Cosa vuoi cambiare e i documenti della casa', 'Rilievo, progetto, pratica e direzione lavori'],
+  ['Strutture in c.a. e acciaio', 'Nuove costruzioni, ampliamenti, sopraelevazioni', 'Progetto architettonico e, se c\'è, la relazione geologica', 'Relazione di calcolo, tavole e deposito al Genio Civile'],
+  ['Esistente e sismica', 'Valutazione, miglioramento, adeguamento', 'I documenti dell\'edificio e un sopralluogo', 'Valutazione della sicurezza e progetto dell\'intervento'],
+  ['Aperture nei muri portanti', 'Porte e varchi in muratura o c.a.', 'Planimetria e foto della parete', 'Verifica, progetto della cerchiatura e pratica'],
+  ['Carpenterie metalliche', 'Scale, passerelle, accessi a serbatoi', 'Ingombri, carichi e materiale richiesto', 'Calcolo, nodi e disegni d\'officina']];
+$('#svc').innerHTML = SVC2.map(s => `<a class="t on" href="#pratica"><span class="go">→</span><div><span class="k"><i></i>${s[1]}</span><h3 style="margin-top:10px">${s[0]}</h3></div><dl><dt>Cosa ti serve</dt><dd>${s[2]}</dd><dt>Cosa ricevi</dt><dd>${s[3]}</dd></dl></a>`).join('');
+const FAQ = [['CILA o SCIA: come capisco quale serve?', 'Dipende da cosa tocchi. Se lavori solo all\'interno senza toccare le strutture, di norma basta una CILA. Se intervieni sulle strutture, cambi i prospetti o i volumi, servono la SCIA o il permesso di costruire. Te lo diciamo dopo aver visto l\'immobile.'],
+  ['Quanto costa una pratica?', 'Il compenso lo calcoliamo sui parametri del DM 17/06/2016 e lo mettiamo per iscritto prima di iniziare, voce per voce. Dopo il primo contatto ti mandiamo il preventivo; se il lavoro non è nostro, te lo diciamo.'],
+  ['Quanto tempo ci vuole?', 'Dipende dal tipo di pratica e dal Comune. Nel preventivo scriviamo i tempi del nostro lavoro; per i tempi del Comune ti diciamo cosa aspettarti in base all\'ufficio.'],
+  ['Devo aprire una porta in un muro portante: serve l\'ingegnere?', 'Sì. Il muro va verificato, la cerchiatura va calcolata e l\'intervento va depositato prima di iniziare. Lo facciamo noi insieme alla pratica edilizia.'],
+  ['Lavorate solo a Torino?', 'Lavoriamo soprattutto a Torino e nella provincia di Milano, con ingegneri anche a Cosenza e Crotone. Per lavori in altre zone, chiedici.'],
+  ['Cosa devo preparare per il primo incontro?', 'Se le hai: planimetria catastale, atto di provenienza, foto e due righe su cosa vuoi fare. Il resto lo recuperiamo noi.']];
+$('#faq').innerHTML = FAQ.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 /* cinque assi che si accendono a turno */
 $('#ax').innerHTML = AX.map(a => `<li><b>${a[0]}</b></li>`).join('');
 let ai = 0; const showA = () => { $$('#ax li').forEach((l, k) => l.classList.toggle('on', k <= ai)); scr($('#axbig'), AX[ai][0]); $('#axtx').textContent = AX[ai][1]; };

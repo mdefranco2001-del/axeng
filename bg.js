@@ -38,7 +38,7 @@ export function start(canvas) {
           float dof = abs(-mv.z - uF);
           vR = step(.972, rnd);
           gl_PointSize = uPR * (1.4 + rnd*1.2 + vR*1.2 + dof*.55) * (30./-mv.z);
-          vA = (.55 + rnd*.4) / (1. + dof*.22); }`,
+          vA = (.7 + rnd*.3) / (1. + dof*.22); }`,
       fragmentShader: `varying float vR,vA; void main(){ float d = length(gl_PointCoord-.5); if(d>.5) discard; float a = smoothstep(.5,.0,d);
         vec3 c = mix(vec3(.11,.12,.14), vec3(.82,.06,.16), vR); gl_FragColor = vec4(c, a*vA); }` });
     const cloud = new THREE.Points(g, m); sc.add(cloud);
@@ -51,7 +51,7 @@ export function start(canvas) {
     let cur = 0, t0 = -10;
     return { sc, frame(t) { if (t - t0 > 6.5) { t0 = t; U.uA.value = cur; cur = (cur + 1) % gens.length; U.uB.value = cur; }
       U.uK.value = Math.min(1, (t - t0) / 2.8); U.uT.value = t; U.uM.value.set(sm.x * 19, sm.y * 11, 0);
-      cloud.rotation.y = t * .06 + skS * 2.4; cloud.rotation.x = .25 + sm.y * .15 - skS * .6; cloud.position.x = MOB ? 0 : 6; } };
+      cloud.rotation.y = t * .06 + skS * 2.4; cloud.rotation.x = .25 + sm.y * .15 - skS * .6; cloud.position.x = MOB ? 0 : 8; } };
   })();
 
   /* ===== 2. SETA: un telo di nastri che ondeggia con luce morbida ===== */
