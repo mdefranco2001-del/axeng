@@ -36,10 +36,15 @@ nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;m
 .mini{display:flex;align-items:stretch;gap:9px;text-decoration:none;font-size:23px}.mini .bar{width:.1em;background:var(--r)}.mini b{font-weight:900;letter-spacing:-.02em;line-height:1}
 nav .live{display:flex;gap:22px;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}nav .live b{color:var(--ink);font-weight:700}
 nav .dot{display:inline-block;width:7px;height:7px;background:var(--r);margin-right:6px;animation:pu 1.6s infinite}@keyframes pu{50%{opacity:.2}}
-@media(max-width:900px){nav .live{display:none}}
+.menu{display:flex;gap:4px}
+.menu a{display:block;position:relative;padding:10px 12px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--r);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.menu a:hover::after,.menu a.cur::after{transform:scaleX(1);transform-origin:left}
+html{scroll-padding-top:80px}
+@media(max-width:1000px){.menu{display:none}}
 </style>
 <nav><div class="in"><a class="mini" href="#"><span class="bar"></span><b>AXENG.</b></a>
-<div class="live"><span><span class="dot"></span>Ora a Torino <b id="clk">--:--</b></span><span>Sedi <b>Torino · Milano · Cosenza · Crotone</b></span></div>
+<ul class="menu"><li><a href="#servizi">Servizi</a></li><li><a href="#" data-open="progetti">Progetti</a></li><li><a href="#persone">Chi siamo</a></li><li><a href="#valori">Valori</a></li><li><a href="#" data-open="lavora">Lavora con noi</a></li><li><a href="#faq">Domande</a></li></ul><span id="clk" hidden></span>
 <a class="btn" href="#" data-open="contatti">Richiedi preventivo</a></div></nav>
 
 <style>
@@ -299,7 +304,7 @@ body.ready .proof li{opacity:1;transform:none}
   <button class="t w12" data-open="contatti" style="grid-column:1/-1"><span class="go">→</span><span class="k"><i></i>Contatti</span><p class="big2" id="parl">Parliamone.</p><div style="display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline"><span class="tel">389 329 5455</span><span style="color:var(--ink2);font-size:15px">marco.defranco1@ingpec.eu · rispondiamo entro due giorni lavorativi</span></div></button>
 </div></section>
 <section class="in">
-  <div class="blkh"><div><span class="k"><i></i>Servizi</span><h2>Cosa ti serve, cosa ricevi.</h2></div><p>Strutture solo in cemento armato e acciaio. Ogni lavoro ha un responsabile e un preventivo scritto prima di iniziare.</p></div>
+  <div class="blkh" id="servizi"><div><span class="k"><i></i>Servizi</span><h2>Cosa ti serve, cosa ricevi.</h2></div><p>Strutture solo in cemento armato e acciaio. Ogni lavoro ha un responsabile e un preventivo scritto prima di iniziare.</p></div>
   <div class="svc" id="svc"></div>
   <div class="blkh"><div><span class="k"><i></i>Domande frequenti</span><h2>Prima di chiamarci.</h2></div><p>Le domande che ci fanno più spesso al primo contatto.</p></div>
   <div class="faq" id="faq"></div>
@@ -456,6 +461,10 @@ const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritt
 $('#vlist').innerHTML = VV.map((v, i) => `<li><span class="vn">0${i + 1}</span><span class="vw">${v[0]}</span><span class="vt"><b>${v[1]}</b><span>${v[2]}</span></span></li>`).join('');
 const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io3.unobserve(e.target); } }), { threshold: .3 });
 $$('#vlist li').forEach(l => io3.observe(l));
+/* voce del menu evidenziata mentre scorri */
+const MS = [['servizi', 'Servizi'], ['persone', 'Chi siamo'], ['valori', 'Valori'], ['faq', 'Domande']];
+const mlinks = $$('.menu a');
+addEventListener('scroll', () => { let cur = ''; MS.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .4) cur = id; }); mlinks.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + cur)); }, { passive: true });
 /* movimento continuo: righe del titolo, nastri di testo, "Parliamone." */
 const lines = $$('#h1 .ln>span'), r1 = $('#run1>div'), r2 = $('#run2>div'), parl = $('#parl');
 const loop = t => { vel *= .9; const sp = 1 + Math.min(14, Math.abs(vel));
