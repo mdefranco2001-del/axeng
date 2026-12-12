@@ -8,22 +8,61 @@ export function start(canvas) {
   ren.toneMapping = THREE.ACESFilmicToneMapping; ren.outputColorSpace = THREE.SRGBColorSpace;
   const cam = new THREE.PerspectiveCamera(38, 1, .1, 300); cam.position.set(0, 0, 32);
   const mouse = new THREE.Vector2(), sm = new THREE.Vector2(), MOB = innerWidth < 760;
-  addEventListener('pointermove', e => { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); }, { passive: true });
+  let moved = false; addEventListener('pointermove', e => { moved = true; mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); }, { passive: true });
   let sk = 0, skS = 0; addEventListener('scroll', () => { sk = scrollY / Math.max(1, document.body.scrollHeight - innerHeight); }, { passive: true });
 
   /* ===== 1. PARTICELLE: una nuvola con profondità di campo che si ricompone tra forme ===== */
   const P = (() => {
     const sc = new THREE.Scene(), N = MOB ? 12000 : 26000;
-    const fib = (i, n, r) => { const y = 1 - (i / (n - 1)) * 2, rr = Math.sqrt(1 - y * y), th = i * 2.39996; return [Math.cos(th) * rr * r, y * r, Math.sin(th) * rr * r]; };
-    const helix = i => { const t = Math.random(), a = t * 6.283 * 3.2, s = i % 2 ? Math.PI : 0, r = 5 + Math.random() * .5; return Math.random() < .82 ? [Math.cos(a + s) * r, (t - .5) * 24, Math.sin(a + s) * r] : (() => { const k = Math.floor(t * 40) / 40, a2 = k * 6.283 * 3.2, u = Math.random() * 2 - 1; return [Math.cos(a2) * 5 * u, (k - .5) * 24, Math.sin(a2) * 5 * u]; })(); };
-    const grid = i => { const g = Math.ceil(Math.sqrt(N)), x = (i % g) / g - .5, z = Math.floor(i / g) / g - .5; const X = x * 46, Z = z * 30; return [X, Math.sin(X * .22) * 2.6 + Math.cos(Z * .3) * 2.2 - 3, Z]; };
-    const knot = () => { const t = Math.random() * 6.283, p = 2, q = 3, r = 6 + 2.2 * Math.cos(q * t); const c = [r * Math.cos(p * t), r * Math.sin(p * t), -2.2 * Math.sin(q * t)]; const j = 1.1; return [c[0] + (Math.random() - .5) * j, c[1] + (Math.random() - .5) * j, c[2] + (Math.random() - .5) * j]; };
-    const oc = document.createElement('canvas'); oc.width = 480; oc.height = 200; const o = oc.getContext('2d'); o.font = '900 190px Archivo, Arial'; o.textBaseline = 'middle'; o.fillText('AX', 40, 104);
-    const d = o.getImageData(0, 0, 480, 200).data, pts = []; for (let y = 0; y < 200; y += 2) for (let x = 0; x < 480; x += 2) if (d[(y * 480 + x) * 4 + 3] > 128) pts.push([(x - 190) / 11, -(y - 100) / 11, (Math.random() - .5) * 2]);
-    const ax = () => pts[Math.floor(Math.random() * pts.length)] || [0, 0, 0];
-    const gens = [i => fib(i, N, 10), helix, grid, knot, ax];
+    /* forme da progettisti: villetta, condominio, cantiere con gru, pianta quotata, quartiere */
+    const mk = () => ({ S: [], F: [] });
+    const L = (o, a, b) => o.S.push([a, b]);
+    const box = (o, x0, y0, z0, x1, y1, z1, faces) => { const P = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
+      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([i, j]) => L(o, P[i], P[j]));
+      if (faces) { o.F.push([[x0, y0, z1], [x1 - x0, 0, 0], [0, y1 - y0, 0]], [[x1, y0, z0], [0, 0, z1 - z0], [0, y1 - y0, 0]], [[x0, y0, z0], [x1 - x0, 0, 0], [0, y1 - y0, 0]], [[x0, y0, z0], [0, 0, z1 - z0], [0, y1 - y0, 0]]); } };
+    const win = (o, x0, y0, x1, y1, z) => { L(o, [x0, y0, z], [x1, y0, z]); L(o, [x1, y0, z], [x1, y1, z]); L(o, [x1, y1, z], [x0, y1, z]); L(o, [x0, y1, z], [x0, y0, z]); L(o, [(x0 + x1) / 2, y0, z], [(x0 + x1) / 2, y1, z]); };
+    const villa = (() => { const o = mk(); box(o, -8, -6, -5, 8, 0, 5, true);
+      for (const x of [-8.6, 8.6]) { L(o, [x, 0, -5.6], [x, 5, 0]); L(o, [x, 5, 0], [x, 0, 5.6]); }
+      L(o, [-8.6, 5, 0], [8.6, 5, 0]); L(o, [-8.6, 0, 5.6], [8.6, 0, 5.6]); L(o, [-8.6, 0, -5.6], [8.6, 0, -5.6]);
+      o.F.push([[-8.6, 0, 5.6], [17.2, 0, 0], [0, 5, -5.6]], [[-8.6, 0, -5.6], [17.2, 0, 0], [0, 5, 5.6]]);
+      win(o, -1, -6, 1, -2, 5); for (const x of [-6.5, -3.8, 2.6, 5.3]) win(o, x, -4.2, x + 1.6, -1.6, 5);
+      for (const z of [-3, 1.2]) { L(o, [8, -4.2, z], [8, -1.6, z]); L(o, [8, -4.2, z + 1.8], [8, -1.6, z + 1.8]); L(o, [8, -4.2, z], [8, -4.2, z + 1.8]); L(o, [8, -1.6, z], [8, -1.6, z + 1.8]); }
+      box(o, 3.5, 1.5, -2.6, 4.7, 6, -1.4); for (let x = -12; x <= 12; x += 1.5) L(o, [x, -6, 9], [x, -5, 9]); L(o, [-12, -5.2, 9], [12, -5.2, 9]); L(o, [0, -6, 5], [0, -6, 9]); return o; })();
+    const condo = (() => { const o = mk(); box(o, -9, -9, -5, 9, 9, 5, true);
+      for (let f = 0; f < 6; f++) { const y = -9 + f * 3; L(o, [-9, y, 5], [9, y, 5]); if (f) { box(o, -7.5, y - .15, 5, 7.5, y, 6.6); L(o, [-7.5, y + 1, 6.6], [7.5, y + 1, 6.6]); for (let x = -7.5; x <= 7.5; x += 1) L(o, [x, y, 6.6], [x, y + 1, 6.6]); }
+        for (let k = 0; k < 5; k++) { const x = -8 + k * 3.4; win(o, x + .4, y + .7, x + 2.2, y + 2.5, 5); } }
+      box(o, -9.3, 9, -5.3, 9.3, 9.8, 5.3); box(o, 2, 9.8, -2, 5, 11.5, 1); return o; })();
+    const site = (() => { const o = mk(); const X = [-9, -3, 3, 9], Z = [-5, 0, 5];
+      for (const x of X) for (const z of Z) L(o, [x, -9, z], [x, x > 3 ? 0 : 3, z]);
+      for (const y of [-6, -3, 0]) { for (const z of Z) L(o, [-9, y, z], [9, y, z]); for (const x of X) L(o, [x, y, -5], [x, y, 5]); o.F.push([[-9, y, -5], [18, 0, 0], [0, 0, 10]]); }
+      for (const z of Z) L(o, [-9, 3, z], [3, 3, z]);
+      for (let x = -9.8; x <= 9.8; x += 2.45) L(o, [x, -9, 6.2], [x, 1.5, 6.2]); for (let y = -9; y <= 1.5; y += 1.75) L(o, [-9.8, y, 6.2], [9.8, y, 6.2]);
+      const cx = 13, w = .9; for (const [a, b] of [[0, 0], [w, 0], [w, w], [0, w]]) L(o, [cx + a, -9, b], [cx + a, 17, b]);
+      for (let y = -9; y < 17; y += 1.6) { L(o, [cx, y, 0], [cx + w, y + 1.6, 0]); L(o, [cx, y, w], [cx + w, y + 1.6, w]); }
+      L(o, [cx + 6, 17, .45], [-14, 17, .45]); L(o, [cx + .45, 20, .45], [-14, 17, .45]); L(o, [cx + .45, 20, .45], [cx + 6, 17, .45]);
+      for (let x = cx; x > -14; x -= 1.6) L(o, [x, 17, .45], [x - .8, 16.2, .45]); L(o, [-14, 17, .45], [-14, 16.2, .45]); L(o, [-14, 16.2, .45], [cx, 16.2, .45]);
+      L(o, [-5, 16.2, .45], [-5, 6, .45]); box(o, -8, 5.6, .2, -2, 6, .7); return o; })();
+    const plan = (() => { const o = mk(), y = -3; const W = (x0, z0, x1, z1) => { L(o, [x0, y, z0], [x1, y, z1]); L(o, [x0, y + .01, z0 + .35], [x1, y + .01, z1 + .35]); };
+      const R = (x0, z0, x1, z1) => { W(x0, z0, x1, z0); W(x0, z1, x1, z1); L(o, [x0, y, z0], [x0, y, z1]); L(o, [x0 + .35, y, z0], [x0 + .35, y, z1]); L(o, [x1, y, z0], [x1, y, z1]); L(o, [x1 - .35, y, z0], [x1 - .35, y, z1]); };
+      R(-13, -8, 13, 8); W(-13, 0, -4, 0); W(-1, 0, 13, 0); L(o, [2, y, -8], [2, y, -2]); L(o, [2, y, 1], [2, y, 8]); L(o, [-5, y, 0], [-5, y, 8]); L(o, [7, y, -8], [7, y, 0]);
+      for (let k = 0; k <= 12; k++) { const a0 = k / 12 * Math.PI / 2, a1 = (k + 1) / 12 * Math.PI / 2; L(o, [-4 + 2.4 * Math.cos(a0), y, 2.4 * Math.sin(a0)], [-4 + 2.4 * Math.cos(a1), y, 2.4 * Math.sin(a1)]); }
+      L(o, [-13, y, 10], [13, y, 10]); for (const x of [-13, -5, 2, 7, 13]) L(o, [x, y, 9.4], [x, y, 10.6]); L(o, [15, y, -8], [15, y, 8]); for (const z of [-8, 0, 8]) L(o, [14.4, y, z], [15.6, y, z]);
+      for (let x = -12; x < -6; x += 1) o.F.push([[x, y, -7], [.8, 0, 0], [0, 0, 6]]); for (const [x, z] of [[9, -5], [-10, 4], [5, 5]]) box(o, x, y, z, x + 2.2, y + .9, z + 1.3);
+      return o; })();
+    const town = (() => { const o = mk(); [[-14, 6, 5], [-8, 11, 5], [-1, 15, 6], [6, 8, 5], [12, 12, 5], [-11, 4, 4.5, 7], [3, 5, 4, 7], [10, 6, 4, -8]].forEach(([x, h, w, z = 0]) => { box(o, x - w / 2, -8, z - 3, x + w / 2, -8 + h, z + 3, true); for (let y = -7; y < -8 + h - 1; y += 1.8) for (let k = 0; k < 2; k++) win(o, x - w / 2 + .6 + k * w / 2, y, x - w / 2 + w / 2 - .4 + k * w / 2, y + 1, z + 3); });
+      for (let x = -20; x <= 20; x += 2) L(o, [x, -8, -10], [x, -8, 10]); return o; })();
+    const SH = [villa, condo, site, plan, town];
+    const sampler = o => { const Ls = o.S.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])), T = Ls.reduce((p, q) => p + q, 0), cum = []; let c = 0; Ls.forEach(l => { c += l; cum.push(c); });
+      return () => { if (o.F.length && Math.random() < .16) { const f = o.F[Math.floor(Math.random() * o.F.length)], u = Math.random(), v = Math.random(); return [f[0][0] + f[1][0] * u + f[2][0] * v, f[0][1] + f[1][1] * u + f[2][1] * v, f[0][2] + f[1][2] * u + f[2][2] * v]; }
+        let r = Math.random() * T, lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < r) lo = m + 1; else hi = m; }
+        const [a, b] = o.S[lo], t = Math.random(), j = .06; return [a[0] + (b[0] - a[0]) * t + (Math.random() - .5) * j, a[1] + (b[1] - a[1]) * t + (Math.random() - .5) * j, a[2] + (b[2] - a[2]) * t + (Math.random() - .5) * j]; }; };
+    const tf = (g, f) => () => f(g());
+    const ca = Math.cos(.95), sa = Math.sin(.95);
+    const gens = SH.map(sampler);
+    gens[2] = tf(gens[2], p => [p[0] - 3, p[1], p[2]]);
+    gens[3] = tf(gens[3], p => { const y = p[1] + 3, z = p[2]; return [p[0] * 1.15, (y * ca - z * sa) * 1.15, (y * sa + z * ca) * 1.15]; });
     const g = new THREE.BufferGeometry(), A = gens.map(() => new Float32Array(N * 3)), rnd = new Float32Array(N);
-    for (let i = 0; i < N; i++) { gens.forEach((f, k) => A[k].set(f(i), i * 3)); rnd[i] = Math.random(); }
+    for (let i = 0; i < N; i++) { gens.forEach((f, k) => A[k].set(f(), i * 3)); rnd[i] = Math.random(); }
     g.setAttribute('position', new THREE.BufferAttribute(A[0], 3)); A.forEach((a, k) => g.setAttribute('s' + k, new THREE.BufferAttribute(a, 3))); g.setAttribute('rnd', new THREE.BufferAttribute(rnd, 1));
     const U = { uT: { value: 0 }, uA: { value: 0 }, uB: { value: 0 }, uK: { value: 1 }, uM: { value: new THREE.Vector3(99, 99, 0) }, uPR: { value: ren.getPixelRatio() }, uF: { value: 32 } };
     const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: U,
@@ -32,7 +71,7 @@ export function start(canvas) {
         void main(){ float k = smoothstep(rnd*.45, rnd*.45+.55, uK);
           vec3 p = mix(pk(uA), pk(uB), k);
           float burst = sin(k*3.1416);
-          p += vec3(sin(p.y*.3+uT*.7+rnd*6.28), cos(p.x*.25+uT*.6+rnd*3.1), sin(p.z*.3+uT*.5+rnd*9.)) * (.18 + 3.*burst);
+          p += vec3(sin(p.y*.3+uT*.7+rnd*6.28), cos(p.x*.25+uT*.6+rnd*3.1), sin(p.z*.3+uT*.5+rnd*9.)) * (.04 + 3.4*burst);
           vec3 dm = p - uM; float dd = length(dm.xy); p.xy += normalize(dm.xy+.001) * smoothstep(6.,0.,dd) * 2.6;
           vec4 mv = modelViewMatrix * vec4(p,1.); gl_Position = projectionMatrix * mv;
           float dof = abs(-mv.z - uF);
@@ -49,9 +88,9 @@ export function start(canvas) {
       fragmentShader: `void main(){ float d = length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor = vec4(.12,.13,.15, smoothstep(.5,.0,d)*.035); }` });
     sc.add(new THREE.Points(dg, dm));
     let cur = 0, t0 = -10;
-    return { sc, frame(t) { if (t - t0 > 6.5) { t0 = t; U.uA.value = cur; cur = (cur + 1) % gens.length; U.uB.value = cur; }
-      U.uK.value = Math.min(1, (t - t0) / 2.8); U.uT.value = t; U.uM.value.set(sm.x * 19, sm.y * 11, 0);
-      cloud.rotation.y = t * .06 + skS * 2.4; cloud.rotation.x = .25 + sm.y * .15 - skS * .6; cloud.position.x = MOB ? 0 : 8; } };
+    return { sc, frame(t) { if (t - t0 > 7.5) { t0 = t; U.uA.value = cur; cur = (cur + 1) % gens.length; U.uB.value = cur; }
+      U.uK.value = Math.min(1, (t - t0) / 2.8); U.uT.value = t; if (moved) U.uM.value.set(sm.x * 19 / .62 - 11, sm.y * 11 / .62, 0); else U.uM.value.set(999, 999, 0);
+      cloud.rotation.y = -.55 + Math.sin(t * .12) * .35 + skS * 1.6; cloud.rotation.x = .18 + sm.y * .1; cloud.position.x = MOB ? 0 : 7; cloud.scale.setScalar(MOB ? .5 : .62); } };
   })();
 
   /* ===== 2. SETA: un telo di nastri che ondeggia con luce morbida ===== */

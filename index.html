@@ -108,6 +108,53 @@ body.ready .proof li{opacity:1;transform:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-weight:400;font-size:28px;transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--ink2);max-width:72ch;padding-bottom:18px}
+
+/* parole dei titoli che salgono una alla volta */
+.sp .w3{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.05em}.sp .w3>span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.16,.8,.2,1)}
+.sp.in .w3>span{transform:none}
+/* per chi lavoriamo */
+.audg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.au{position:relative;background:rgba(255,255,255,.82);border:1px solid var(--ln);padding:26px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:12px;min-height:330px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s;opacity:0;transform:translateY(40px)}
+.au.in{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1),border-color .3s,background .3s}
+.au:hover{border-color:var(--ink);background:#fff;transform:translateY(-6px)}
+.au svg{width:76px;height:57px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s}
+.au.in svg{stroke-dashoffset:0}.au:hover svg{stroke:var(--r)}
+.au h3{font-size:clamp(22px,1.9vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.au p{color:var(--ink2);font-size:15px;line-height:1.5}
+.au .more{margin-top:auto;font-weight:700;font-size:15px;border-top:1px solid var(--ln);padding-top:14px;transition:color .3s,padding .3s}.au:hover .more{color:var(--r);padding-left:6px}
+@media(max-width:1000px){.audg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.audg{grid-template-columns:minmax(0,1fr)}.au{min-height:0}}
+/* valori: la pagina si ferma e i valori scorrono uno alla volta */
+.vals{height:520vh;position:relative;margin-top:60px}
+.vsticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;background:linear-gradient(90deg,rgba(246,245,242,.92) 0%,rgba(246,245,242,.7) 55%,rgba(246,245,242,.2) 100%)}
+.vgrid{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.vside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 60px;align-items:start;max-width:1100px}.vside .vhow{margin-top:0}.vside .vbar{grid-column:1/-1}
+@media(max-width:760px){.vside{grid-template-columns:minmax(0,1fr)}}
+.vnum{font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--ink2);margin:20px 0 6px;font-variant-numeric:tabular-nums}
+.vword{font-weight:900;font-size:clamp(70px,12vw,210px);letter-spacing:-.045em;line-height:.85;white-space:nowrap}
+.vword .l{display:inline-block;transition:transform .6s cubic-bezier(.16,.8,.2,1),opacity .5s}
+.vprom{font-weight:700;font-size:clamp(26px,2.6vw,42px);letter-spacing:-.02em;line-height:1.1}
+.vhow{margin-top:18px;color:var(--ink2);font-size:17px;line-height:1.5;max-width:44ch}.vhow b{display:block;color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.vbar{height:3px;background:var(--ln);margin-top:28px;position:relative}.vbar i{position:absolute;left:0;top:0;bottom:0;background:var(--r);width:0}
+@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}.vword{font-size:clamp(56px,16vw,120px)}}
+/* persone */
+.letter{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:30px 60px;background:rgba(255,255,255,.88);border:1px solid var(--ln);padding:clamp(24px,3.4vw,52px)}
+.who2{display:flex;flex-direction:column;gap:4px}.who2 b{font-size:22px;margin-top:14px}.who2 span{color:var(--ink2);font-size:14.5px}
+.ph{aspect-ratio:4/5;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:clamp(48px,6vw,90px);letter-spacing:-.03em;position:relative}
+.ph small{position:absolute;bottom:12px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a9a98}
+.ph.e{background:transparent;color:var(--ink3);border:1.5px dashed var(--ink3);font-size:40px}.ph.j{background:var(--r);font-size:60px}
+.lt .q{font-weight:700;font-size:clamp(26px,2.6vw,42px);line-height:1.15;letter-spacing:-.02em;margin-bottom:22px}
+.lt p{font-size:17px;line-height:1.6;color:var(--ink2);max-width:62ch;margin-bottom:14px}
+.lt .sig{font-weight:900;font-size:26px;color:var(--ink);letter-spacing:-.02em;margin-top:18px;border-top:2px solid var(--r);display:inline-block;padding-top:8px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.tm{background:rgba(255,255,255,.82);border:1px solid var(--ln);padding:16px;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);transition:transform .4s,border-color .3s}.tm:hover{transform:translateY(-5px);border-color:var(--ink)}
+.tm .ph{margin-bottom:10px}.tm b{font-size:17px}.tm span{font-size:14px;color:var(--ink2)}.tm.join .ph{color:#fff}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.revs figure{margin:0;background:rgba(255,255,255,.82);border:1.5px dashed var(--ink3);padding:26px;display:flex;flex-direction:column;gap:14px}
+.revs .qm{font-weight:900;font-size:80px;line-height:.55;color:var(--r)}.revs blockquote{margin:0;font-size:18px;color:var(--ink3);line-height:1.45}.revs figcaption{font-size:14px;color:var(--ink3)}.revs figcaption b{display:block;color:var(--ink2)}
+@media(max-width:900px){.letter{grid-template-columns:minmax(0,1fr)}.who2 .ph{max-width:240px}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.revs{grid-template-columns:minmax(0,1fr)}}
+/* chiusura */
+.final{padding-block:clamp(70px,10vw,140px) 50px}.final .fk{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.final h2{font-weight:900;font-size:clamp(46px,7vw,120px);letter-spacing:-.04em;line-height:.92;margin:14px 0 30px;max-width:14ch}
 /* barra fissa sul telefono */
 .dock{display:none}
 @media(max-width:760px){#bg{opacity:.4}}
@@ -126,6 +173,16 @@ body.ready .proof li{opacity:1;transform:none}
   </ul>
 </section>
 <section class="stage" aria-hidden="true"><div class="run" id="run1"><div></div></div><p class="stg in" id="stg"><span>Pratiche</span> · <span>Ristrutturazioni</span> · <span>Strutture in c.a. e acciaio</span> · <span>Sismica</span></p></section>
+
+<section class="aud in" id="perchi">
+  <div class="blkh"><div><span class="k"><i></i>Per chi lavoriamo</span><h2 class="sp">Ognuno arriva con un problema diverso.</h2></div><p>Ti diciamo subito se il lavoro è nostro, chi lo segue e cosa ti serve per partire.</p></div>
+  <div class="audg">
+    <a class="au" href="#pratica"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 44V22L32 6l26 16v22H6zM26 44V30h12v14"/></svg><h3>Ristrutturi casa</h3><p>Dal sopralluogo alla pratica in Comune, con una persona sola che segue progetto, strutture e permessi.</p><span class="more">Che pratica ti serve? →</span></a>
+    <a class="au" href="#pratica"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 44V10h20v34M28 44V20h28v24M14 16h8M14 24h8M14 32h8M34 26h16M34 34h16M4 44h56"/></svg><h3>Costruisci o ampli</h3><p>Progetto strutturale in cemento armato o acciaio, deposito al Genio Civile e direzione lavori.</p><span class="more">Parliamone →</span></a>
+    <a class="au" href="#" data-open="contatti"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 44h52M12 44V18h40v26M12 30h40M26 18V8h12v10M20 44V34h8v10"/></svg><h3>Sei un'impresa edile</h3><p>Calcoli, varianti e pratiche quando servono al cantiere, con tempi scritti e un riferimento sempre raggiungibile.</p><span class="more">Lavoriamo insieme →</span></a>
+    <a class="au" href="#" data-open="contatti"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M10 44V12M10 12h44M54 12v32M10 22l10 10 10-10 10 10 10-10 4 4M4 44h56"/></svg><h3>Hai un'azienda o un impianto</h3><p>Scale, passerelle, accessi a serbatoi e carpenterie, con calcolo dei nodi e disegni d'officina pronti.</p><span class="more">Chiedi una valutazione →</span></a>
+  </div>
+</section>
 
 <section class="quiz in" id="pratica">
   <div class="qhd"><div><span class="k"><i></i>Prima di iniziare</span><h2>Che pratica ti serve?</h2></div><p>Tre domande, una risposta di massima e, se vuoi, ti richiamiamo noi per confermarla.</p></div>
@@ -200,13 +257,37 @@ body.ready .proof li{opacity:1;transform:none}
 .t .big2{font-weight:900;font-size:clamp(56px,6vw,104px);letter-spacing:-.04em;line-height:.9}
 .tel{font-weight:700;font-size:22px;letter-spacing:-.01em}
 </style>
+<section class="vals" id="valori">
+  <div class="vsticky"><div class="in vgrid">
+    <div><span class="k"><i></i>I nostri valori</span><p class="vnum" id="vnum">01 / 05</p><p class="vword" id="vword">Rispetto</p></div>
+    <div class="vside"><p class="vprom" id="vprom"></p><p class="vhow"><b>Come lo vedi nel lavoro</b><span id="vhow"></span></p><div class="vbar"><i id="vbar"></i></div></div>
+  </div></div>
+</section>
+<section class="ppl2 in" id="persone">
+  <div class="blkh"><div><span class="k"><i></i>Le persone</span><h2 class="sp">Dietro ogni progetto c'è un nome e un numero di telefono.</h2></div><p>Ingegneri associati in quattro città, sullo stesso progetto e con le stesse regole.</p></div>
+  <div class="letter">
+    <div class="who2"><div class="ph">MD<small>foto da inserire</small></div><b>Marco Defranco</b><span>Ingegnere civile iunior · fondatore</span><span>Ordine degli Ingegneri di Crotone n. 77 · Torino</span></div>
+    <div class="lt"><p class="q">«Ho fondato AXENG. perché credo che progettare bene voglia dire prima di tutto ascoltare.»</p>
+      <p>Chi ristruttura casa o costruisce qualcosa di suo ci mette risparmi, tempo e progetti di vita. Merita un ingegnere che risponde al telefono, che spiega le cose e che firma solo quello che ha verificato.</p>
+      <p>Per questo lavoriamo da associati: ognuno porta la sua esperienza, nessuno lavora da solo e ogni calcolo passa per le mani di due persone. È il modo in cui vorrei fosse seguito un lavoro mio.</p>
+      <p class="sig">Marco Defranco</p></div>
+  </div>
+  <div class="team">
+    <div class="tm"><div class="ph e">MI</div><b>Nome da inserire</b><span>Socio · Milano</span></div>
+    <div class="tm"><div class="ph e">CS</div><b>Nome da inserire</b><span>Socio · Cosenza</span></div>
+    <div class="tm"><div class="ph e">KR</div><b>Nome da inserire</b><span>Socio · Crotone</span></div>
+    <a class="tm join" href="#" data-open="lavora"><div class="ph j">+</div><b>Il prossimo sei tu</b><span>Chi entra ne fa parte →</span></a>
+  </div>
+  <div class="blkh"><div><span class="k"><i></i>Cosa dicono di noi</span><h2 class="sp">Le parole dei nostri clienti.</h2></div><p>Le chiediamo a lavoro chiuso e le pubblichiamo così come ce le scrivono.</p></div>
+  <div class="revs"><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Ristrutturazione · Torino</figcaption></figure><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Recupero sottotetto · Lombardia</figcaption></figure><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Impresa edile</figcaption></figure></div>
+</section>
+<section class="stage" aria-hidden="true"><div class="run b" id="run2"><div></div></div></section>
+<section class="in"><div class="blkh" style="margin-top:20px"><div><span class="k"><i></i>Esplora</span><h2 class="sp">Tutto lo studio, in una pagina.</h2></div><p>Ogni riquadro apre la sua sezione.</p></div></section>
 <section class="in"><div class="grid" id="grid">
   <button class="t w5" data-open="servizi"><span class="go">→</span><span class="k"><i></i>Servizi</span><div><p class="rot" id="rot">Strutture</p></div><div class="chips" id="chips"></div></button>
   <button class="t w3" data-open="numeri"><span class="go">→</span><span class="k"><i></i>In numeri</span><div class="nums"><div><b data-to="6">0</b><span>lavori seguiti</span></div><div><b data-to="4">0</b><span>città</span></div><div><b data-to="1">0</b><span>responsabile per lavoro</span></div><div><b data-to="2">0</b><span>ingegneri su ogni calcolo</span></div></div></button>
   <button class="t w4 h2" data-open="progetti"><span class="go">→</span><span class="k"><i></i>Progetti</span><svg class="map" id="map" viewBox="0 0 320 370" aria-hidden="true"></svg><p class="pname" id="pname"></p></button>
-  <button class="t w6" data-open="societa"><span class="go">→</span><span class="k"><i></i>I cinque assi</span><div><p class="axbig" id="axbig">Rispetto</p><p class="axtx" id="axtx"></p></div><ul class="ax" id="ax"></ul></button>
   <button class="t w6" data-open="processo"><span class="go">→</span><span class="k"><i></i>Come lavoriamo</span><h3>Dal sopralluogo alle chiavi</h3><ol class="st" id="st"><div class="tr"><i></i></div></ol></button>
-  <button class="t w4" data-open="persone"><span class="go">→</span><span class="k"><i></i>Le persone</span><div class="ppl" id="ppl"></div><p class="who" id="who"></p></button>
   <button class="t w4" data-open="recensioni"><span class="go">→</span><span class="k"><i></i>Cosa dicono di noi</span><div class="qt">“</div><p class="qtx" id="qtx2"></p><p class="who"><b>Nome e cognome</b>Spazio per una recensione vera</p></button>
   <button class="t w4" data-open="garanzie"><span class="go">→</span><span class="k"><i></i>Perché fidarti</span><div class="tick"><ul id="tick"></ul></div></button>
   <button class="t w4" data-open="lavora"><span class="go">→</span><canvas class="net" id="net" aria-hidden="true"></canvas><span class="k"><i></i>Lavora con noi</span><h3>Chi entra ne fa parte.</h3><p>Ingegneri, architetti, geometri, da qualunque città.</p></button>
@@ -220,7 +301,7 @@ body.ready .proof li{opacity:1;transform:none}
   <div class="blkh"><div><span class="k"><i></i>Domande frequenti</span><h2>Prima di chiamarci.</h2></div><p>Le domande che ci fanno più spesso al primo contatto.</p></div>
   <div class="faq" id="faq"></div>
 </section>
-<div class="run b" id="run2"><div></div></div>
+<section class="final in"><p class="fk">Hai un progetto in testa?</p><h2 class="sp">Raccontacelo. Al resto pensiamo noi.</h2><div class="cta"><a class="btn mag" href="#pratica">Che pratica ti serve?</a><a class="btn o mag" href="tel:+393893295455">Chiama 389 329 5455</a><a class="btn o mag" href="#" data-open="contatti">Scrivici</a></div></section>
 </main>
 <div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893295455">Chiama</a><a href="#pratica">Che pratica ti serve?</a></div>
 
@@ -321,18 +402,10 @@ const FAQ = [['CILA o SCIA: come capisco quale serve?', 'Dipende da cosa tocchi.
   ['Lavorate solo a Torino?', 'Lavoriamo soprattutto a Torino e nella provincia di Milano, con ingegneri anche a Cosenza e Crotone. Per lavori in altre zone, chiedici.'],
   ['Cosa devo preparare per il primo incontro?', 'Se le hai: planimetria catastale, atto di provenienza, foto e due righe su cosa vuoi fare. Il resto lo recuperiamo noi.']];
 $('#faq').innerHTML = FAQ.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
-/* cinque assi che si accendono a turno */
-$('#ax').innerHTML = AX.map(a => `<li><b>${a[0]}</b></li>`).join('');
-let ai = 0; const showA = () => { $$('#ax li').forEach((l, k) => l.classList.toggle('on', k <= ai)); scr($('#axbig'), AX[ai][0]); $('#axtx').textContent = AX[ai][1]; };
-showA(); setInterval(() => { if (RM) return; ai = (ai + 1) % AX.length; showA(); }, 2800);
 /* processo */
 $('#st').insertAdjacentHTML('beforeend', STEPS.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join(''));
 let si = 0; const showS = () => { $$('#st li').forEach((l, k) => l.classList.toggle('on', k <= si)); $('#st .tr i').style.setProperty('--k', si / 3); };
 showS(); setInterval(() => { if (RM) return; si = (si + 1) % 4; showS(); }, 1700);
-/* persone */
-$('#ppl').innerHTML = PPL.map((p, i) => `<span class="av${i ? ' e' : ''}">${p[0]}</span>`).join('');
-let pp = 0; const showPP = () => { $$('#ppl .av').forEach((a, k) => a.classList.toggle('on', k === pp)); $('#who').innerHTML = `<b>${PPL[pp][1]}</b>${PPL[pp][2]}`; };
-showPP(); setInterval(() => { if (RM) return; pp = (pp + 1) % PPL.length; showPP(); }, 2400);
 /* recensioni: spazi, non testi inventati */
 const RV = ['Qui va la frase di un cliente, raccolta a lavoro chiuso.', 'Qui la seconda recensione: com\'è andata, in parole sue.', 'Qui la terza: un lavoro, una città, un nome vero.'];
 let rv = 0; const qt = $('#qtx2'); qt.textContent = RV[0]; setInterval(() => { if (RM) return; rv = (rv + 1) % RV.length; qt.style.opacity = 0; setTimeout(() => { qt.textContent = RV[rv]; qt.style.opacity = 1; }, 400); }, 3200);
@@ -366,6 +439,24 @@ $$('.t').forEach(t => { t.addEventListener('pointermove', e => { if (RM) return;
 $$('.mag').forEach(b => { b.addEventListener('pointermove', e => { if (RM) return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .25).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px)`; }); b.addEventListener('pointerleave', () => { b.style.transform = ''; }); });
 /* orologio */
 const tick = () => { try { $('#clk').textContent = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) {} }; tick(); setInterval(tick, 1000);
+
+/* titoli che salgono parola per parola, schede che entrano */
+$$('.sp').forEach(el => { let i = 0; el.innerHTML = el.textContent.split(' ').map(w => `<span class="w3"><span style="transition-delay:${(i++ * .06).toFixed(2)}s">${w}</span></span>`).join(' '); });
+const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io2.unobserve(e.target); const d = e.target.classList.contains('au') ? $$('.au').indexOf(e.target) * 110 : 0; setTimeout(() => e.target.classList.add('in'), d); }), { threshold: .2 });
+$$('.sp,.au').forEach(x => io2.observe(x));
+/* valori legati allo scorrimento */
+const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritto prima di iniziare. Le date che ti diamo le teniamo, e al telefono rispondiamo.'],
+  ['Crescita', 'Cresciamo con i lavori che ci affidi.', 'Ogni lavoro chiuso diventa metodo per il prossimo. Chi entra impara sui progetti veri, affiancato.'],
+  ['Formazione', 'Studiamo, perché il tuo progetto lo merita.', 'La norma si legge sul testo, non a memoria. Quello che impara uno di noi lo sa tutto lo studio.'],
+  ['Fiducia', 'Ti diciamo le cose come stanno.', 'Se una verifica non torna te lo diciamo subito, insieme alla soluzione. Niente sorprese a lavoro iniziato.'],
+  ['Sicurezza', 'La struttura deve reggere. Punto.', 'Ogni calcolo è fatto sulle NTC 2018 e ricontrollato da un secondo ingegnere, con articolo e tabella citati.']];
+const vals = $('#valori'); let vi = -1;
+const setV = i => { if (i === vi) return; vi = i; const w = $('#vword'); w.innerHTML = [...VV[i][0]].map((c, k) => `<span class="l" style="transform:translateY(${RM ? 0 : 40}px);opacity:0;transition-delay:${k * .03}s">${c}</span>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => w.querySelectorAll('.l').forEach(l => { l.style.transform = 'none'; l.style.opacity = 1; })));
+  $('#vnum').textContent = `0${i + 1} / 05`; $('#vprom').textContent = VV[i][1]; $('#vhow').textContent = VV[i][2]; };
+setV(0);
+const valTick = () => { const r = vals.getBoundingClientRect(), k = Math.max(0, Math.min(.9999, -r.top / (r.height - innerHeight))); setV(Math.floor(k * 5)); $('#vbar').style.width = (k * 100).toFixed(1) + '%'; };
+addEventListener('scroll', valTick, { passive: true });
 /* movimento continuo: righe del titolo, nastri di testo, "Parliamone." */
 const lines = $$('#h1 .ln>span'), r1 = $('#run1>div'), r2 = $('#run2>div'), parl = $('#parl');
 const loop = t => { vel *= .9; const sp = 1 + Math.min(14, Math.abs(vel));
