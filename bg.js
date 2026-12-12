@@ -5,8 +5,8 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function start(canvas) {
   const ren = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   ren.setPixelRatio(Math.min(2, devicePixelRatio || 1)); ren.setClearColor(0xffffff, 0);
-  ren.toneMapping = THREE.ACESFilmicToneMapping; ren.outputColorSpace = THREE.SRGBColorSpace;
-  const cam = new THREE.PerspectiveCamera(38, 1, .1, 300); cam.position.set(0, 0, 32);
+  ren.toneMapping = THREE.ACESFilmicToneMapping; ren.outputColorSpace = THREE.SRGBColorSpace; ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap;
+  const cam = new THREE.PerspectiveCamera(38, 1, .1, 400); cam.position.set(0, 0, 32);
   const mouse = new THREE.Vector2(), sm = new THREE.Vector2(), MOB = innerWidth < 760;
   let moved = false; addEventListener('pointermove', e => { moved = true; mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); }, { passive: true });
   let sk = 0, skS = 0; addEventListener('scroll', () => { sk = scrollY / Math.max(1, document.body.scrollHeight - innerHeight); }, { passive: true });
@@ -68,16 +68,19 @@ export function start(canvas) {
     const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: U,
       vertexShader: `attribute vec3 s0,s1,s2,s3,s4; attribute float rnd; uniform float uT,uA,uB,uK,uPR,uF; uniform vec3 uM; varying float vR,vA;
         vec3 pk(float i){ return i<.5?s0: i<1.5?s1: i<2.5?s2: i<3.5?s3: s4; }
-        void main(){ float k = smoothstep(rnd*.45, rnd*.45+.55, uK);
-          vec3 p = mix(pk(uA), pk(uB), k);
-          float burst = sin(k*3.1416);
-          p += vec3(sin(p.y*.3+uT*.7+rnd*6.28), cos(p.x*.25+uT*.6+rnd*3.1), sin(p.z*.3+uT*.5+rnd*9.)) * (.04 + 3.4*burst);
+        void main(){ float k = smoothstep(rnd*.6, rnd*.6+.4, uK);
+          float side = step(.5, k);
+          vec3 p = mix(pk(uA), pk(uB), side);
+          float fade = abs(k*2.-1.);
+          p.y += (1.-fade) * (side > .5 ? -1.6 : 1.6);
+          float burst = 0.;
+          p += vec3(sin(p.y*.3+uT*.7+rnd*6.28), cos(p.x*.25+uT*.6+rnd*3.1), sin(p.z*.3+uT*.5+rnd*9.)) * (.04 + .55*burst);
           vec3 dm = p - uM; float dd = length(dm.xy); p.xy += normalize(dm.xy+.001) * smoothstep(6.,0.,dd) * 2.6;
           vec4 mv = modelViewMatrix * vec4(p,1.); gl_Position = projectionMatrix * mv;
           float dof = abs(-mv.z - uF);
           vR = step(.972, rnd);
           gl_PointSize = uPR * (1.4 + rnd*1.2 + vR*1.2 + dof*.55) * (30./-mv.z);
-          vA = (.7 + rnd*.3) / (1. + dof*.22); }`,
+          vA = (.7 + rnd*.3) / (1. + dof*.22) * smoothstep(0., .35, fade); }`,
       fragmentShader: `varying float vR,vA; void main(){ float d = length(gl_PointCoord-.5); if(d>.5) discard; float a = smoothstep(.5,.0,d);
         vec3 c = mix(vec3(.11,.12,.14), vec3(.82,.06,.16), vR); gl_FragColor = vec4(c, a*vA); }` });
     const cloud = new THREE.Points(g, m); sc.add(cloud);
@@ -88,8 +91,8 @@ export function start(canvas) {
       fragmentShader: `void main(){ float d = length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor = vec4(.12,.13,.15, smoothstep(.5,.0,d)*.035); }` });
     sc.add(new THREE.Points(dg, dm));
     let cur = 0, t0 = -10;
-    return { sc, frame(t) { if (t - t0 > 7.5) { t0 = t; U.uA.value = cur; cur = (cur + 1) % gens.length; U.uB.value = cur; }
-      U.uK.value = Math.min(1, (t - t0) / 2.8); U.uT.value = t; if (moved) U.uM.value.set(sm.x * 19 / .62 - 11, sm.y * 11 / .62, 0); else U.uM.value.set(999, 999, 0);
+    return { sc, frame(t) { if (t - t0 > 9) { t0 = t; U.uA.value = cur; cur = (cur + 1) % gens.length; U.uB.value = cur; }
+      U.uK.value = Math.min(1, (t - t0) / 2.2); U.uT.value = t; if (moved) U.uM.value.set(sm.x * 19 / .62 - 11, sm.y * 11 / .62, 0); else U.uM.value.set(999, 999, 0);
       cloud.rotation.y = -.55 + Math.sin(t * .12) * .35 + skS * 1.6; cloud.rotation.x = .18 + sm.y * .1; cloud.position.x = MOB ? 0 : 7; cloud.scale.setScalar(MOB ? .5 : .62); } };
   })();
 
@@ -148,12 +151,55 @@ export function start(canvas) {
       grp.position.x = MOB ? -6 : 0; grp.rotation.y = sm.x * .25; grp.rotation.x = -sm.y * .12; } };
   })();
 
-  const MODES = [P, S, G];
+
+  /* ===== 4. RENDER: un isolato residenziale con un cantiere, luce e ombre vere ===== */
+  const RN = (() => {
+    const sc = new THREE.Scene(), BG = new THREE.Color('#f6f5f2'); sc.fog = new THREE.Fog(BG, 70, 190);
+    sc.add(new THREE.HemisphereLight(0xffffff, 0xd9d3c8, 1.25));
+    const sun = new THREE.DirectionalLight(0xfff1df, 2.6); sun.position.set(-40, 55, 30); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, near: 1, far: 160 }); sun.shadow.bias = -.0005; sc.add(sun);
+    const M = (c, r = .85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+    const conc = M(0xe7e3dc), white = M(0xf7f6f3), dark = M(0x2c2e32, .5), steel = M(0xb9bec4, .4, .6), redm = M(0xb3242c, .5, .3), grass = M(0xe2dfd6, 1);
+    const glass = new THREE.MeshStandardMaterial({ color: 0x9aa6b0, roughness: .08, metalness: .2, transparent: true, opacity: .42 });
+    const add = (g, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; sc.add(o); return o; };
+    const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+    const gr = add(new THREE.PlaneGeometry(500, 500), grass, 0, 0, 0); gr.rotation.x = -Math.PI / 2; gr.castShadow = false;
+    add(B(70, .08, 6), M(0xd6d2ca, 1), 0, .04, 14);
+    /* palazzo residenziale: solai a sbalzo, pilastri, facciata vetrata; gli ultimi due piani in costruzione */
+    const X0 = 8, W = 22, D = 12, H = 3.3, NF = 7;
+    for (let f = 0; f <= NF; f++) { const y = f * H; add(B(W + (f ? 2.4 : 0), .34, D + (f ? 3 : 0)), f >= 6 ? conc : white, X0, y + .17, f ? 1.5 : 0); }
+    for (let f = 0; f < NF; f++) { const y = f * H + .34, open = f >= 5;
+      for (let i = 0; i <= 5; i++) for (const z of [-D / 2 + .3, D / 2 - .3]) add(B(.45, H - .34, .45), conc, X0 - W / 2 + .3 + i * (W - .6) / 5, y + (H - .34) / 2, z);
+      if (!open) { add(B(W - .6, H - .9, .06), glass, X0, y + (H - .34) / 2, D / 2 - .1); add(B(W - .6, H - .9, .06), glass, X0, y + (H - .34) / 2, -D / 2 + .1);
+        if (f) { add(B(W + 2.2, 1.05, .05), glass, X0, y + .5, D / 2 + 2.9); for (let i = 0; i <= 5; i++) add(B(.08, H - .8, .08), dark, X0 - W / 2 + .3 + i * (W - .6) / 5, y + (H - .8) / 2, D / 2 - .05); } } }
+    add(B(4, 3, 4), white, X0 + 5, NF * H + 1.5, -2);
+    /* ponteggio sui piani in costruzione */
+    for (let i = 0; i <= 12; i++) add(B(.07, 2 * H + 1, .07), steel, X0 - W / 2 - 1 + i * (W + 2) / 12, 5 * H + H, D / 2 + 4.2);
+    for (let j = 0; j <= 4; j++) add(B(W + 2, .07, .07), steel, X0, 5 * H + j * (2 * H) / 4, D / 2 + 4.2);
+    /* gru a torre */
+    const cx = X0 + W / 2 + 7, top = 40;
+    for (const [a, b] of [[0, 0], [1.4, 0], [1.4, 1.4], [0, 1.4]]) add(B(.16, top, .16), white, cx + a, top / 2, -3 + b);
+    for (let y = 1; y < top; y += 2.2) { add(B(1.4, .08, .08), white, cx + .7, y, -3); add(B(1.4, .08, .08), white, cx + .7, y, -1.6); add(B(.08, .08, 1.4), white, cx, y, -2.3); add(B(.08, .08, 1.4), white, cx + 1.4, y, -2.3); }
+    add(B(46, .5, 1.3), white, cx - 16, top + .25, -2.3); add(B(12, .5, 1.3), white, cx + 6, top + .25, -2.3); add(B(3, 2.2, 2), conc, cx + 10, top - .6, -2.3); add(B(2, 2, 2), white, cx - 1, top - 1.2, -2.3);
+    add(new THREE.CylinderGeometry(.04, .04, 14), dark, cx - 14, top - 7, -2.3); add(B(.6, .5, .5), redm, cx - 14, top - 14.2, -2.3);
+    const beam = add(B(6, .35, .2), redm, cx - 14, top - 15.2, -2.3);
+    /* villetta e alberi */
+    const vx = -22; add(B(13, 6, 9), white, vx, 3, 2);
+    const roof = new THREE.Shape(); roof.moveTo(-7.2, 0); roof.lineTo(0, 4); roof.lineTo(7.2, 0); roof.lineTo(-7.2, 0);
+    const rg = new THREE.ExtrudeGeometry(roof, { depth: 10, bevelEnabled: false }); rg.translate(0, 0, -5); add(rg, M(0x9a9da2, .7), vx, 6, 2);
+    for (const x of [-4, -1, 3.5]) add(B(1.6, 2, .1), dark, vx + x, 3.6, 6.55); add(B(1.6, 3, .1), dark, vx + 1.2, 1.5, 6.55);
+    const tree = (x, z, s) => { add(new THREE.CylinderGeometry(.18 * s, .25 * s, 3 * s), M(0x8a8174), x, 1.5 * s, z); add(new THREE.IcosahedronGeometry(1.9 * s, 1), M(0xd2d4cc, 1), x, 4 * s, z); };
+    [[-34, 9, 1.2], [-12, 10, 1], [-30, -6, 1.4], [26, 11, 1.1], [-6, -14, 1.3], [40, -8, 1.2], [-40, -2, 1]].forEach(a => tree(...a));
+    add(B(10, 4, 8), white, -2, 2, -24); add(B(14, 9, 9), white, 30, 4.5, -26); add(B(9, 14, 9), white, -30, 7, -30);
+    return { sc, bg: BG, frame(t) { beam.rotation.y = Math.sin(t * .35) * .25; }, cam(t) { const a = .75 + skS * 1.3 + Math.sin(t * .05) * .06 + sm.x * .05, r = MOB ? 78 : 66;
+      cam.position.set(Math.sin(a) * r, 16 + skS * 10 + sm.y * 2, Math.cos(a) * r); cam.lookAt(MOB ? 4 : -13, 10, 0); } };
+  })();
+  const MODES = [P, S, G, RN];
   let mode = 0;
   const size = () => { ren.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); };
   addEventListener('resize', size); size();
   const loop = now => { const t = RM ? 4 : now / 1000; sm.lerp(mouse, .045); skS += (sk - skS) * .06;
-    MODES[mode].frame(t); cam.position.set(sm.x * 1.6, sm.y * 1.1, 32); cam.lookAt(0, 0, 0); ren.render(MODES[mode].sc, cam); if (!RM) requestAnimationFrame(loop); };
+    MODES[mode].frame(t); if (MODES[mode].cam) MODES[mode].cam(t); else { cam.position.set(sm.x * 1.6, sm.y * 1.1, 32); cam.lookAt(0, 0, 0); } ren.render(MODES[mode].sc, cam); if (!RM) requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
   return { set(m) { mode = m; if (RM) requestAnimationFrame(loop); } };
 }

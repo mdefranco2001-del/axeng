@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AXENG. Ingegneri civili associati</title>
+<meta name="description" content="AXENG. Ingegneri civili associati: strutture in cemento armato e acciaio, sismica ed esistente, pratiche edilizie e direzione lavori. Torino, Milano, Cosenza, Crotone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* IDEA dopo la sigla d'ingresso si arriva alla plancia: riquadri di vetro bianco su un'animazione astratta che non spiega niente, sta lì e respira; ogni riquadro si muove e apre la sua pagina
+   COLOUR bianco e vetro, nero #0B0B0B, grigi, rosso #D0102A come accento
+   TYPE solo Archivo: 900 nome e parole grandi, 700 titoli ed etichette, 500 menu, 400 testo */
+:root{color-scheme:light;--ink:#0B0B0B;--ink2:#5C5C5C;--ink3:#9a9a98;--ln:rgba(11,11,11,.1);--r:#D0102A;--bg:#f6f5f2;--glass:rgba(255,255,255,.5)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.in{max-width:1440px;margin:0 auto;padding-inline:max(3vw,14px)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;font:700 15px Archivo,Arial,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink)}.btn.o{background:transparent;color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.k{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}.k i{width:8px;height:8px;background:var(--r)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AXENG. Ingegneri civili associati","description":"Pratiche edilizie, ristrutturazioni, strutture in cemento armato e acciaio, sismica ed esistente.","telephone":"+39 389 329 5455","email":"marco.defranco1@ingpec.eu","areaServed":["Torino","Milano","Cosenza","Crotone"],"url":"https://mdefranco2001-del.github.io/axeng/"}</script>
+</head>
+<body>
+<div class="pvs" aria-label="Anteprima: scegli lo sfondo"><span>Anteprima sfondo</span><a href="index.html">Flussi</a><a href="render.html" class="on">Render</a></div>
+<style>.pvs{position:fixed;left:14px;bottom:14px;z-index:70;display:flex;align-items:center;gap:4px;background:#fff;border:2px solid #0B0B0B;padding:4px;font:700 13px Archivo,Arial,sans-serif}.pvs span{padding:0 8px;color:#5C5C5C;font-size:11px;letter-spacing:.14em;text-transform:uppercase}.pvs a{padding:9px 12px;text-decoration:none;color:#0B0B0B}.pvs a.on{background:#0B0B0B;color:#fff}@media(max-width:760px){.pvs{bottom:66px}}</style>
+<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block"></canvas>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,245,242,.8),rgba(246,245,242,.35) 45%,rgba(246,245,242,0) 70%)"></div>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:rgba(246,245,242,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.mini{display:flex;align-items:stretch;gap:9px;text-decoration:none;font-size:23px}.mini .bar{width:.1em;background:var(--r)}.mini b{font-weight:900;letter-spacing:-.02em;line-height:1}
+nav .live{display:flex;gap:22px;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}nav .live b{color:var(--ink);font-weight:700}
+nav .dot{display:inline-block;width:7px;height:7px;background:var(--r);margin-right:6px;animation:pu 1.6s infinite}@keyframes pu{50%{opacity:.2}}
+@media(max-width:900px){nav .live{display:none}}
+</style>
+<nav><div class="in"><a class="mini" href="#"><span class="bar"></span><b>AXENG.</b></a>
+<div class="live"><span><span class="dot"></span>Ora a Torino <b id="clk">--:--</b></span><span>Sedi <b>Torino · Milano · Cosenza · Crotone</b></span></div>
+<a class="btn" href="#" data-open="contatti">Richiedi preventivo</a></div></nav>
+
+<style>
+main{position:relative;z-index:1;padding-bottom:40px}
+/* titolo in movimento */
+.top{padding-block:clamp(34px,5vw,70px) 18px}
+.top h1{font-weight:900;font-size:clamp(46px,7.4vw,124px);line-height:.92;letter-spacing:-.035em}
+.top h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.top h1 .ln>span{display:inline-block;will-change:transform}
+.top h1 .w{display:inline-block;transform:translateY(110%)}
+body.ready .top h1 .w{animation:up 1s cubic-bezier(.16,.8,.2,1) forwards}
+html.splash{overflow:hidden}
+@keyframes up{to{transform:none}}
+.top .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-top:22px}
+.top p{color:var(--ink2);font-size:clamp(16px,1.3vw,19px);max-width:56ch;line-height:1.5}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+/* scritte che scorrono */
+.run{overflow:hidden;white-space:nowrap;padding-block:6px;border-block:1px solid var(--ln);margin-block:18px 14px}
+.run div{display:inline-flex;will-change:transform}
+.run span{font-weight:900;font-size:clamp(26px,3.2vw,50px);letter-spacing:-.02em;padding-right:.6em}
+.run span::after{content:"";display:inline-block;width:.22em;height:.22em;background:var(--r);margin-left:.6em;vertical-align:.2em}
+.run.b span{font-weight:400;color:var(--ink3)}.run.b span::after{background:var(--ink3)}
+.pitch{font-size:clamp(17px,1.4vw,21px)!important;max-width:52ch!important;color:var(--ink2)}.pitch b{color:var(--ink);font-weight:700}
+.btn .sm{font-weight:500;font-size:12px;opacity:.7;margin-left:2px}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.proof li{padding:14px 16px 0 0;display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .8s cubic-bezier(.16,.8,.2,1)}
+.proof li+li{padding-left:16px;border-left:1px solid var(--ln)}
+body.ready .proof li{opacity:1;transform:none}
+.proof b{font-size:16px;font-weight:700}.proof span{font-size:14px;color:var(--ink2)}
+@media(max-width:800px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof li:nth-child(3){padding-left:0;border-left:0}}
+/* fascia libera: qui il flusso si vede pieno */
+.stage{height:62vh;min-height:380px;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.stage .run{border:0;margin:0}.stage .run span{font-size:clamp(26px,3.4vw,52px);letter-spacing:-.025em}
+.stg{position:absolute;left:0;right:0;bottom:18px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+/* che pratica ti serve: il centro della pagina */
+.quiz{padding-block:10px 40px}
+.qhd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:18px}
+.qhd h2{font-weight:900;font-size:clamp(40px,5vw,80px);letter-spacing:-.035em;line-height:.95}
+.qhd p{color:var(--ink2);max-width:44ch}
+.qbox{background:rgba(255,255,255,.9);border:1px solid var(--ink);padding:clamp(20px,3vw,40px);min-height:330px;position:relative}
+.qsteps{display:flex;gap:6px;margin-bottom:26px;counter-reset:q}
+.qsteps li{flex:1;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding-top:10px;border-top:3px solid var(--ln);counter-increment:q;transition:color .3s,border-color .3s}
+.qsteps li::before{content:counter(q) "  "}
+.qsteps li.on{color:var(--ink);border-color:var(--ink)}.qsteps li.done{color:var(--ink2);border-color:var(--r)}
+.qpane{display:none}.qpane.on{display:block;animation:qin .5s cubic-bezier(.16,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.qpane h3{font-size:clamp(22px,2vw,30px);font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+.opts.big button{font-size:16px;min-height:52px;padding:0 20px}
+.qrow{display:flex;flex-wrap:wrap;gap:10px}
+.qrow input{flex:1 1 220px;font:16px Archivo,Arial,sans-serif;border:1.5px solid var(--ink);padding:0 14px;min-height:52px;background:#fff;color:var(--ink)}
+.qhint{font-size:13.5px;color:var(--ink2);margin-top:10px}
+.qres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 26px;align-items:center;border-left:4px solid var(--r);padding:6px 0 6px 22px;margin-bottom:22px}
+.qres .ti{font-weight:900;font-size:clamp(44px,5vw,76px);letter-spacing:-.035em;line-height:1}
+.qres .qtx{font-size:18px;line-height:1.45}.qres small{display:block;color:var(--ink2);font-size:13.5px;margin-top:6px}
+.qform{border-top:1px solid var(--ln);padding-top:18px}.qform h3{font-size:20px;margin-bottom:12px}
+.qagain{position:absolute;right:20px;top:20px;border:0;background:none;text-decoration:underline;cursor:pointer;font-size:14px;color:var(--ink2)}
+/* servizi: cosa ti serve, cosa ricevi */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.svc .t{min-height:0;grid-column:auto;text-decoration:none;color:var(--ink)}.svc dl{margin:0;display:grid;gap:8px}.svc dt{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}.svc dd{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.45}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}}
+.blkh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin:56px 0 18px}
+.blkh h2{font-weight:900;font-size:clamp(34px,4vw,64px);letter-spacing:-.035em;line-height:.95}
+.blkh p{color:var(--ink2);max-width:46ch}
+/* domande frequenti */
+.faq{border-top:2px solid var(--ink);background:rgba(255,255,255,.82)}
+.faq details{border-bottom:1px solid var(--ln);padding:0 18px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;font-size:clamp(17px,1.4vw,21px);font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:28px;transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--ink2);max-width:72ch;padding-bottom:18px}
+
+/* parole dei titoli che salgono una alla volta */
+.sp .w3{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.05em}.sp .w3>span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.16,.8,.2,1)}
+.sp.in .w3>span{transform:none}
+/* per chi lavoriamo */
+.audg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.au{position:relative;background:rgba(255,255,255,.82);border:1px solid var(--ln);padding:26px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:12px;min-height:330px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s;opacity:0;transform:translateY(40px)}
+.au.in{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1),border-color .3s,background .3s}
+.au:hover{border-color:var(--ink);background:#fff;transform:translateY(-6px)}
+.au svg{width:76px;height:57px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s}
+.au.in svg{stroke-dashoffset:0}.au:hover svg{stroke:var(--r)}
+.au h3{font-size:clamp(22px,1.9vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.au p{color:var(--ink2);font-size:15px;line-height:1.5}
+.au .more{margin-top:auto;font-weight:700;font-size:15px;border-top:1px solid var(--ln);padding-top:14px;transition:color .3s,padding .3s}.au:hover .more{color:var(--r);padding-left:6px}
+@media(max-width:1000px){.audg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.audg{grid-template-columns:minmax(0,1fr)}.au{min-height:0}}
+/* valori: la pagina si ferma e i valori scorrono uno alla volta */
+.vals{height:520vh;position:relative;margin-top:60px}
+.vsticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;background:linear-gradient(90deg,rgba(246,245,242,.92) 0%,rgba(246,245,242,.7) 55%,rgba(246,245,242,.2) 100%)}
+.vgrid{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.vside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 60px;align-items:start;max-width:1100px}.vside .vhow{margin-top:0}.vside .vbar{grid-column:1/-1}
+@media(max-width:760px){.vside{grid-template-columns:minmax(0,1fr)}}
+.vnum{font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--ink2);margin:20px 0 6px;font-variant-numeric:tabular-nums}
+.vword{font-weight:900;font-size:clamp(70px,12vw,210px);letter-spacing:-.045em;line-height:.85;white-space:nowrap}
+.vword .l{display:inline-block;transition:transform .6s cubic-bezier(.16,.8,.2,1),opacity .5s}
+.vprom{font-weight:700;font-size:clamp(26px,2.6vw,42px);letter-spacing:-.02em;line-height:1.1}
+.vhow{margin-top:18px;color:var(--ink2);font-size:17px;line-height:1.5;max-width:44ch}.vhow b{display:block;color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.vbar{height:3px;background:var(--ln);margin-top:28px;position:relative}.vbar i{position:absolute;left:0;top:0;bottom:0;background:var(--r);width:0}
+@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}.vword{font-size:clamp(56px,16vw,120px)}}
+/* persone */
+.letter{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:30px 60px;background:rgba(255,255,255,.88);border:1px solid var(--ln);padding:clamp(24px,3.4vw,52px)}
+.who2{display:flex;flex-direction:column;gap:4px}.who2 b{font-size:22px;margin-top:14px}.who2 span{color:var(--ink2);font-size:14.5px}
+.ph{aspect-ratio:4/5;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:clamp(48px,6vw,90px);letter-spacing:-.03em;position:relative}
+.ph small{position:absolute;bottom:12px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9a9a98}
+.ph.e{background:transparent;color:var(--ink3);border:1.5px dashed var(--ink3);font-size:40px}.ph.j{background:var(--r);font-size:60px}
+.lt .q{font-weight:700;font-size:clamp(26px,2.6vw,42px);line-height:1.15;letter-spacing:-.02em;margin-bottom:22px}
+.lt p{font-size:17px;line-height:1.6;color:var(--ink2);max-width:62ch;margin-bottom:14px}
+.lt .sig{font-weight:900;font-size:26px;color:var(--ink);letter-spacing:-.02em;margin-top:18px;border-top:2px solid var(--r);display:inline-block;padding-top:8px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.tm{background:rgba(255,255,255,.82);border:1px solid var(--ln);padding:16px;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);transition:transform .4s,border-color .3s}.tm:hover{transform:translateY(-5px);border-color:var(--ink)}
+.tm .ph{margin-bottom:10px}.tm b{font-size:17px}.tm span{font-size:14px;color:var(--ink2)}.tm.join .ph{color:#fff}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.revs figure{margin:0;background:rgba(255,255,255,.82);border:1.5px dashed var(--ink3);padding:26px;display:flex;flex-direction:column;gap:14px}
+.revs .qm{font-weight:900;font-size:80px;line-height:.55;color:var(--r)}.revs blockquote{margin:0;font-size:18px;color:var(--ink3);line-height:1.45}.revs figcaption{font-size:14px;color:var(--ink3)}.revs figcaption b{display:block;color:var(--ink2)}
+@media(max-width:900px){.letter{grid-template-columns:minmax(0,1fr)}.who2 .ph{max-width:240px}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.revs{grid-template-columns:minmax(0,1fr)}}
+/* chiusura */
+.final{padding-block:clamp(70px,10vw,140px) 50px}.final .fk{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.final h2{font-weight:900;font-size:clamp(46px,7vw,120px);letter-spacing:-.04em;line-height:.92;margin:14px 0 30px;max-width:14ch}
+/* barra fissa sul telefono */
+.dock{display:none}
+@media(max-width:760px){#bg{opacity:.4}}
+@media(max-width:760px){.dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(110%);transition:transform .4s}body.ready .dock{transform:none}.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:700;text-decoration:none}.dock a:first-child{background:#fff;color:var(--ink);border-top:1px solid var(--ink)}.dock a:last-child{background:var(--ink);color:#fff}footer{padding-bottom:90px}}
+</style>
+<main>
+<section class="top in">
+  <h1 id="h1"><span class="ln"><span data-dx="-.06">Al tuo fianco,</span></span><span class="ln"><span data-dx=".09">in ogni progetto.</span></span></h1>
+  <div class="row"><p class="pitch">Ristrutturi casa o devi fare una pratica a Torino? <b>Progetto, strutture e pratica li segue una persona sola</b>, dal sopralluogo al Comune. Ingegneri civili associati, anche a Milano, Cosenza e Crotone.</p>
+  <div class="cta"><a class="btn mag" href="#pratica">Che pratica ti serve? <span class="sm">30 secondi</span></a><a class="btn o mag" href="tel:+393893295455">Chiama 389 329 5455</a></div></div>
+  <ul class="proof" id="proof">
+    <li><b>Iscritti all'Ordine</b><span>Ingegneri di Crotone, n. 77</span></li>
+    <li><b>Un solo responsabile</b><span>dal sopralluogo alla fine lavori</span></li>
+    <li><b>Preventivo scritto</b><span>prima di iniziare, voce per voce</span></li>
+    <li><b>Due ingegneri per calcolo</b><span>chi lo fa e chi lo ricontrolla</span></li>
+  </ul>
+</section>
+<section class="stage" aria-hidden="true"><div class="run" id="run1"><div></div></div></section>
+
+<section class="aud in" id="perchi">
+  <div class="blkh"><div><span class="k"><i></i>Per chi lavoriamo</span><h2 class="sp">Ognuno arriva con un problema diverso.</h2></div><p>Ti diciamo subito se il lavoro è nostro, chi lo segue e cosa ti serve per partire.</p></div>
+  <div class="audg">
+    <a class="au" href="#pratica"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 44V22L32 6l26 16v22H6zM26 44V30h12v14"/></svg><h3>Ristrutturi casa</h3><p>Dal sopralluogo alla pratica in Comune, con una persona sola che segue progetto, strutture e permessi.</p><span class="more">Che pratica ti serve? →</span></a>
+    <a class="au" href="#pratica"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 44V10h20v34M28 44V20h28v24M14 16h8M14 24h8M14 32h8M34 26h16M34 34h16M4 44h56"/></svg><h3>Costruisci o ampli</h3><p>Progetto strutturale in cemento armato o acciaio, deposito al Genio Civile e direzione lavori.</p><span class="more">Parliamone →</span></a>
+    <a class="au" href="#" data-open="contatti"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 44h52M12 44V18h40v26M12 30h40M26 18V8h12v10M20 44V34h8v10"/></svg><h3>Sei un'impresa edile</h3><p>Calcoli, varianti e pratiche quando servono al cantiere, con tempi scritti e un riferimento sempre raggiungibile.</p><span class="more">Lavoriamo insieme →</span></a>
+    <a class="au" href="#" data-open="contatti"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M10 44V12M10 12h44M54 12v32M10 22l10 10 10-10 10 10 10-10 4 4M4 44h56"/></svg><h3>Hai un'azienda o un impianto</h3><p>Scale, passerelle, accessi a serbatoi e carpenterie, con calcolo dei nodi e disegni d'officina pronti.</p><span class="more">Chiedi una valutazione →</span></a>
+  </div>
+</section>
+
+<section class="quiz in" id="pratica">
+  <div class="qhd"><div><span class="k"><i></i>Prima di iniziare</span><h2>Che pratica ti serve?</h2></div><p>Tre domande, una risposta di massima e, se vuoi, ti richiamiamo noi per confermarla.</p></div>
+  <div class="qbox">
+    <ol class="qsteps" id="qsteps"><li class="on">Intervento</li><li>Dove</li><li>Quando</li><li>Risposta</li></ol>
+    <div class="qpane on" data-p="0"><h3>Cosa vuoi fare?</h3><div class="opts big" id="qopts"></div></div>
+    <div class="qpane" data-p="1"><h3>In quale Comune si trova l'immobile?</h3><div class="qrow"><input id="qcom" placeholder="Es. Torino, Grezzago, Canonica d'Adda" autocomplete="address-level2"><button class="btn" type="button" id="qnext1">Avanti</button></div><p class="qhint">Conta perché le regole cambiano da Regione a Regione e da Comune a Comune.</p></div>
+    <div class="qpane" data-p="2"><h3>Quando vorresti iniziare?</h3><div class="opts big" id="qwhen"><button type="button">Il prima possibile</button><button type="button">Entro tre mesi</button><button type="button">Sto valutando</button></div></div>
+    <div class="qpane" data-p="3"><div class="qres"><div class="ti" id="qti">?</div><div><p class="qtx" id="qtx"></p><small id="qsm"></small></div></div>
+      <form class="qform" id="qform"><h3>Te lo confermiamo con una chiamata</h3><div class="qrow"><input id="qnm" placeholder="Nome" autocomplete="given-name" required><input id="qtel" type="tel" placeholder="Telefono" autocomplete="tel" required><button class="btn" type="submit">Richiamami</button></div>
+      <p class="qhint" id="qout">Si apre la tua posta con la richiesta già scritta. Oppure chiama il 389 329 5455.</p></form>
+      <button type="button" class="qagain" id="qagain">Ricomincia</button></div>
+  </div>
+</section>
+
+<style>
+/* la plancia */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(210px,auto);gap:16px}
+.t{position:relative;grid-column:span 4;background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--ln);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;cursor:pointer;text-align:left;
+  opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1),border-color .3s,background .3s}
+.t.on{opacity:1;transform:none}
+.t:hover{border-color:var(--ink);background:rgba(255,255,255,.86)}
+.t h3{font-size:clamp(21px,1.7vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.t p{color:var(--ink2);font-size:14.5px;line-height:1.45}
+.t .go{position:absolute;right:16px;top:16px;width:38px;height:38px;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .25s,color .25s,transform .4s}
+.t:hover .go{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+.w8{grid-column:span 8}.w6{grid-column:span 6}.w5{grid-column:span 5}.w3{grid-column:span 3}.h2{grid-row:span 2}
+@media(max-width:1100px){.t,.w8,.w6,.w5,.w3{grid-column:span 6}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.t,.w8,.w6,.w5,.w3{grid-column:auto}.h2{grid-row:auto}}
+/* contenuti vivi dei riquadri */
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.nums b{display:block;font-weight:900;font-size:clamp(40px,3.6vw,60px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.nums span{font-size:13px;color:var(--ink2);line-height:1.35;display:block}
+.t .rot{font-weight:900;font-size:clamp(44px,5vw,84px);letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12.5px;font-weight:600;padding:5px 10px;border:1px solid var(--ln);background:#fff;transition:background .3s,color .3s}.chips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.map{width:100%;height:100%;max-height:300px}
+.map .it{fill:rgba(255,255,255,.7);stroke:var(--ink);stroke-width:1}
+.map .ln2{fill:none;stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 4;animation:dash 4s linear infinite}@keyframes dash{to{stroke-dashoffset:-70}}
+.map .pin{fill:var(--ink)}.map .pin.on{fill:var(--r)}.map .rg{fill:none;stroke:var(--r);stroke-width:1.3}
+.t .pname{font-size:14px;color:var(--ink2);min-height:2.9em}.pname b{color:var(--ink);display:block;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font-weight:600;font-size:13.5px;min-height:38px;padding:0 12px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;transition:background .2s,color .2s}
+.opts button:hover,.opts button.on{background:var(--ink);color:#fff}
+.ans{border-left:3px solid var(--r);background:rgba(255,255,255,.8);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center;min-height:86px}
+.ans .ti{grid-row:span 2;font-weight:900;font-size:30px;letter-spacing:-.03em;line-height:1;max-width:6ch}.ans p{color:var(--ink);font-size:13.5px}.ans small{font-size:12px;color:var(--ink2)}
+.ax{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.ax li{padding:10px 10px 0 0;position:relative;transition:opacity .4s;opacity:.35}
+.ax li.on{opacity:1}
+.ax li::before{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;background:var(--ink);transition:background .3s}.ax li.on::before{background:var(--r)}
+.ax b{display:block;font-size:clamp(15px,1.3vw,19px);font-weight:700;margin-top:6px}
+.t .axbig{font-weight:900;font-size:clamp(40px,4.4vw,72px);letter-spacing:-.035em;line-height:1}
+.t .axtx{font-size:14.5px;color:var(--ink2);min-height:2.9em}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.st .tr{position:absolute;left:0;right:0;top:6px;height:2px;background:var(--ln)}.st .tr i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--k,0));transition:transform .7s}
+.st li{padding-top:24px;position:relative;opacity:.35;transition:opacity .4s}.st li.on{opacity:1}
+.st li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;background:#fff;border:2px solid var(--ink)}.st li.on::before{background:var(--r);border-color:var(--r)}
+.st b{display:block;font-size:16px;font-weight:700;line-height:1.15}.st span{font-size:13px;color:var(--ink2);line-height:1.35;display:block;margin-top:4px}
+.ppl{display:flex;gap:8px}.ppl .av{width:58px;height:58px;display:grid;place-items:center;font-weight:900;font-size:19px;background:var(--ink);color:#fff;transition:transform .5s}
+.ppl .av.e{background:transparent;color:var(--ink3);border:1.5px dashed var(--ink3)}
+.ppl .av.on{transform:translateY(-6px)}
+.who{font-size:14px;color:var(--ink2)}.who b{display:block;color:var(--ink);font-size:17px}
+.qt{font-weight:900;font-size:60px;line-height:.5;color:var(--r)}
+.t .qtx{font-size:15.5px;color:var(--ink3);line-height:1.45;transition:opacity .4s}
+.tick{height:120px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+.tick ul{animation:tk 16s linear infinite}.tick li{padding:7px 0;font-size:15px;display:flex;gap:10px;align-items:baseline}.tick li::before{content:"";width:8px;height:8px;background:var(--r);flex:none;transform:translateY(-1px)}
+@keyframes tk{to{transform:translateY(-50%)}}
+.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85}
+.bars{display:flex;flex-direction:column;gap:9px}.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
+.bars i{height:6px;background:rgba(11,11,11,.08);position:relative}.bars i u{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.bars em{font-style:normal;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.stack{position:relative;height:92px}.stack span{position:absolute;left:0;right:20%;padding:12px 14px;background:#fff;border:1px solid var(--ln);font-weight:700;font-size:14.5px;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s}
+.t .big2{font-weight:900;font-size:clamp(56px,6vw,104px);letter-spacing:-.04em;line-height:.9}
+.tel{font-weight:700;font-size:22px;letter-spacing:-.01em}
+</style>
+<section class="vals" id="valori">
+  <div class="vsticky"><div class="in vgrid">
+    <div><span class="k"><i></i>I nostri valori</span><p class="vnum" id="vnum">01 / 05</p><p class="vword" id="vword">Rispetto</p></div>
+    <div class="vside"><p class="vprom" id="vprom"></p><p class="vhow"><b>Come lo vedi nel lavoro</b><span id="vhow"></span></p><div class="vbar"><i id="vbar"></i></div></div>
+  </div></div>
+</section>
+<section class="ppl2 in" id="persone">
+  <div class="blkh"><div><span class="k"><i></i>Le persone</span><h2 class="sp">Dietro ogni progetto c'è un nome e un numero di telefono.</h2></div><p>Ingegneri associati in quattro città, sullo stesso progetto e con le stesse regole.</p></div>
+  <div class="letter">
+    <div class="who2"><div class="ph">MD<small>foto da inserire</small></div><b>Marco Defranco</b><span>Ingegnere civile iunior · fondatore</span><span>Ordine degli Ingegneri di Crotone n. 77 · Torino</span></div>
+    <div class="lt"><p class="q">«Ho fondato AXENG. perché credo che progettare bene voglia dire prima di tutto ascoltare.»</p>
+      <p>Chi ristruttura casa o costruisce qualcosa di suo ci mette risparmi, tempo e progetti di vita. Merita un ingegnere che risponde al telefono, che spiega le cose e che firma solo quello che ha verificato.</p>
+      <p>Per questo lavoriamo da associati: ognuno porta la sua esperienza, nessuno lavora da solo e ogni calcolo passa per le mani di due persone. È il modo in cui vorrei fosse seguito un lavoro mio.</p>
+      <p class="sig">Marco Defranco</p></div>
+  </div>
+  <div class="team">
+    <div class="tm"><div class="ph e">MI</div><b>Nome da inserire</b><span>Socio · Milano</span></div>
+    <div class="tm"><div class="ph e">CS</div><b>Nome da inserire</b><span>Socio · Cosenza</span></div>
+    <div class="tm"><div class="ph e">KR</div><b>Nome da inserire</b><span>Socio · Crotone</span></div>
+    <a class="tm join" href="#" data-open="lavora"><div class="ph j">+</div><b>Il prossimo sei tu</b><span>Chi entra ne fa parte →</span></a>
+  </div>
+  <div class="blkh"><div><span class="k"><i></i>Cosa dicono di noi</span><h2 class="sp">Le parole dei nostri clienti.</h2></div><p>Le chiediamo a lavoro chiuso e le pubblichiamo così come ce le scrivono.</p></div>
+  <div class="revs"><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Ristrutturazione · Torino</figcaption></figure><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Recupero sottotetto · Lombardia</figcaption></figure><figure><div class="qm">“</div><blockquote>Spazio per la recensione di un cliente vero.</blockquote><figcaption><b>Nome e cognome</b>Impresa edile</figcaption></figure></div>
+</section>
+<section class="stage" aria-hidden="true"><div class="run b" id="run2"><div></div></div></section>
+<section class="in"><div class="blkh" style="margin-top:20px"><div><span class="k"><i></i>Esplora</span><h2 class="sp">Tutto lo studio, in una pagina.</h2></div><p>Ogni riquadro apre la sua sezione.</p></div></section>
+<section class="in"><div class="grid" id="grid">
+  <button class="t w5" data-open="servizi"><span class="go">→</span><span class="k"><i></i>Servizi</span><div><p class="rot" id="rot">Strutture</p></div><div class="chips" id="chips"></div></button>
+  <button class="t w3" data-open="numeri"><span class="go">→</span><span class="k"><i></i>In numeri</span><div class="nums"><div><b data-to="6">0</b><span>lavori seguiti</span></div><div><b data-to="4">0</b><span>città</span></div><div><b data-to="1">0</b><span>responsabile per lavoro</span></div><div><b data-to="2">0</b><span>ingegneri su ogni calcolo</span></div></div></button>
+  <button class="t w4 h2" data-open="progetti"><span class="go">→</span><span class="k"><i></i>Progetti</span><svg class="map" id="map" viewBox="0 0 320 370" aria-hidden="true"></svg><p class="pname" id="pname"></p></button>
+  <button class="t w6" data-open="processo"><span class="go">→</span><span class="k"><i></i>Come lavoriamo</span><h3>Dal sopralluogo alle chiavi</h3><ol class="st" id="st"><div class="tr"><i></i></div></ol></button>
+  <button class="t w4" data-open="recensioni"><span class="go">→</span><span class="k"><i></i>Cosa dicono di noi</span><div class="qt">“</div><p class="qtx" id="qtx2"></p><p class="who"><b>Nome e cognome</b>Spazio per una recensione vera</p></button>
+  <button class="t w4" data-open="garanzie"><span class="go">→</span><span class="k"><i></i>Perché fidarti</span><div class="tick"><ul id="tick"></ul></div></button>
+  <button class="t w4" data-open="lavora"><span class="go">→</span><canvas class="net" id="net" aria-hidden="true"></canvas><span class="k"><i></i>Lavora con noi</span><h3>Chi entra ne fa parte.</h3><p>Ingegneri, architetti, geometri, da qualunque città.</p></button>
+  <button class="t w4" data-open="area"><span class="go">→</span><span class="k"><i></i>Area clienti</span><h3>La tua commessa, in chiaro</h3><div class="bars" id="bars"></div></button>
+  <button class="t w4" data-open="approfondimenti"><span class="go">→</span><span class="k"><i></i>Approfondimenti</span><div class="stack" id="stack"></div></button>
+  <button class="t w12" data-open="contatti" style="grid-column:1/-1"><span class="go">→</span><span class="k"><i></i>Contatti</span><p class="big2" id="parl">Parliamone.</p><div style="display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline"><span class="tel">389 329 5455</span><span style="color:var(--ink2);font-size:15px">marco.defranco1@ingpec.eu · rispondiamo entro due giorni lavorativi</span></div></button>
+</div></section>
+<section class="in">
+  <div class="blkh"><div><span class="k"><i></i>Servizi</span><h2>Cosa ti serve, cosa ricevi.</h2></div><p>Strutture solo in cemento armato e acciaio. Ogni lavoro ha un responsabile e un preventivo scritto prima di iniziare.</p></div>
+  <div class="svc" id="svc"></div>
+  <div class="blkh"><div><span class="k"><i></i>Domande frequenti</span><h2>Prima di chiamarci.</h2></div><p>Le domande che ci fanno più spesso al primo contatto.</p></div>
+  <div class="faq" id="faq"></div>
+</section>
+<section class="final in"><p class="fk">Hai un progetto in testa?</p><h2 class="sp">Raccontacelo. Al resto pensiamo noi.</h2><div class="cta"><a class="btn mag" href="#pratica">Che pratica ti serve?</a><a class="btn o mag" href="tel:+393893295455">Chiama 389 329 5455</a><a class="btn o mag" href="#" data-open="contatti">Scrivici</a></div></section>
+</main>
+<div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893295455">Chiama</a><a href="#pratica">Che pratica ti serve?</a></div>
+
+<style>
+footer{position:relative;z-index:1;background:#fff;padding-block:clamp(50px,7vw,90px) 40px}
+footer .wm{display:flex;align-items:stretch;gap:.22em;font-size:clamp(70px,15vw,240px);line-height:.8}footer .wm i{width:.1em;background:var(--r)}footer .wm b{font-weight:900;letter-spacing:-.03em}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:34px;padding-top:18px;border-top:1px solid var(--ink);font-size:13.5px;color:var(--ink2)}
+/* pagina che si apre dal riquadro */
+.pnl{position:fixed;inset:0;z-index:60;background:#fff;overflow-y:auto;overscroll-behavior:contain;clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1);visibility:hidden}
+.pnl.open{clip-path:inset(0 0 0 0);visibility:visible}
+.pbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.pbar .in{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.pbar .x{width:48px;height:48px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-size:20px;transition:background .2s,color .2s,transform .4s}.pbar .x:hover{background:var(--ink);color:#fff;transform:rotate(90deg)}
+.phd{padding-block:clamp(40px,6vw,90px) 30px;border-bottom:1px solid var(--ink)}
+.phd h2{font-weight:900;font-size:clamp(52px,8vw,140px);letter-spacing:-.04em;line-height:.9}
+.phd h2 .w{display:inline-block;overflow:hidden;vertical-align:top}.phd h2 .w span{display:inline-block;transform:translateY(105%)}
+.pnl.open .phd h2 .w span{transform:none;transition:transform 1s cubic-bezier(.16,.8,.2,1) .35s}
+.phd p{color:var(--ink2);font-size:clamp(17px,1.4vw,21px);max-width:52ch;margin-top:18px}
+.pbody{padding-block:36px 90px}
+.li3 li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 30px;padding:20px 0;border-bottom:1px solid var(--ln)}
+.li3 b{font-size:22px;font-weight:700;letter-spacing:-.01em}.li3 span{color:var(--ink2)}
+@media(max-width:700px){.li3 li{grid-template-columns:minmax(0,1fr)}}
+.fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
+.fm label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink2)}.fm .full{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{font:16px Archivo,Arial,sans-serif;border:1.5px solid var(--ink);padding:12px 14px;min-height:50px;background:#fff;color:var(--ink)}
+.fm textarea{min-height:130px}
+.prv h3{font-size:20px;margin:26px 0 6px}.prv p{color:var(--ink2);max-width:70ch}
+.ok{display:none;margin-top:16px;border-left:3px solid var(--r);padding:12px 16px;background:#f4f4f3}.ok.on{display:block}
+@media(max-width:700px){.fm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer><div class="in"><div class="wm" aria-hidden="true"><i></i><b>AXENG.</b></div><div class="row"><span>AXENG. Ingegneri civili associati · Ing. iunior Marco Defranco, Ordine degli Ingegneri di Crotone n. 77</span><span>389 329 5455 · marco.defranco1@ingpec.eu</span><span>Torino · Milano · Cosenza · Crotone · <a href="#" data-open="privacy">Privacy</a></span></div></div></footer>
+<div class="pnl" id="pnl" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="pbar"><div class="in"><a class="mini" href="#" id="pHome"><span class="bar"></span><b>AXENG.</b></a><button class="x" id="pX" aria-label="Chiudi e torna alla plancia">✕</button></div></div><div class="in" id="pB"></div></div>
+
+<script type="module">
+import { start } from './bg.js';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+let BG; try { BG = start($('#bg')); BG.set(3); } catch (e) { console.warn(e); }
+
+/* --- contenuti --- */
+const SRV = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti, fine lavori e agibilità.'], ['Ristrutturazioni', 'Rilievo, progetto e direzione lavori, dall\'appartamento all\'edificio intero.'], ['Strutture', 'Nuove costruzioni e ampliamenti in cemento armato e acciaio: calcolo, relazione, tavole, deposito al Genio Civile.'], ['Sismica', 'Valutazione della sicurezza dell\'esistente, interventi locali, miglioramento e adeguamento sismico.'], ['Carpenterie', 'Scale, passerelle, accessi a serbatoi e disegni d\'officina.'], ['Cantiere', 'Direzione lavori, contabilità, fine lavori e collaudo.']];
+const PRJ = [['Scuola primaria, Rende (CS)', 'Adeguamento sismico, in raggruppamento di professionisti', 16.18, 39.33], ['Fabbricato su tre piani, Canonica d\'Adda (BG)', 'Ristrutturazione con aumento di volumetria', 9.54, 45.58], ['Accessi a serbatoi, Nerviano (MI)', 'Scale e piattaforme in acciaio inox', 8.98, 45.55], ['Edificio residenziale, Grezzago (MI)', 'SCIA e recupero del sottotetto', 9.5, 45.59], ['Sottotetto, Boltiere (BG)', 'Inquadramento normativo e rilievo', 9.58, 45.6], ['Depositi GPL, Piemonte', 'Planimetrie con le distanze di sicurezza', 7.9, 45.2]];
+const QZ = [['Rifare gli interni', 'CILA', 'Lavori interni senza toccare le strutture: basta una comunicazione asseverata.', 'Niente calcoli da depositare.'], ['Aprire un muro portante', 'SCIA', 'Si tocca la struttura: progetto, calcoli e deposito sismico.', 'Prima si verifica il muro, poi la cerchiatura.'], ['Recuperare il sottotetto', 'SCIA o PdC', 'Dipende dalla legge regionale e dalle altezze utili.', 'Spesso serve anche intervenire sul tetto.'], ['Ampliare o sopraelevare', 'Permesso', 'Aumento di volume, con verifica sismica dell\'edificio.', 'L\'esistente va valutato per intero.'], ['Costruire da zero', 'Permesso', 'Permesso di costruire, progetto strutturale completo e deposito.', 'Dal rilievo del terreno al collaudo.'], ['Mettere in sicurezza', 'Verifica', 'Si parte dalla vulnerabilità sismica, poi si sceglie l\'intervento.', 'Miglioramento o adeguamento, NTC 2018.']];
+const AX = [['Rispetto', 'Per il tuo tempo e il tuo budget: il costo prima di iniziare, le date rispettate.'], ['Crescita', 'Chi entra impara su progetti veri, affiancato, e i lavori diventano più grandi.'], ['Formazione', 'La norma si studia sul testo, e quello che impara uno lo sa tutto lo studio.'], ['Fiducia', 'Diciamo le cose come stanno, anche quando una verifica non torna.'], ['Sicurezza', 'Del calcolo: verifiche sulle NTC, ogni numero ricontrollato da un secondo ingegnere.']];
+const STEPS = [['Sopralluogo', 'Vediamo l\'edificio e ascoltiamo cosa vuoi fare.'], ['Preventivo', 'Prestazioni, prezzo e tempi scritti, voce per voce.'], ['Progetto e pratiche', 'Calcoli, elaborati e titolo edilizio depositato.'], ['Cantiere e chiavi', 'Direzione lavori fino a fine lavori e collaudo.']];
+const PPL = [['MD', 'Marco Defranco', 'Ingegnere civile iunior · fondatore · Torino'], ['MI', 'Nome da inserire', 'Socio · Milano'], ['CS', 'Nome da inserire', 'Socio · Cosenza'], ['KR', 'Nome da inserire', 'Socio · Crotone']];
+const GAR = [['Iscritti all\'Ordine', 'Ordine degli Ingegneri di Crotone, n. 77. Firmiamo quello che progettiamo.'], ['Norma citata, sempre', 'Ogni verifica riporta articolo e tabella delle NTC 2018 e della Circolare 2019.'], ['Due ingegneri per calcolo', 'Chi calcola e chi ricontrolla non sono mai la stessa persona.'], ['Preventivo scritto', 'Prestazioni, compenso e tempi su carta, sui parametri del DM 17/06/2016.'], ['Un responsabile', 'Un nome e un numero per tutto il lavoro.'], ['Polizza professionale', 'Responsabilità civile professionale, come previsto per chi esercita.']];
+const ART = ['CILA o SCIA: come capire quale serve', 'Il recupero del sottotetto in Lombardia', 'Aprire un muro portante: la cerchiatura', 'Miglioramento o adeguamento sismico?', 'Cosa c\'è dentro un preventivo da ingegnere'];
+
+/* --- titolo: parole che salgono, poi le righe scivolano con lo scorrimento --- */
+let wi = 0; $$('#h1 .ln>span').forEach(s => { s.innerHTML = s.textContent.split(' ').map(w => `<span class="w" style="animation-delay:${(.15 + wi++ * .09).toFixed(2)}s">${w}</span>`).join(' '); });
+/* --- scritte che scorrono, accelerano quando scorri --- */
+const fill = (el, words) => { el.innerHTML = Array(4).fill(words).flat().map(w => `<span>${w}</span>`).join(''); };
+fill($('#run1>div'), ['Strutture', 'Sismica', 'Pratiche edilizie', 'Ristrutturazioni', 'Carpenterie metalliche', 'Direzione lavori']);
+fill($('#run2>div'), ['Rispetto', 'Crescita', 'Formazione', 'Fiducia', 'Sicurezza']);
+let ox1 = 0, ox2 = 0, vel = 0, ly = scrollY;
+addEventListener('scroll', () => { vel += (scrollY - ly) * .3; ly = scrollY; }, { passive: true });
+/* --- riquadri --- */
+$('#chips').innerHTML = SRV.map(s => `<span>${s[0]}</span>`).join('');
+const scr = (el, txt) => { if (RM) { el.textContent = txt; return; } const ch = 'AXENG0123456789'; let f = 0; const run = () => { el.textContent = txt.split('').map((c, i) => i < f / 12 * txt.length || c === ' ' ? c : ch[Math.floor(Math.random() * ch.length)]).join(''); if (f++ < 12) requestAnimationFrame(run); else el.textContent = txt; }; run(); };
+let ri = 0; const chips = $$('#chips span'); chips[0].classList.add('on');
+setInterval(() => { if (RM) return; ri = (ri + 1) % SRV.length; scr($('#rot'), SRV[ri][0]); chips.forEach((c, k) => c.classList.toggle('on', k === ri)); }, 2200);
+/* mappa */
+const IT = [[7.5,43.8],[8.2,44.3],[8.9,44.4],[9.8,44.1],[10.3,43.5],[10.5,43.0],[10.9,42.6],[11.8,42.1],[12.2,41.7],[13.0,41.3],[13.6,41.2],[14.0,40.9],[14.4,40.6],[14.9,40.4],[15.3,40.1],[15.7,39.9],[16.0,39.4],[16.1,38.9],[15.9,38.4],[15.6,38.1],[15.7,37.95],[16.1,37.95],[16.5,38.4],[16.9,38.9],[17.15,39.1],[17.1,39.5],[16.6,39.7],[16.5,40.0],[17.0,40.4],[17.5,40.3],[18.0,40.0],[18.4,39.8],[18.5,40.2],[18.0,40.65],[17.3,40.95],[16.9,41.15],[16.1,41.9],[15.8,41.9],[15.1,41.95],[14.7,42.2],[14.2,42.5],[13.6,43.3],[13.5,43.65],[12.9,43.95],[12.4,44.25],[12.3,44.6],[12.3,45.1],[12.5,45.5],[13.2,45.7],[13.8,45.6],[13.6,46.1],[13.7,46.5],[12.4,46.9],[11.5,47.05],[10.5,46.85],[10.0,46.4],[9.4,46.45],[9.1,46.0],[8.5,46.3],[8.1,46.2],[7.6,45.95],[7.0,45.8],[6.8,45.4],[6.7,45.0],[7.0,44.6],[7.5,44.1],[7.5,43.8]];
+const SI = [[15.6,38.25],[15.2,38.3],[14.5,38.1],[13.9,38.05],[13.4,38.2],[13.0,38.1],[12.5,38.0],[12.45,37.6],[12.8,37.5],[13.4,37.3],[13.9,37.15],[14.4,37.0],[14.9,36.7],[15.2,36.9],[15.3,37.2],[15.1,37.5],[15.3,37.8],[15.6,38.25]];
+const SA = [[9.2,41.25],[9.6,41.0],[9.7,40.6],[9.8,40.1],[9.6,39.6],[9.3,39.2],[9.0,39.0],[8.6,38.9],[8.4,39.2],[8.4,39.7],[8.5,40.0],[8.3,40.5],[8.2,40.9],[8.4,41.1],[8.8,41.1],[9.2,41.25]];
+const mp = (lo, la) => [(lo - 6.4) * .74 * 34, (47.3 - la) * 34], poly = a => 'M' + a.map(p => mp(...p).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z', TO = mp(7.69, 45.07);
+$('#map').innerHTML = `<path class="it" d="${poly(IT)}"/><path class="it" d="${poly(SI)}"/><path class="it" d="${poly(SA)}"/>` + PRJ.map(p => { const b = mp(p[2], p[3]); return `<path class="ln2" d="M${TO[0]} ${TO[1]}Q${(TO[0] + b[0]) / 2} ${Math.min(TO[1], b[1]) - 30} ${b[0]} ${b[1]}"/>`; }).join('') + PRJ.map((p, i) => { const b = mp(p[2], p[3]); return `<circle class="rg" id="rg${i}" cx="${b[0]}" cy="${b[1]}" r="5" opacity="0"/><circle class="pin" id="pn${i}" cx="${b[0]}" cy="${b[1]}" r="3.5"/>`; }).join('') + `<rect x="${TO[0] - 4}" y="${TO[1] - 4}" width="8" height="8" fill="#D0102A"/>`;
+let pi = 0; const showP = () => { $$('#map .pin').forEach((p, k) => p.classList.toggle('on', k === pi)); $('#pname').innerHTML = `<b>${PRJ[pi][0]}</b>${PRJ[pi][1]}`; };
+showP(); setInterval(() => { if (RM) return; pi = (pi + 1) % PRJ.length; showP(); }, 2600);
+/* che pratica ti serve: tre passi, poi la richiesta di richiamata */
+const Q = { i: -1, com: '', when: '' };
+const qgo = p => { $$('.qpane').forEach(x => x.classList.toggle('on', +x.dataset.p === p)); $$('#qsteps li').forEach((l, k) => { l.classList.toggle('on', k === p); l.classList.toggle('done', k < p); }); };
+$('#qopts').innerHTML = QZ.map((q, i) => `<button type="button" data-i="${i}">${q[0]}</button>`).join('');
+$('#qopts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Q.i = +b.dataset.i; $$('#qopts button').forEach(x => x.classList.toggle('on', x === b)); setTimeout(() => { qgo(1); $('#qcom').focus(); }, 180); });
+const n1 = () => { Q.com = $('#qcom').value.trim(); qgo(2); };
+$('#qnext1').addEventListener('click', n1); $('#qcom').addEventListener('keydown', e => { if (e.key === 'Enter') n1(); });
+$('#qwhen').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Q.when = b.textContent; const q = QZ[Q.i]; qgo(3); scr($('#qti'), q[1]); $('#qtx').textContent = q[2];
+  const reg = /torino|piemonte/i.test(Q.com) ? 'In Piemonte ' : /(milano|bergamo|bg|mi|lombardia|grezzago|canonica|boltiere|brembate)/i.test(Q.com) ? 'In Lombardia ' : '';
+  $('#qsm').textContent = q[3] + ' ' + (reg ? reg + 'lo verifichiamo sul regolamento del tuo Comune.' : 'Il titolo esatto dipende da Comune e Regione.'); });
+$('#qagain').addEventListener('click', () => { Q.i = -1; $$('#qopts button').forEach(x => x.classList.remove('on')); qgo(0); });
+$('#qform').addEventListener('submit', e => { e.preventDefault(); const nm = $('#qnm').value.trim(), tel = $('#qtel').value.trim(); if (!nm || !tel) { $('#qout').textContent = 'Scrivi nome e telefono, oppure chiama il 389 329 5455.'; return; }
+  const q = QZ[Q.i] || ['', ''], body = `Nome: ${nm}\nTelefono: ${tel}\nIntervento: ${q[0]}\nComune: ${Q.com || '-'}\nQuando: ${Q.when || '-'}\nIndicazione del sito: ${q[1]}`;
+  location.href = 'mailto:marco.defranco1@ingpec.eu?subject=' + encodeURIComponent('Richiamami: ' + q[0]) + '&body=' + encodeURIComponent(body);
+  $('#qout').textContent = 'Se la posta non si è aperta, chiama il 389 329 5455 o scrivi a marco.defranco1@ingpec.eu.'; });
+/* servizi e domande frequenti */
+const SVC2 = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti, agibilità', 'Planimetria catastale, atto di provenienza, qualche foto', 'La pratica completa, asseverata e depositata in Comune'],
+  ['Ristrutturazioni', 'Dall\'appartamento all\'edificio intero', 'Cosa vuoi cambiare e i documenti della casa', 'Rilievo, progetto, pratica e direzione lavori'],
+  ['Strutture in c.a. e acciaio', 'Nuove costruzioni, ampliamenti, sopraelevazioni', 'Progetto architettonico e, se c\'è, la relazione geologica', 'Relazione di calcolo, tavole e deposito al Genio Civile'],
+  ['Esistente e sismica', 'Valutazione, miglioramento, adeguamento', 'I documenti dell\'edificio e un sopralluogo', 'Valutazione della sicurezza e progetto dell\'intervento'],
+  ['Aperture nei muri portanti', 'Porte e varchi in muratura o c.a.', 'Planimetria e foto della parete', 'Verifica, progetto della cerchiatura e pratica'],
+  ['Carpenterie metalliche', 'Scale, passerelle, accessi a serbatoi', 'Ingombri, carichi e materiale richiesto', 'Calcolo, nodi e disegni d\'officina']];
+$('#svc').innerHTML = SVC2.map(s => `<a class="t on" href="#pratica"><span class="go">→</span><div><span class="k"><i></i>${s[1]}</span><h3 style="margin-top:10px">${s[0]}</h3></div><dl><dt>Cosa ti serve</dt><dd>${s[2]}</dd><dt>Cosa ricevi</dt><dd>${s[3]}</dd></dl></a>`).join('');
+const FAQ = [['CILA o SCIA: come capisco quale serve?', 'Dipende da cosa tocchi. Se lavori solo all\'interno senza toccare le strutture, di norma basta una CILA. Se intervieni sulle strutture, cambi i prospetti o i volumi, servono la SCIA o il permesso di costruire. Te lo diciamo dopo aver visto l\'immobile.'],
+  ['Quanto costa una pratica?', 'Il compenso lo calcoliamo sui parametri del DM 17/06/2016 e lo mettiamo per iscritto prima di iniziare, voce per voce. Dopo il primo contatto ti mandiamo il preventivo; se il lavoro non è nostro, te lo diciamo.'],
+  ['Quanto tempo ci vuole?', 'Dipende dal tipo di pratica e dal Comune. Nel preventivo scriviamo i tempi del nostro lavoro; per i tempi del Comune ti diciamo cosa aspettarti in base all\'ufficio.'],
+  ['Devo aprire una porta in un muro portante: serve l\'ingegnere?', 'Sì. Il muro va verificato, la cerchiatura va calcolata e l\'intervento va depositato prima di iniziare. Lo facciamo noi insieme alla pratica edilizia.'],
+  ['Lavorate solo a Torino?', 'Lavoriamo soprattutto a Torino e nella provincia di Milano, con ingegneri anche a Cosenza e Crotone. Per lavori in altre zone, chiedici.'],
+  ['Cosa devo preparare per il primo incontro?', 'Se le hai: planimetria catastale, atto di provenienza, foto e due righe su cosa vuoi fare. Il resto lo recuperiamo noi.']];
+$('#faq').innerHTML = FAQ.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+/* processo */
+$('#st').insertAdjacentHTML('beforeend', STEPS.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join(''));
+let si = 0; const showS = () => { $$('#st li').forEach((l, k) => l.classList.toggle('on', k <= si)); $('#st .tr i').style.setProperty('--k', si / 3); };
+showS(); setInterval(() => { if (RM) return; si = (si + 1) % 4; showS(); }, 1700);
+/* recensioni: spazi, non testi inventati */
+const RV = ['Qui va la frase di un cliente, raccolta a lavoro chiuso.', 'Qui la seconda recensione: com\'è andata, in parole sue.', 'Qui la terza: un lavoro, una città, un nome vero.'];
+let rv = 0; const qt = $('#qtx2'); qt.textContent = RV[0]; setInterval(() => { if (RM) return; rv = (rv + 1) % RV.length; qt.style.opacity = 0; setTimeout(() => { qt.textContent = RV[rv]; qt.style.opacity = 1; }, 400); }, 3200);
+/* garanzie che scorrono */
+$('#tick').innerHTML = [...GAR, ...GAR].map(g => `<li>${g[0]}</li>`).join('');
+/* area clienti */
+const BR = [['Rilievo', 1], ['Progetto', .78], ['Pratica', .4], ['Cantiere', .1]];
+$('#bars').innerHTML = BR.map(b => `<div>${b[0]}<i><u data-v="${b[1]}"></u></i><em>0%</em></div>`).join('');
+/* approfondimenti: schede che si alternano */
+$('#stack').innerHTML = ART.map(a => `<span>${a}</span>`).join('');
+const cards = $$('#stack span'); let ca = 0;
+const showC = () => cards.forEach((c, k) => { const d = (k - ca + cards.length) % cards.length; c.style.transform = `translate(${d * 10}px,${d * 8}px)`; c.style.opacity = d > 2 ? 0 : 1 - d * .25; c.style.zIndex = 10 - d; });
+showC(); setInterval(() => { if (RM) return; ca = (ca + 1) % cards.length; showC(); }, 2600);
+/* rete di persone */
+const nc = $('#net'), ng = nc.getContext('2d'), NN = Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .0014, vy: (Math.random() - .5) * .0014 }));
+const net = () => { const w = nc.clientWidth, h = nc.clientHeight; if (nc.width !== w) { nc.width = w; nc.height = h; } ng.clearRect(0, 0, w, h);
+  NN.forEach(n => { n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > 1) n.vx *= -1; if (n.y < 0 || n.y > 1) n.vy *= -1; });
+  for (let i = 0; i < NN.length; i++) for (let j = i + 1; j < NN.length; j++) { const a = NN[i], b = NN[j], d = Math.hypot((a.x - b.x) * w, (a.y - b.y) * h); if (d < 110) { ng.strokeStyle = `rgba(11,11,11,${(1 - d / 110) * .25})`; ng.beginPath(); ng.moveTo(a.x * w, a.y * h); ng.lineTo(b.x * w, b.y * h); ng.stroke(); } }
+  NN.forEach((n, i) => { ng.fillStyle = i % 6 ? 'rgba(11,11,11,.45)' : '#D0102A'; ng.fillRect(n.x * w - 2, n.y * h - 2, 4, 4); }); if (!RM) requestAnimationFrame(net); };
+requestAnimationFrame(net);
+/* entrata dei riquadri e numeri che contano */
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const t = e.target, i = $$('.t').indexOf(t);
+  setTimeout(() => t.classList.add('on'), (i % 4) * 90 + 120);
+  t.querySelectorAll('[data-to]').forEach(b => { const to = +b.dataset.to; let c = 0; const iv = setInterval(() => { b.textContent = ++c; if (c >= to) clearInterval(iv); }, 160); });
+  t.querySelectorAll('u[data-v]').forEach((u, k) => { setTimeout(() => { u.style.transform = `scaleX(${u.dataset.v})`; const em = u.parentNode.nextElementSibling; let c = 0; const to = Math.round(u.dataset.v * 100), iv = setInterval(() => { c = Math.min(to, c + 3); em.textContent = c + '%'; if (c >= to) clearInterval(iv); }, 30); }, k * 150 + 400); });
+}), { threshold: .15 });
+const startTiles = () => $$('.t').forEach(t => io.observe(t));
+if (document.body.classList.contains('ready')) startTiles(); else new MutationObserver((m, ob) => { if (document.body.classList.contains('ready')) { ob.disconnect(); startTiles(); } }).observe(document.body, { attributes: true });
+/* inclinazione dei riquadri e pulsanti magnetici */
+$$('.t').forEach(t => { t.addEventListener('pointermove', e => { if (RM) return; const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; t.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`; }); t.addEventListener('pointerleave', () => { t.style.transform = ''; }); });
+$$('.mag').forEach(b => { b.addEventListener('pointermove', e => { if (RM) return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .25).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px)`; }); b.addEventListener('pointerleave', () => { b.style.transform = ''; }); });
+/* orologio */
+const tick = () => { try { $('#clk').textContent = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Rome' }).format(new Date()); } catch (e) {} }; tick(); setInterval(tick, 1000);
+
+/* titoli che salgono parola per parola, schede che entrano */
+$$('.sp').forEach(el => { let i = 0; el.innerHTML = el.textContent.split(' ').map(w => `<span class="w3"><span style="transition-delay:${(i++ * .06).toFixed(2)}s">${w}</span></span>`).join(' '); });
+const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io2.unobserve(e.target); const d = e.target.classList.contains('au') ? $$('.au').indexOf(e.target) * 110 : 0; setTimeout(() => e.target.classList.add('in'), d); }), { threshold: .2 });
+$$('.sp,.au').forEach(x => io2.observe(x));
+/* valori legati allo scorrimento */
+const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritto prima di iniziare. Le date che ti diamo le teniamo, e al telefono rispondiamo.'],
+  ['Crescita', 'Cresciamo con i lavori che ci affidi.', 'Ogni lavoro chiuso diventa metodo per il prossimo. Chi entra impara sui progetti veri, affiancato.'],
+  ['Formazione', 'Studiamo, perché il tuo progetto lo merita.', 'La norma si legge sul testo, non a memoria. Quello che impara uno di noi lo sa tutto lo studio.'],
+  ['Fiducia', 'Ti diciamo le cose come stanno.', 'Se una verifica non torna te lo diciamo subito, insieme alla soluzione. Niente sorprese a lavoro iniziato.'],
+  ['Sicurezza', 'La struttura deve reggere. Punto.', 'Ogni calcolo è fatto sulle NTC 2018 e ricontrollato da un secondo ingegnere, con articolo e tabella citati.']];
+const vals = $('#valori'); let vi = -1;
+const setV = i => { if (i === vi) return; vi = i; const w = $('#vword'); w.innerHTML = [...VV[i][0]].map((c, k) => `<span class="l" style="transform:translateY(${RM ? 0 : 40}px);opacity:0;transition-delay:${k * .03}s">${c}</span>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => w.querySelectorAll('.l').forEach(l => { l.style.transform = 'none'; l.style.opacity = 1; })));
+  $('#vnum').textContent = `0${i + 1} / 05`; $('#vprom').textContent = VV[i][1]; $('#vhow').textContent = VV[i][2]; };
+setV(0);
+const valTick = () => { const r = vals.getBoundingClientRect(), k = Math.max(0, Math.min(.9999, -r.top / (r.height - innerHeight))); setV(Math.floor(k * 5)); $('#vbar').style.width = (k * 100).toFixed(1) + '%'; };
+addEventListener('scroll', valTick, { passive: true });
+/* movimento continuo: righe del titolo, nastri di testo, "Parliamone." */
+const lines = $$('#h1 .ln>span'), r1 = $('#run1>div'), r2 = $('#run2>div'), parl = $('#parl');
+const loop = t => { vel *= .9; const sp = 1 + Math.min(14, Math.abs(vel));
+  ox1 -= .6 * sp; ox2 += .45 * sp; const w1 = r1.scrollWidth / 4, w2 = r2.scrollWidth / 4; if (-ox1 > w1) ox1 += w1; if (ox2 > 0) ox2 -= w2;
+  r1.style.transform = `translateX(${ox1.toFixed(1)}px)`; r2.style.transform = `translateX(${ox2.toFixed(1)}px)`;
+  lines.forEach(l => { l.style.transform = `translateX(${(scrollY * +l.dataset.dx * 6 + Math.sin(t / 1600 + +l.dataset.dx * 20) * 10).toFixed(1)}px)`; });
+  parl.style.letterSpacing = (-.04 + Math.sin(t / 900) * .012).toFixed(4) + 'em';
+  if (!RM) requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
+
+/* --- le pagine che si aprono dai riquadri --- */
+const head = (t, p) => `<div class="phd"><span class="k"><i></i>AXENG.</span><h2 id="pT">${t.split(' ').map(w => `<span class="w"><span>${w}</span></span>`).join(' ')}</h2><p>${p}</p></div>`;
+const list = a => `<ul class="li3">${a.map(x => `<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`;
+const PAGES = {
+  servizi: () => head('Servizi', 'Dal primo sopralluogo al collaudo. Strutture solo in cemento armato e acciaio, un solo responsabile per tutto il lavoro.') + `<div class="pbody">${list(SRV)}</div>`,
+  numeri: () => head('In numeri', 'Pochi numeri, tutti veri.') + `<div class="pbody">${list([['6', 'lavori seguiti tra Piemonte, Lombardia e Calabria'], ['4', 'città in cui lavoriamo: Torino, Milano, Cosenza, Crotone'], ['1', 'responsabile per ogni lavoro, dall\'inizio alla fine'], ['2', 'ingegneri su ogni calcolo: chi lo fa e chi lo ricontrolla']])}</div>`,
+  progetti: () => head('Progetti', 'Lavori che abbiamo seguito. Le schede complete, con tavole e numeri, sono in preparazione.') + `<div class="pbody">${list(PRJ)}</div>`,
+  societa: () => head('La società', 'AXENG. nasce dalla passione per il mestiere, con un modo di lavorare nuovo e con investitori che ci credono. Cinque assi guidano ogni scelta.') + `<div class="pbody">${list(AX)}</div>`,
+  processo: () => head('Come lavoriamo', 'Quattro passaggi, un solo responsabile.') + `<div class="pbody">${list(STEPS)}</div>`,
+  persone: () => head('Le persone', 'Ingegneri in quattro città, sullo stesso progetto e con le stesse regole.') + `<div class="pbody">${list(PPL.map(p => [p[1], p[2]]))}</div>`,
+  recensioni: () => head('Cosa dicono di noi', 'Le recensioni le chiediamo ai clienti a lavoro chiuso. Questa pagina si riempie con le loro parole.') + `<div class="pbody">${list(RV.map(r => ['Nome e cognome', r]))}</div>`,
+  garanzie: () => head('Perché fidarti', 'Le cose su cui non si tratta.') + `<div class="pbody">${list(GAR)}</div>`,
+  lavora: () => head('Lavora con noi', 'Cerchiamo ingegneri, architetti e geometri che vogliono lavorare su progetti veri, da qualunque città. Chi entra ne fa parte.') + `<div class="pbody">${list([['Ingegneri strutturisti', 'Calcolo in c.a. e acciaio, NTC 2018, modellazione'], ['Architetti e geometri', 'Rilievo, pratiche edilizie, direzione lavori'], ['Studenti e neolaureati', 'Si impara affiancati, con i fogli di calcolo dello studio']])}</div>`,
+  area: () => head('Area clienti', 'Lo stato della tua commessa, i documenti e le scadenze, sempre aggiornati.') + `<div class="pbody">${list([['Stato dei lavori', 'Rilievo, progetto, pratica, cantiere: a che punto siamo'], ['Documenti', 'Tavole, relazioni e pratiche depositate, scaricabili'], ['Scadenze', 'Date di deposito, inizio e fine lavori']])}</div>`,
+  approfondimenti: () => head('Approfondimenti', 'Norme, casi, metodo. Articoli in preparazione.') + `<div class="pbody">${list(ART.map(a => [a, 'In arrivo']))}</div>`,
+  privacy: () => head('Privacy', 'Informativa sul trattamento dei dati personali.') + `<div class="pbody prv"><h3>Chi tratta i dati</h3><p>Titolare del trattamento è Marco Defranco, ingegnere civile iunior, iscritto all'Ordine degli Ingegneri della provincia di Crotone n. 77 (Sez. B), per conto di AXENG. Ingegneri civili associati. Contatto: marco.defranco1@ingpec.eu.</p>
+        <h3>Quali dati e perché</h3><p>Raccogliamo i dati che inserisci nel modulo (nome, email, telefono, descrizione della richiesta ed eventuali allegati) solo per rispondere alla tua richiesta di preventivo o di collaborazione e, se ne nasce un incarico, per eseguirlo. La base giuridica è l'esecuzione di misure precontrattuali richieste da te (art. 6.1.b GDPR).</p>
+        <h3>Per quanto tempo</h3><p>Se non ne nasce un incarico, conserviamo la richiesta per un massimo di 12 mesi. Se ne nasce un incarico, i dati restano per il tempo richiesto dagli obblighi di legge e professionali.</p>
+        <h3>A chi vanno</h3><p>I dati non vengono venduti né usati per pubblicità. Possono essere visti dai professionisti associati che lavorano alla tua richiesta e dai fornitori tecnici che ospitano il sito e la posta.</p>
+        <h3>I tuoi diritti</h3><p>Puoi chiedere accesso, correzione, cancellazione, limitazione e portabilità dei dati, e opporti al trattamento, scrivendo all'indirizzo qui sopra. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+        <h3>Cookie</h3><p>Questo sito non usa cookie di profilazione né strumenti di tracciamento.</p>
+      </div>`,
+  contatti: () => head('Parliamone.', 'Raccontaci il lavoro: ti rispondiamo entro due giorni lavorativi con una prima valutazione. Telefono 389 329 5455 · PEC marco.defranco1@ingpec.eu') + `<div class="pbody"><form class="fm" id="fm"><label>Nome e cognome<input name="n" required autocomplete="name"></label><label>Telefono o email<input name="c" required></label><label>Comune dell'immobile<input name="l"></label><label>Tipo di lavoro<select name="t">${QZ.map(q => `<option>${q[0]}</option>`).join('')}<option>Altro</option></select></label><label class="full">Cosa vuoi fare<textarea name="m"></textarea></label><div class="full"><button class="btn" type="submit">Invia la richiesta</button></div></form><p class="ok" id="ok">Il modulo non invia ancora: per ora scrivici a marco.defranco1@ingpec.eu o chiama il 389 329 5455.</p></div>`
+};
+const pnl = $('#pnl'), pB = $('#pB'); let lastF = null;
+const open = k => { if (!PAGES[k]) return; lastF = document.activeElement; pB.innerHTML = PAGES[k](); pnl.scrollTop = 0; pnl.classList.add('open'); document.documentElement.style.overflow = 'hidden'; setTimeout(() => $('#pX').focus(), 50);
+  const f = $('#fm'); if (f) f.addEventListener('submit', e => { e.preventDefault(); $('#ok').classList.add('on'); }); };
+const close = () => { pnl.classList.remove('open'); document.documentElement.style.overflow = ''; lastF && lastF.focus && lastF.focus(); };
+document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); open(o.dataset.open); } });
+$('#pX').addEventListener('click', close); $('#pHome').addEventListener('click', e => { e.preventDefault(); close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && pnl.classList.contains('open')) close(); });
+</script>
+<div id="sigla" aria-label="Sigla di apertura: Pensa in grande. Noi lo progettiamo. AXENG. Ingegneri civili associati" role="img">
+  <div class="sg-sl" id="sgsl"></div>
+  <div class="sg-logo" id="sglogo"><span class="bar"></span><div class="txt"><div class="name">AXENG.</div><div class="sub">INGEGNERI CIVILI ASSOCIATI</div></div></div>
+  <button type="button" class="sg-skip" id="sgskip">Entra nel sito</button>
+</div>
+<style>
+#sigla{position:fixed;inset:0;z-index:200;background:#070708;color:#fff;overflow:hidden;container-type:size;font-family:Archivo,'Helvetica Neue',Arial,sans-serif}
+#sigla .sg-sl{position:absolute;inset:0}
+#sigla .sg-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:stretch;gap:2.2cqw;font-size:min(9cqw,150px);z-index:3;pointer-events:none}
+#sigla .bar{width:.1em;background:#D0102A;flex:none;opacity:0}
+#sigla .bar.on{opacity:1}
+#sigla .txt{display:flex;flex-direction:column;align-items:flex-start}
+#sigla .name{font-weight:900;letter-spacing:-.02em;line-height:.9;white-space:nowrap}
+#sigla .sub{font-weight:700;font-size:.2em;letter-spacing:.2em;margin-top:.55em;white-space:nowrap;color:#B5B5B5}
+#sigla .c{visibility:hidden}#sigla .c.on{visibility:visible}
+#sigla .caret{display:inline-block;width:.07em;height:.78em;background:#D0102A;margin-left:.04em;vertical-align:-.02em}
+#sigla .sub .caret{height:1.1em;width:.18em;vertical-align:-.2em}
+#sigla .caret.blink{animation:sgb .9s steps(1) infinite}#sigla .caret.gone{opacity:0;transition:opacity .3s}
+@keyframes sgb{50%{opacity:0}}
+#sigla .sg-skip{position:absolute;right:max(4vw,16px);bottom:max(4vh,16px);z-index:4;min-height:44px;padding:0 20px;border:1.5px solid rgba(255,255,255,.4);background:rgba(7,7,8,.35);color:#fff;font:600 15px Archivo,sans-serif;cursor:pointer;border-radius:999px}
+#sigla .sg-skip:hover{background:#D0102A;border-color:#D0102A}
+#sigla .sg-skip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<script>
+{
+  const el = document.getElementById("sigla"), root = document.documentElement;
+  root.classList.add("splash");
+  const RMs = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const C = (v, a, b) => Math.max(a, Math.min(b, v)), Pp = (a, b, t) => C((t - a) / (b - a), 0, 1);
+  const eo = x => 1 - Math.pow(1 - x, 4), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const BIG = (txt, fs, extra) => `<div style="font-weight:900;font-size:${fs}cqw;letter-spacing:-.04em;line-height:.95;white-space:nowrap;text-align:center${extra || ""}">${txt}</div>`;
+  const FACES = [{ bg: "#D0102A", fg: "#fff", html: BIG("PENSA", 13) + BIG("IN GRANDE.", 13) }, { bg: "#F2F2F0", fg: "#0B0B0B", html: BIG("NOI LO", 11) + BIG("PROGETTIAMO.", 11, ";color:#D0102A") }];
+  const N = innerWidth < 600 ? 6 : 10, ST = .04, FLIP = .95, OUT = 2.05, BAR = 2.7, TYPE = 2.85;
+  const box = document.getElementById("sgsl"), S = [];
+  for (let i = 0; i < N; i++) {
+    const w = document.createElement("div"); w.style.cssText = `position:absolute;top:0;bottom:0;left:${i * 100 / N}%;width:${100 / N + .05}%;perspective:120cqw`; box.appendChild(w);
+    const fl = document.createElement("div"); fl.style.cssText = "position:absolute;inset:0;transform-style:preserve-3d"; w.appendChild(fl);
+    [0, 1].forEach(k => { const f = document.createElement("div"); f.style.cssText = `position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:${FACES[k].bg}${k ? ";transform:rotateY(180deg)" : ""}`;
+      const inner = document.createElement("div"); inner.style.cssText = `position:absolute;top:0;bottom:0;left:${-i * 100}%;width:${N * 100}%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:${FACES[k].fg}`; inner.innerHTML = FACES[k].html; f.appendChild(inner); fl.appendChild(f); });
+    S.push({ w, fl, i });
+  }
+  const render = t => S.forEach(({ w, fl, i }) => { const a = eo(Pp(i * ST, i * ST + .6, t)), f = eio(Pp(FLIP + i * ST, FLIP + i * ST + .5, t)), x = eio(Pp(OUT + i * ST * .6, OUT + i * ST * .6 + .45, t)), d = i % 2 ? -1 : 1;
+    fl.style.transform = `rotateY(${f * 180}deg)`; w.style.transform = `translateY(${d * (1 - a) * 100 - d * x * 100}%)`; });
+  const lg = document.getElementById("sglogo"), bar = lg.querySelector(".bar"), nm = lg.querySelector(".name"), sb = lg.querySelector(".sub");
+  [nm, sb].forEach(e => { const t = e.textContent; e.textContent = ""; for (const ch of t) { const s = document.createElement("span"); s.className = "c"; s.textContent = ch; e.appendChild(s); } });
+  const fit = () => { lg.querySelectorAll(".c").forEach(c => c.style.visibility = "visible"); sb.style.letterSpacing = "0px"; const k = sb.querySelectorAll(".c").length; sb.style.letterSpacing = Math.max(0, (nm.getBoundingClientRect().width - sb.getBoundingClientRect().width) / (k - 1)) + "px"; lg.querySelectorAll(".c").forEach(c => c.style.visibility = ""); };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let done = false;
+  async function type() {
+    const caret = document.createElement("span"); caret.className = "caret blink"; nm.prepend(caret);
+    await wait(450); if (done) return; caret.classList.remove("blink");
+    const nc = [...nm.querySelectorAll(".c")], gaps = [0, 150, 120, 170, 130, 320];
+    for (let i = 0; i < nc.length; i++) { await wait(gaps[i] + Math.random() * 40); if (done) return; nc[i].classList.add("on"); nc[i].after(caret); }
+    await wait(380); if (done) return; caret.remove(); sb.prepend(caret);
+    for (const c of sb.querySelectorAll(".c")) { await wait(c.textContent === " " ? 70 : 32 + Math.random() * 22); if (done) return; c.classList.add("on"); c.after(caret); }
+    caret.classList.add("blink"); await wait(900); if (done) return; caret.classList.remove("blink"); caret.classList.add("gone");
+    await wait(350); end();
+  }
+  function end() {
+    if (done) return; done = true; scrollTo(0, 0);
+    const fin = () => { el.remove(); root.classList.remove("splash"); };
+    root.classList.remove("splash"); document.body.classList.add("ready");
+    if (RMs) { fin(); return; }
+    el.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 100% 0)" }], { duration: 900, easing: "cubic-bezier(.75,0,.15,1)", fill: "forwards" }).onfinish = fin;
+  }
+  document.getElementById("sgskip").addEventListener("click", end);
+  addEventListener("keydown", e => { if (!done && (e.key === "Enter" || e.key === "Escape" || e.key === " ")) { e.preventDefault(); end(); } });
+  addEventListener("wheel", e => { if (!done && e.deltaY > 30) end(); }, { passive: true });
+  let t0 = 0, typed = false;
+  const loop = now => { if (done) return; if (!t0) t0 = now; const t = (now - t0) / 1000; render(t);
+    if (t >= BAR) bar.classList.add("on"); if (t >= TYPE && !typed) { typed = true; type(); }
+    requestAnimationFrame(loop); };
+  if (RMs) { render(3); bar.classList.add("on"); lg.querySelectorAll(".c").forEach(c => c.classList.add("on")); setTimeout(end, 1500); }
+  else (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { fit(); requestAnimationFrame(loop); });
+  addEventListener("resize", fit);
+}
+</script>
+
+</body>
+</html>
