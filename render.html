@@ -11,7 +11,7 @@
 /* IDEA dopo la sigla d'ingresso si arriva alla plancia: riquadri di vetro bianco su un'animazione astratta che non spiega niente, sta lì e respira; ogni riquadro si muove e apre la sua pagina
    COLOUR bianco e vetro, nero #0B0B0B, grigi, rosso #D0102A come accento
    TYPE solo Archivo: 900 nome e parole grandi, 700 titoli ed etichette, 500 menu, 400 testo */
-:root{color-scheme:light;--ink:#0B0B0B;--ink2:#5C5C5C;--ink3:#9a9a98;--ln:rgba(11,11,11,.1);--r:#D0102A;--bg:#f6f5f2;--glass:rgba(255,255,255,.5)}
+:root{color-scheme:light;--ink:#0B0B0B;--ink2:#5C5C5C;--ink3:#9a9a98;--ln:rgba(11,11,11,.1);--r:#D0102A;--bg:#f6f5f2;--glass:rgba(255,255,255,.86)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -28,8 +28,8 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 <body>
 <div class="pvs" aria-label="Anteprima: scegli lo sfondo"><span>Anteprima sfondo</span><a href="index.html">Flussi</a><a href="render.html" class="on">Render</a></div>
 <style>.pvs{position:fixed;left:14px;bottom:14px;z-index:70;display:flex;align-items:center;gap:4px;background:#fff;border:2px solid #0B0B0B;padding:4px;font:700 13px Archivo,Arial,sans-serif}.pvs span{padding:0 8px;color:#5C5C5C;font-size:11px;letter-spacing:.14em;text-transform:uppercase}.pvs a{padding:9px 12px;text-decoration:none;color:#0B0B0B}.pvs a.on{background:#0B0B0B;color:#fff}@media(max-width:760px){.pvs{bottom:66px}}</style>
-<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block"></canvas>
-<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,245,242,.8),rgba(246,245,242,.35) 45%,rgba(246,245,242,0) 70%)"></div>
+<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:.85"></canvas>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,245,242,.85),rgba(246,245,242,.4) 45%,rgba(246,245,242,.1) 70%)"></div>
 
 <style>
 nav{position:sticky;top:0;z-index:30;background:rgba(246,245,242,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
@@ -47,7 +47,7 @@ nav .dot{display:inline-block;width:7px;height:7px;background:var(--r);margin-ri
 main{position:relative;z-index:1;padding-bottom:40px}
 /* titolo in movimento */
 .top{padding-block:clamp(34px,5vw,70px) 18px}
-.top h1{font-weight:900;font-size:clamp(46px,7.4vw,124px);line-height:.92;letter-spacing:-.035em}
+.top h1{font-weight:900;font-size:clamp(52px,8.4vw,140px);line-height:.92;letter-spacing:-.035em}
 .top h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .top h1 .ln>span{display:inline-block;will-change:transform}
 .top h1 .w{display:inline-block;transform:translateY(110%)}
@@ -72,7 +72,7 @@ body.ready .proof li{opacity:1;transform:none}
 .proof b{font-size:16px;font-weight:700}.proof span{font-size:14px;color:var(--ink2)}
 @media(max-width:800px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof li:nth-child(3){padding-left:0;border-left:0}}
 /* fascia libera: qui il flusso si vede pieno */
-.stage{height:62vh;min-height:380px;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.stage{height:34vh;min-height:220px;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .stage .run{border:0;margin:0}.stage .run span{font-size:clamp(26px,3.4vw,52px);letter-spacing:-.025em}
 .stg{position:absolute;left:0;right:0;bottom:18px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
 /* che pratica ti serve: il centro della pagina */
@@ -117,7 +117,7 @@ body.ready .proof li{opacity:1;transform:none}
 .sp.in .w3>span{transform:none}
 /* per chi lavoriamo */
 .audg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.au{position:relative;background:rgba(255,255,255,.82);border:1px solid var(--ln);padding:26px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:12px;min-height:330px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s;opacity:0;transform:translateY(40px)}
+.au{position:relative;background:rgba(255,255,255,.95);border:1px solid var(--ln);padding:26px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:12px;min-height:330px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s;opacity:0;transform:translateY(40px)}
 .au.in{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1),border-color .3s,background .3s}
 .au:hover{border-color:var(--ink);background:#fff;transform:translateY(-6px)}
 .au svg{width:76px;height:57px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s}
@@ -126,19 +126,22 @@ body.ready .proof li{opacity:1;transform:none}
 .au p{color:var(--ink2);font-size:15px;line-height:1.5}
 .au .more{margin-top:auto;font-weight:700;font-size:15px;border-top:1px solid var(--ln);padding-top:14px;transition:color .3s,padding .3s}.au:hover .more{color:var(--r);padding-left:6px}
 @media(max-width:1000px){.audg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.audg{grid-template-columns:minmax(0,1fr)}.au{min-height:0}}
-/* valori: la pagina si ferma e i valori scorrono uno alla volta */
-.vals{height:520vh;position:relative;margin-top:60px}
-.vsticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;background:linear-gradient(90deg,rgba(246,245,242,.92) 0%,rgba(246,245,242,.7) 55%,rgba(246,245,242,.2) 100%)}
-.vgrid{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
-.vside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 60px;align-items:start;max-width:1100px}.vside .vhow{margin-top:0}.vside .vbar{grid-column:1/-1}
-@media(max-width:760px){.vside{grid-template-columns:minmax(0,1fr)}}
-.vnum{font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--ink2);margin:20px 0 6px;font-variant-numeric:tabular-nums}
-.vword{font-weight:900;font-size:clamp(70px,12vw,210px);letter-spacing:-.045em;line-height:.85;white-space:nowrap}
-.vword .l{display:inline-block;transition:transform .6s cubic-bezier(.16,.8,.2,1),opacity .5s}
-.vprom{font-weight:700;font-size:clamp(26px,2.6vw,42px);letter-spacing:-.02em;line-height:1.1}
-.vhow{margin-top:18px;color:var(--ink2);font-size:17px;line-height:1.5;max-width:44ch}.vhow b{display:block;color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
-.vbar{height:3px;background:var(--ln);margin-top:28px;position:relative}.vbar i{position:absolute;left:0;top:0;bottom:0;background:var(--r);width:0}
-@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}.vword{font-size:clamp(56px,16vw,120px)}}
+/* valori: tutti visibili, entrano scorrendo */
+.vals{padding-top:30px}
+.vlist{border-top:2px solid var(--ink)}
+.vlist li{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.2fr);gap:10px 30px;align-items:center;padding:22px 0;border-bottom:1px solid var(--ln);background:rgba(246,245,242,.9);position:relative;overflow:hidden}
+.vlist li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink);transition:width .6s cubic-bezier(.7,0,.2,1);z-index:0}
+.vlist li:hover::before{width:100%}
+.vlist li>*{position:relative;z-index:1;transition:color .4s}
+.vlist li:hover>*{color:#fff}.vlist li:hover .vn{color:var(--r)}
+.vlist .vn{font-weight:700;font-size:14px;letter-spacing:.16em;color:var(--ink2);padding-left:10px}
+.vlist .vw{font-weight:900;font-size:clamp(46px,6.4vw,104px);letter-spacing:-.04em;line-height:.9;transform:translateX(-60px);opacity:0;transition:transform 1s cubic-bezier(.16,.8,.2,1),opacity .8s,color .4s}
+.vlist .vt{transform:translateX(60px);opacity:0;transition:transform 1s cubic-bezier(.16,.8,.2,1) .1s,opacity .8s .1s}
+.vlist li.in .vw,.vlist li.in .vt{transform:none;opacity:1}
+.vlist .vt b{display:block;font-size:clamp(19px,1.6vw,24px);font-weight:700;line-height:1.2;margin-bottom:6px}
+.vlist .vt span{color:var(--ink2);font-size:15.5px;line-height:1.5}
+.vlist li:hover .vt span{color:#d8d8d6}
+@media(max-width:760px){.vlist li{grid-template-columns:minmax(0,1fr)}.vlist .vn{padding-left:0}}
 /* persone */
 .letter{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:30px 60px;background:rgba(255,255,255,.88);border:1px solid var(--ln);padding:clamp(24px,3.4vw,52px)}
 .who2{display:flex;flex-direction:column;gap:4px}.who2 b{font-size:22px;margin-top:14px}.who2 span{color:var(--ink2);font-size:14.5px}
@@ -260,11 +263,9 @@ body.ready .proof li{opacity:1;transform:none}
 .t .big2{font-weight:900;font-size:clamp(56px,6vw,104px);letter-spacing:-.04em;line-height:.9}
 .tel{font-weight:700;font-size:22px;letter-spacing:-.01em}
 </style>
-<section class="vals" id="valori">
-  <div class="vsticky"><div class="in vgrid">
-    <div><span class="k"><i></i>I nostri valori</span><p class="vnum" id="vnum">01 / 05</p><p class="vword" id="vword">Rispetto</p></div>
-    <div class="vside"><p class="vprom" id="vprom"></p><p class="vhow"><b>Come lo vedi nel lavoro</b><span id="vhow"></span></p><div class="vbar"><i id="vbar"></i></div></div>
-  </div></div>
+<section class="vals in" id="valori">
+  <div class="blkh"><div><span class="k"><i></i>I nostri valori</span><h2 class="sp">Cinque promesse, scritte prima di iniziare.</h2></div><p>Ogni valore è un impegno che puoi verificare nel lavoro, non una parola sul sito.</p></div>
+  <ol class="vlist" id="vlist"></ol>
 </section>
 <section class="ppl2 in" id="persone">
   <div class="blkh"><div><span class="k"><i></i>Le persone</span><h2 class="sp">Dietro ogni progetto c'è un nome e un numero di telefono.</h2></div><p>Ingegneri associati in quattro città, sullo stesso progetto e con le stesse regole.</p></div>
@@ -453,13 +454,9 @@ const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritt
   ['Formazione', 'Studiamo, perché il tuo progetto lo merita.', 'La norma si legge sul testo, non a memoria. Quello che impara uno di noi lo sa tutto lo studio.'],
   ['Fiducia', 'Ti diciamo le cose come stanno.', 'Se una verifica non torna te lo diciamo subito, insieme alla soluzione. Niente sorprese a lavoro iniziato.'],
   ['Sicurezza', 'La struttura deve reggere. Punto.', 'Ogni calcolo è fatto sulle NTC 2018 e ricontrollato da un secondo ingegnere, con articolo e tabella citati.']];
-const vals = $('#valori'); let vi = -1;
-const setV = i => { if (i === vi) return; vi = i; const w = $('#vword'); w.innerHTML = [...VV[i][0]].map((c, k) => `<span class="l" style="transform:translateY(${RM ? 0 : 40}px);opacity:0;transition-delay:${k * .03}s">${c}</span>`).join('');
-  requestAnimationFrame(() => requestAnimationFrame(() => w.querySelectorAll('.l').forEach(l => { l.style.transform = 'none'; l.style.opacity = 1; })));
-  $('#vnum').textContent = `0${i + 1} / 05`; $('#vprom').textContent = VV[i][1]; $('#vhow').textContent = VV[i][2]; };
-setV(0);
-const valTick = () => { const r = vals.getBoundingClientRect(), k = Math.max(0, Math.min(.9999, -r.top / (r.height - innerHeight))); setV(Math.floor(k * 5)); $('#vbar').style.width = (k * 100).toFixed(1) + '%'; };
-addEventListener('scroll', valTick, { passive: true });
+$('#vlist').innerHTML = VV.map((v, i) => `<li><span class="vn">0${i + 1}</span><span class="vw">${v[0]}</span><span class="vt"><b>${v[1]}</b><span>${v[2]}</span></span></li>`).join('');
+const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io3.unobserve(e.target); } }), { threshold: .3 });
+$$('#vlist li').forEach(l => io3.observe(l));
 /* movimento continuo: righe del titolo, nastri di testo, "Parliamone." */
 const lines = $$('#h1 .ln>span'), r1 = $('#run1>div'), r2 = $('#run2>div'), parl = $('#parl');
 const loop = t => { vel *= .9; const sp = 1 + Math.min(14, Math.abs(vel));
