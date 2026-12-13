@@ -221,19 +221,26 @@ export function start(canvas) {
     OX = -2 * SP;
     const grat = M(0x8fb0b8, .55, .25), gal = M(0xa9aeb4, .45, .55);
     add(B(30, .6, 13), M(0xcfcac2, .95), 14, .3, 0);
-    const DY = 4.2, X1 = 10, X2 = 26, HW = 1.25;
-    add(B(X2 - X1, .08, 2 * HW), grat, (X1 + X2) / 2, DY, 0);
-    for (const z of [-HW, HW]) add(B(X2 - X1, .3, .14), gal, (X1 + X2) / 2, DY - .19, z);
-    for (let x = X1; x <= X2 + .01; x += 2) add(B(.14, .22, 2 * HW), gal, x, DY - .15, 0);
-    for (const x of [12, 24.5]) { add(B(.26, DY - .6, .26), gal, x, .6 + (DY - .6) / 2, 0); add(B(.6, .04, .6), gal, x, .62, 0); }
-    const brace = (x0, y0, x1, y1) => { const L = Math.hypot(x1 - x0, y1 - y0), o = add(B(L, .12, .12), gal, (x0 + x1) / 2, (y0 + y1) / 2, 0); o.rotation.z = Math.atan2(y1 - y0, x1 - x0); };
-    brace(24.5, .65, 20.5, DY - .3); brace(12, .65, 15.5, DY - .3);
-    rail(X1 + .1, -HW, X2, -HW, DY); rail(X1 + 2.2, HW, X2, HW, DY); rail(X2, -HW, X2, HW, DY);
-    { const h = DY - .6, n = Math.round(h / .2), run = n * .25, x0 = X1 - run, ang = Math.atan2(h, run), L = Math.hypot(run, h);
-      for (let k = 1; k <= n; k++) add(B(.25, .05, 1.3), grat, x0 + k * .25 - .12, .6 + k * .2, HW - .75);
-      for (const z of [HW - .75 - .72, HW - .75 + .72]) { const sg = add(B(L, .26, .1), gal, x0 + run / 2, .6 + h / 2, z); sg.rotation.z = ang;
-        const hr = add(B(L, .06, .06), gal, x0 + run / 2, .6 + h / 2 + 1, z); hr.rotation.z = ang;
-        add(B(.06, 1, .06), gal, x0 + .3, .6 + .24 + .5, z); add(B(.06, 1, .06), gal, X1 - .1, DY + .5, z); add(B(.06, 1, .06), gal, x0 + run / 2, .6 + h / 2 + .5, z); } }
+    const DY = 4.2, X1 = 10, X2 = 26, HW = 1.25, SL = .6, post = (x, y, z, h) => add(B(.08, h, .08), gal, x, y + h / 2, z);
+    /* impalcato: grigliato su travi di bordo e traversi */
+    add(B(X2 - X1, .06, 2 * HW), grat, (X1 + X2) / 2, DY, 0);
+    for (const z of [-HW, HW]) add(B(X2 - X1, .32, .16), gal, (X1 + X2) / 2, DY - .19, z);
+    for (let x = X1; x <= X2 + .01; x += 2) add(B(.16, .24, 2 * HW), gal, x, DY - .15, 0);
+    /* colonne con piastra e un diagonale verso l'impalcato */
+    for (const x of [X1 + .4, X2 - 1.6]) { add(B(.26, DY - .35 - SL, .26), gal, x, SL + (DY - .35 - SL) / 2, 0); add(B(.6, .04, .6), gal, x, SL + .02, 0); }
+    { const x0 = X2 - 1.6, y0 = SL + .1, x1 = X2 - 7, y1 = DY - .35, L = Math.hypot(x1 - x0, y1 - y0), o = add(B(L, .12, .12), gal, (x0 + x1) / 2, (y0 + y1) / 2, 0); o.rotation.z = Math.atan2(y1 - y0, x1 - x0); }
+    /* parapetti dell'impalcato: corrimano, corrente intermedio, montanti */
+    const par = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), r = -Math.atan2(z1 - z0, x1 - x0);
+      for (const h of [1.1, .55]) add(B(L, .06, .06), gal, (x0 + x1) / 2, DY + h, (z0 + z1) / 2, r);
+      const n = Math.ceil(L / 1.6); for (let k = 0; k <= n; k++) post(x0 + (x1 - x0) * k / n, DY, z0 + (z1 - z0) * k / n, 1.1); };
+    par(X1, -HW, X2, -HW); par(X1, HW, X2, HW); par(X2, -HW, X2, HW);
+    /* scala a tutta larghezza che arriva in testa all'impalcato */
+    { const h = DY - SL, n = Math.round(h / .19), g = .26, run = n * g, x0 = X1 - run, ang = Math.atan2(h, run), L = Math.hypot(run, h);
+      for (let k = 1; k <= n; k++) add(B(g, .05, 2 * HW - .2), grat, x0 + k * g - g / 2, SL + k * h / n - .02, 0);
+      for (const z of [-HW + .05, HW - .05]) { const sg = add(B(L + .3, .28, .1), gal, x0 + run / 2, SL + h / 2 - .1, z); sg.rotation.z = ang;
+        const hr = add(B(L, .06, .06), gal, x0 + run / 2, SL + h / 2 + 1, z); hr.rotation.z = ang;
+        const mr = add(B(L, .05, .05), gal, x0 + run / 2, SL + h / 2 + .5, z); mr.rotation.z = ang;
+        post(x0 + .15, SL, z, 1.1); post(x0 + run / 2, SL + h / 2, z, 1); add(B(.3, .04, .3), gal, x0 + .1, SL + .02, z); } }
     const tk = M(0xdadde1, .3, .7);
     for (const [x, z] of [[2, -16], [14, -17]]) { add(C(4.5, 14), tk, x, 7, z); add(new THREE.SphereGeometry(4.5, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), tk, x, 14, z); add(C(4.8, .5), conc, x, .25, z); }
     [[34, 7, 1.2], [-12, 6, 1.1], [38, -9, 1.3], [-16, -10, 1.2]].forEach(a => tree(a[0], a[1], a[2]));
@@ -259,13 +266,13 @@ export function start(canvas) {
     [[-4, 6, 1], [22, 6, 1.1], [42, 0, 1.2], [-30, 0, 1.3], [0, 20, 1]].forEach(a => tree(a[0], a[1], a[2]));
     OX = 0;
     /* inquadratura di ogni scena: centro, punto guardato, distanza, altezza */
-    const ST = [[0, -13, 10, 66, 16], [-SP, -10, 6, 52, 12], [-2 * SP, 12, 3, 29, 8.5], [-3 * SP, -10, 6, 58, 13], [-4 * SP, -12, 9, 70, 20]];
-    let st = 0, want = 0, tr = 0;
-    return { sc, bg: BG, frame(t) { beam.rotation.y = Math.sin(t * .35) * .25; }, cam(t) { if (want !== st) { tr = Math.min(1, tr + .045); if (tr >= 1) { st = want; } } else tr = Math.max(0, tr - .045);
-      const k = tr * tr * (3 - 2 * tr); sc.fog.near = 70 * (1 - k) + 1; sc.fog.far = 190 * (1 - k) + 2;
-      const [cx, lx, ly, rr, hh] = ST[st], a = .75 + Math.sin(t * .05) * .08 + sm.x * .05 + skS * .5, r = MOB ? rr * 1.2 : rr;
-      cam.position.set(cx + Math.sin(a) * r, hh + sm.y * 2, Math.cos(a) * r); cam.lookAt(cx + (MOB ? 4 : lx), ly, 0);
-      sun.position.set(cx - 40, 55, 30); sun.target.position.set(cx, 0, 0); }, go(n) { want = Math.max(0, Math.min(ST.length - 1, n)); } };
+    const ST = [[0, -13, 10, 66, 16], [-SP, -10, 6, 52, 12], [-2 * SP, 13, 3.5, 36, 9], [-3 * SP, -10, 6, 58, 13], [-4 * SP, -12, 9, 70, 20]];
+    let pT = 0, pS = 0;
+    return { sc, bg: BG, frame(t) { beam.rotation.y = Math.sin(t * .35) * .25; }, cam(t) { pS += (pT - pS) * .05; const p = Math.min(ST.length - 1.001, Math.max(0, pS)), i = Math.floor(p), f = p - i, e = f * f * (3 - 2 * f);
+      const [cx, lx, ly, rr, hh] = ST[i].map((v, k) => v + (ST[i + 1][k] - v) * e), sw = Math.sin(p * Math.PI);
+      const a = .75 + sw * .35 + Math.sin(t * .05) * .06 + sm.x * .05, r = (MOB ? rr * 1.2 : rr) + Math.abs(sw) * 14;
+      cam.position.set(cx + Math.sin(a) * r, hh + Math.abs(sw) * 8 + sm.y * 2, Math.cos(a) * r); cam.lookAt(cx + (MOB ? 4 : lx), ly, 0);
+      sun.position.set(cx - 40, 55, 30); sun.target.position.set(cx, 0, 0); }, go(n) { pT = Math.max(0, Math.min(ST.length - 1, n)); }, jump(n) { this.go(n); pS = pT; } };
   })();
   const MODES = [P, S, G, RN];
   let mode = 0;
@@ -274,5 +281,5 @@ export function start(canvas) {
   const loop = now => { const t = RM ? 4 : now / 1000; sm.lerp(mouse, .045); skS += (sk - skS) * .06;
     MODES[mode].frame(t); if (MODES[mode].cam) MODES[mode].cam(t); else { cam.position.set(sm.x * 1.6, sm.y * 1.1, 32); cam.lookAt(0, 0, 0); } ren.render(MODES[mode].sc, cam); if (!RM) requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  return { set(m) { mode = m; if (RM) requestAnimationFrame(loop); return this; }, scene(n) { RN.go(n); return this; } };
+  return { set(m) { mode = m; if (RM) requestAnimationFrame(loop); return this; }, scene(n, now) { now ? RN.jump(n) : RN.go(n); return this; } };
 }

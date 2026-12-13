@@ -355,8 +355,8 @@ import { start } from './bg.js';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 let BG; try { BG = start($('#bg')); BG.set(3); } catch (e) { console.warn(e); }
-/* la scena dietro cambia quando passa una fascia nera: ogni fascia apre una finestra sulla scena nuova */
-const STG = $$('.stage[data-scene]'); const pickScene = () => { let n = 0; STG.forEach(x => { if (x.getBoundingClientRect().top < innerHeight * .55) n = +x.dataset.scene; }); if (BG) BG.scene(n); };
+/* ci si sposta alla scena successiva mentre sale una fascia nera: quando arriva la finestra sotto, la scena è ferma */
+const STG = $$('.stage[data-scene]'); const pickScene = () => { let p = 0; STG.forEach(x => { const top = x.getBoundingClientRect().top; p += Math.min(1, Math.max(0, (innerHeight * .95 - top) / (innerHeight * .65))); }); if (BG) BG.scene(p); };
 addEventListener('scroll', pickScene, { passive: true }); pickScene();
 
 /* --- contenuti --- */
