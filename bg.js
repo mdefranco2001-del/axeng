@@ -197,10 +197,10 @@ export function start(canvas) {
     const rail = (x0, z0, x1, z1, y) => { const L = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(z1 - z0, x1 - x0);
       add(B(L, .07, .07), steel, (x0 + x1) / 2, y + 1.1, (z0 + z1) / 2, -a); add(B(L, .07, .07), steel, (x0 + x1) / 2, y + .55, (z0 + z1) / 2, -a);
       for (let k = 0; k <= Math.ceil(L / 1.6); k++) { const u = k / Math.ceil(L / 1.6); add(B(.07, 1.1, .07), steel, x0 + (x1 - x0) * u, y + .55, z0 + (z1 - z0) * u); } };
-    const stair = (x, z, h, ry, m) => { const n = Math.round(h / .22), L = n * .26; const g = new THREE.Group();
+    const stair = (x, z, h, ry, m, y0 = 0) => { const n = Math.round(h / .22), L = n * .26; const g = new THREE.Group();
       for (let k = 0; k < n; k++) { const st = new THREE.Mesh(B(.26, .05, 1), steel); st.position.set(k * .26, k * .22, 0); g.add(st); }
       for (const zz of [-.55, .55]) { const sg = new THREE.Mesh(B(Math.hypot(L, h), .25, .08), m); sg.position.set(L / 2, h / 2, zz); sg.rotation.z = Math.atan2(h, L); g.add(sg); }
-      g.traverse(o => { o.castShadow = o.receiveShadow = true; }); g.position.set(x + OX, 0, z); g.rotation.y = ry; sc.add(g); };
+      g.traverse(o => { o.castShadow = o.receiveShadow = true; }); g.position.set(x + OX, y0, z); g.rotation.y = ry; sc.add(g); };
     const roofP = (w, rise, dep, m, x, y, z, ry = 0) => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(0, rise); s.lineTo(w / 2, 0); s.lineTo(-w / 2, 0);
       const g = new THREE.ExtrudeGeometry(s, { depth: dep, bevelEnabled: false }); g.translate(0, 0, -dep / 2); return add(g, m, x, y, z, ry); };
 
@@ -225,7 +225,7 @@ export function start(canvas) {
     add(B(24, .2, 1.6), steel, 16, 17.4, -2); rail(4, -2.8, 28, -2.8, 17.4); rail(4, -1.2, 28, -1.2, 17.4);
     add(B(3, .2, 3), steel, 32, 8.7, 3); for (const [a, b] of [[30.6, 1.6], [33.4, 1.6], [30.6, 4.4], [33.4, 4.4]]) add(B(.2, 17.4, .2), steel, a, 8.7, b);
     add(B(3, .2, 3), steel, 32, 17.4, 3);
-    stair(20.5, 3, 8.6, 0, redm); stair(30.5, 3 - 0, 8.7, Math.PI, steel);
+    stair(20.6, 4.2, 8.7, 0, redm); stair(31, 1.8, 8.7, Math.PI, steel, 8.7); add(B(3, .2, 2.4), steel, 21.2, 17.4, .2); rail(19.7, 1.4, 22.7, 1.4, 17.4);
     for (let i = 0; i < 7; i++) { const x = -26 + i * 4.5; add(B(.35, 7, .5), steel, x, 3.5, -10); add(B(.35, 7, .5), steel, x, 3.5, 4);
       for (const sd of [-1, 1]) { const r = add(B(.35, .5, 7.6), steel, x, 8.4, -3 + sd * 3.5); r.rotation.x = sd * .26; } }
     add(B(27.5, 7, .1), white, -12.5, 3.5, -10.1); add(B(13, 7, .1), white, -19.2, 3.5, 4.1);
