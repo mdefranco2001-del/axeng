@@ -157,13 +157,13 @@ export function start(canvas) {
     const sc = new THREE.Scene(), BG = new THREE.Color('#f6f5f2'); sc.fog = new THREE.Fog(BG, 70, 190);
     sc.add(new THREE.HemisphereLight(0xffffff, 0xd9d3c8, 1.25));
     const sun = new THREE.DirectionalLight(0xfff1df, 2.6); sun.position.set(-40, 55, 30); sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, near: 1, far: 160 }); sun.shadow.bias = -.0005; sc.add(sun);
+    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, near: 1, far: 160 }); sun.shadow.bias = -.0005; sc.add(sun); sc.add(sun.target);
     const M = (c, r = .85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
     const conc = M(0xe7e3dc), white = M(0xf7f6f3), dark = M(0x2c2e32, .5), steel = M(0xb9bec4, .4, .6), redm = M(0xb3242c, .5, .3), grass = M(0xe2dfd6, 1);
     const glass = new THREE.MeshStandardMaterial({ color: 0x9aa6b0, roughness: .08, metalness: .2, transparent: true, opacity: .42 });
-    const add = (g, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; sc.add(o); return o; };
+    let OX = 0; const add = (g, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x + OX, y, z); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; sc.add(o); return o; };
     const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
-    const gr = add(new THREE.PlaneGeometry(500, 500), grass, 0, 0, 0); gr.rotation.x = -Math.PI / 2; gr.castShadow = false;
+    const gr = add(new THREE.PlaneGeometry(1400, 500), grass, -340, 0, 0); gr.rotation.x = -Math.PI / 2; gr.castShadow = false;
     add(B(70, .08, 6), M(0xd6d2ca, 1), 0, .04, 14);
     /* palazzo residenziale: solai a sbalzo, pilastri, facciata vetrata; gli ultimi due piani in costruzione */
     const X0 = 8, W = 22, D = 12, H = 3.3, NF = 7;
@@ -191,8 +191,74 @@ export function start(canvas) {
     const tree = (x, z, s) => { add(new THREE.CylinderGeometry(.18 * s, .25 * s, 3 * s), M(0x8a8174), x, 1.5 * s, z); add(new THREE.IcosahedronGeometry(1.9 * s, 1), M(0xd2d4cc, 1), x, 4 * s, z); };
     [[-34, 9, 1.2], [-12, 10, 1], [-30, -6, 1.4], [26, 11, 1.1], [-6, -14, 1.3], [40, -8, 1.2], [-40, -2, 1]].forEach(a => tree(...a));
     add(B(10, 4, 8), white, -2, 2, -24); add(B(14, 9, 9), white, 30, 4.5, -26); add(B(9, 14, 9), white, -30, 7, -30);
-    return { sc, bg: BG, frame(t) { beam.rotation.y = Math.sin(t * .35) * .25; }, cam(t) { const a = .75 + skS * 1.3 + Math.sin(t * .05) * .06 + sm.x * .05, r = MOB ? 78 : 66;
-      cam.position.set(Math.sin(a) * r, 16 + skS * 10 + sm.y * 2, Math.cos(a) * r); cam.lookAt(MOB ? 4 : -13, 10, 0); } };
+
+    /* le scene successive: la camera ci arriva scorrendo la pagina */
+    const SP = 170, C = (r, h, s = 24) => new THREE.CylinderGeometry(r, r, h, s);
+    const rail = (x0, z0, x1, z1, y) => { const L = Math.hypot(x1 - x0, z1 - z0), a = Math.atan2(z1 - z0, x1 - x0);
+      add(B(L, .07, .07), steel, (x0 + x1) / 2, y + 1.1, (z0 + z1) / 2, -a); add(B(L, .07, .07), steel, (x0 + x1) / 2, y + .55, (z0 + z1) / 2, -a);
+      for (let k = 0; k <= Math.ceil(L / 1.6); k++) { const u = k / Math.ceil(L / 1.6); add(B(.07, 1.1, .07), steel, x0 + (x1 - x0) * u, y + .55, z0 + (z1 - z0) * u); } };
+    const stair = (x, z, h, ry, m) => { const n = Math.round(h / .22), L = n * .26; const g = new THREE.Group();
+      for (let k = 0; k < n; k++) { const st = new THREE.Mesh(B(.26, .05, 1), steel); st.position.set(k * .26, k * .22, 0); g.add(st); }
+      for (const zz of [-.55, .55]) { const sg = new THREE.Mesh(B(Math.hypot(L, h), .25, .08), m); sg.position.set(L / 2, h / 2, zz); sg.rotation.z = Math.atan2(h, L); g.add(sg); }
+      g.traverse(o => { o.castShadow = o.receiveShadow = true; }); g.position.set(x + OX, 0, z); g.rotation.y = ry; sc.add(g); };
+    const roofP = (w, rise, dep, m, x, y, z, ry = 0) => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(0, rise); s.lineTo(w / 2, 0); s.lineTo(-w / 2, 0);
+      const g = new THREE.ExtrudeGeometry(s, { depth: dep, bevelEnabled: false }); g.translate(0, 0, -dep / 2); return add(g, m, x, y, z, ry); };
+
+    /* 1. casa con sottotetto recuperato: abbaini vetrati, terrazzo, un ponteggio leggero sul tetto */
+    OX = -SP;
+    add(B(18, 6.6, 11), white, 14, 3.3, 0); add(B(18.6, .3, 11.6), conc, 14, 6.75, 0);
+    roofP(19.4, 5.2, 12.4, M(0x8f9297, .7), 14, 6.9, 0);
+    for (const x of [9, 19]) { add(B(3.2, 2.6, 3), white, x, 9.2, 3.6); roofP(3.8, 1.3, 3.4, M(0x8f9297, .7), x, 10.5, 3.6); add(B(2.4, 1.8, .08), glass, x, 9.1, 5.12); }
+    for (const x of [7.5, 11.5, 16.5, 20.5]) { add(B(1.7, 2.1, .1), dark, x, 4.6, 5.55); add(B(1.7, 2.1, .1), dark, x, 1.3, 5.55); }
+    add(B(7, .25, 2.4), white, 14, 3.4, 6.7); add(B(7, 1, .05), glass, 14, 4.05, 7.9);
+    for (let i = 0; i <= 8; i++) add(B(.07, 7, .07), steel, 23.6 + 0 * i, 3.5 + 0, -5 + i * 1.25);
+    for (let j = 0; j <= 3; j++) add(B(.07, .07, 10), steel, 23.6, 1 + j * 2.6, 0);
+    add(B(12, 5.5, 9), white, -14, 2.75, -6); roofP(13, 3.6, 10, M(0x9a9da2, .7), -14, 5.5, -6, Math.PI / 2 * 0);
+    add(B(40, .6, .3), conc, 4, .3, 9.5);
+    [[-2, 8, 1.1], [30, 7, 1.3], [32, -8, 1], [-26, 4, 1.2], [4, -14, 1.4]].forEach(a => tree(a[0], a[1], a[2]));
+
+    /* 2. stabilimento: serbatoi inox con scale, passerella in quota e un capannone con i telai a vista */
+    OX = -2 * SP;
+    const tk = M(0xd5d9de, .3, .7);
+    [[6, -2], [16, -2], [26, -2]].forEach(([x, z], i) => { add(C(4, 15), tk, x, 7.5, z); add(new THREE.SphereGeometry(4, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), tk, x, 15, z); add(C(4.3, .6), conc, x, .3, z);
+      add(B(3.2, .15, 2), steel, x, 15.6 + 1.2, z + 4.6 - 3.6); });
+    add(B(24, .2, 1.6), steel, 16, 17.4, -2); rail(4, -2.8, 28, -2.8, 17.4); rail(4, -1.2, 28, -1.2, 17.4);
+    add(B(3, .2, 3), steel, 32, 8.7, 3); for (const [a, b] of [[30.6, 1.6], [33.4, 1.6], [30.6, 4.4], [33.4, 4.4]]) add(B(.2, 17.4, .2), steel, a, 8.7, b);
+    add(B(3, .2, 3), steel, 32, 17.4, 3);
+    stair(20.5, 3, 8.6, 0, redm); stair(30.5, 3 - 0, 8.7, Math.PI, steel);
+    for (let i = 0; i < 7; i++) { const x = -26 + i * 4.5; add(B(.35, 7, .5), steel, x, 3.5, -10); add(B(.35, 7, .5), steel, x, 3.5, 4);
+      for (const sd of [-1, 1]) { const r = add(B(.35, .5, 7.6), steel, x, 8.4, -3 + sd * 3.5); r.rotation.x = sd * .26; } }
+    add(B(27.5, 7, .1), white, -12.5, 3.5, -10.1); add(B(13, 7, .1), white, -19.2, 3.5, 4.1);
+    [[38, 8, 1.2], [-34, 8, 1.1], [42, -10, 1.3]].forEach(a => tree(a[0], a[1], a[2]));
+
+    /* 3. scuola: telaio in cemento armato con controventi rossi di adeguamento sismico */
+    OX = -3 * SP;
+    const SW = 34, SD = 11, SH = 3.8;
+    for (let f = 0; f <= 3; f++) add(B(SW + 1, .4, SD + 1), f ? white : conc, 14, f * SH + .2, 0);
+    for (let f = 0; f < 3; f++) { const y = f * SH + .4;
+      for (let i = 0; i <= 8; i++) for (const z of [-SD / 2, SD / 2]) add(B(.5, SH - .4, .5), conc, 14 - SW / 2 + i * SW / 8, y + (SH - .4) / 2, z);
+      for (let i = 0; i < 8; i++) { const x = 14 - SW / 2 + (i + .5) * SW / 8;
+        if (i === 1 || i === 6) { const L = Math.hypot(SW / 8, SH - .4), a = Math.atan2(SH - .4, SW / 8);
+          for (const sg of [1, -1]) { const d = add(B(L, .22, .22), redm, x, y + (SH - .4) / 2, SD / 2 + .45); d.rotation.z = sg * a; } }
+        else add(B(SW / 8 - .7, SH - 1.4, .06), glass, x, y + (SH - .4) / 2 + .2, SD / 2 - .05); } }
+    add(B(30, .08, 14), M(0xd9d5cd, 1), 10, .05, 15); for (const x of [0, 8, 16]) { add(B(.12, 3, .12), steel, x, 1.5, 19); }
+    [[-12, 6, 1.4], [-16, -8, 1.2], [36, 9, 1.1], [40, -6, 1.3]].forEach(a => tree(a[0], a[1], a[2]));
+
+    /* 4. il quartiere finito */
+    OX = -4 * SP;
+    [[4, -6, 10, 18, 10], [17, -4, 9, 26, 9], [29, -8, 11, 14, 11], [10, 12, 14, 8, 8], [-14, -10, 10, 22, 10], [-20, 10, 12, 10, 9], [36, 12, 8, 11, 8]].forEach(([x, z, w, h, d]) => {
+      add(B(w, h, d), white, x, h / 2, z); for (let y = 2; y < h - 1; y += 3.2) add(B(w + .04, 1.3, d + .04), glass, x, y + .9, z); });
+    add(B(90, .08, 6), M(0xd6d2ca, 1), 4, .04, 3);
+    [[-4, 6, 1], [22, 6, 1.1], [42, 0, 1.2], [-30, 0, 1.3], [0, 20, 1]].forEach(a => tree(a[0], a[1], a[2]));
+    OX = 0;
+    /* inquadratura di ogni scena: centro, punto guardato, distanza, altezza */
+    const ST = [[0, -13, 10, 66, 16], [-SP, -10, 6, 52, 12], [-2 * SP, -8, 9, 76, 19], [-3 * SP, -10, 6, 58, 13], [-4 * SP, -12, 9, 70, 20]];
+    const lerpA = (u, a, b) => ST[a].map((v, k) => v + (ST[b][k] - v) * u);
+    return { sc, bg: BG, frame(t) { beam.rotation.y = Math.sin(t * .35) * .25; }, cam(t) { const p = Math.min(.999, Math.max(0, skS)) * (ST.length - 1), i = Math.floor(p), f = p - i, e = f * f * (3 - 2 * f);
+      const [cx, lx, ly, rr, hh] = lerpA(e, i, Math.min(i + 1, ST.length - 1)), sw = Math.sin(p * Math.PI);
+      const a = .75 + sw * .35 + Math.sin(t * .05) * .06 + sm.x * .05, r = (MOB ? rr * 1.2 : rr) + Math.abs(sw) * 14;
+      cam.position.set(cx + Math.sin(a) * r, hh + Math.abs(sw) * 8 + sm.y * 2, Math.cos(a) * r); cam.lookAt(cx + (MOB ? 4 : lx), ly, 0);
+      sun.position.set(cx - 40, 55, 30); sun.target.position.set(cx, 0, 0); } };
   })();
   const MODES = [P, S, G, RN];
   let mode = 0;
