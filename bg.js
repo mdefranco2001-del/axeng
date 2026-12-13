@@ -217,19 +217,26 @@ export function start(canvas) {
     add(B(40, .6, .3), conc, 4, .3, 9.5);
     [[-2, 8, 1.1], [30, 7, 1.3], [32, -8, 1], [-26, 4, 1.2], [4, -14, 1.4]].forEach(a => tree(a[0], a[1], a[2]));
 
-    /* 2. stabilimento: serbatoi inox con scale, passerella in quota e un capannone con i telai a vista */
+    /* 2. passerella in acciaio con scala, su platea in calcestruzzo, davanti a due serbatoi */
     OX = -2 * SP;
-    const tk = M(0xd5d9de, .3, .7);
-    [[6, -2], [16, -2], [26, -2]].forEach(([x, z], i) => { add(C(4, 15), tk, x, 7.5, z); add(new THREE.SphereGeometry(4, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), tk, x, 15, z); add(C(4.3, .6), conc, x, .3, z);
-      add(B(3.2, .15, 2), steel, x, 15.6 + 1.2, z + 4.6 - 3.6); });
-    add(B(24, .2, 1.6), steel, 16, 17.4, -2); rail(4, -2.8, 28, -2.8, 17.4); rail(4, -1.2, 28, -1.2, 17.4);
-    add(B(3, .2, 3), steel, 32, 8.7, 3); for (const [a, b] of [[30.6, 1.6], [33.4, 1.6], [30.6, 4.4], [33.4, 4.4]]) add(B(.2, 17.4, .2), steel, a, 8.7, b);
-    add(B(3, .2, 3), steel, 32, 17.4, 3);
-    stair(20.6, 4.2, 8.7, 0, redm); stair(31, 1.8, 8.7, Math.PI, steel, 8.7); add(B(3, .2, 2.4), steel, 21.2, 17.4, .2); rail(19.7, 1.4, 22.7, 1.4, 17.4);
-    for (let i = 0; i < 7; i++) { const x = -26 + i * 4.5; add(B(.35, 7, .5), steel, x, 3.5, -10); add(B(.35, 7, .5), steel, x, 3.5, 4);
-      for (const sd of [-1, 1]) { const r = add(B(.35, .5, 7.6), steel, x, 8.4, -3 + sd * 3.5); r.rotation.x = sd * .26; } }
-    add(B(27.5, 7, .1), white, -12.5, 3.5, -10.1); add(B(13, 7, .1), white, -19.2, 3.5, 4.1);
-    [[38, 8, 1.2], [-34, 8, 1.1], [42, -10, 1.3]].forEach(a => tree(a[0], a[1], a[2]));
+    const grat = M(0x8fb0b8, .55, .25), gal = M(0xa9aeb4, .45, .55);
+    add(B(30, .6, 13), M(0xcfcac2, .95), 14, .3, 0);
+    const DY = 4.2, X1 = 10, X2 = 26, HW = 1.25;
+    add(B(X2 - X1, .08, 2 * HW), grat, (X1 + X2) / 2, DY, 0);
+    for (const z of [-HW, HW]) add(B(X2 - X1, .3, .14), gal, (X1 + X2) / 2, DY - .19, z);
+    for (let x = X1; x <= X2 + .01; x += 2) add(B(.14, .22, 2 * HW), gal, x, DY - .15, 0);
+    for (const x of [12, 24.5]) { add(B(.26, DY - .6, .26), gal, x, .6 + (DY - .6) / 2, 0); add(B(.6, .04, .6), gal, x, .62, 0); }
+    const brace = (x0, y0, x1, y1) => { const L = Math.hypot(x1 - x0, y1 - y0), o = add(B(L, .12, .12), gal, (x0 + x1) / 2, (y0 + y1) / 2, 0); o.rotation.z = Math.atan2(y1 - y0, x1 - x0); };
+    brace(24.5, .65, 20.5, DY - .3); brace(12, .65, 15.5, DY - .3);
+    rail(X1 + .1, -HW, X2, -HW, DY); rail(X1 + 2.2, HW, X2, HW, DY); rail(X2, -HW, X2, HW, DY);
+    { const h = DY - .6, n = Math.round(h / .2), run = n * .25, x0 = X1 - run, ang = Math.atan2(h, run), L = Math.hypot(run, h);
+      for (let k = 1; k <= n; k++) add(B(.25, .05, 1.3), grat, x0 + k * .25 - .12, .6 + k * .2, HW - .75);
+      for (const z of [HW - .75 - .72, HW - .75 + .72]) { const sg = add(B(L, .26, .1), gal, x0 + run / 2, .6 + h / 2, z); sg.rotation.z = ang;
+        const hr = add(B(L, .06, .06), gal, x0 + run / 2, .6 + h / 2 + 1, z); hr.rotation.z = ang;
+        add(B(.06, 1, .06), gal, x0 + .3, .6 + .24 + .5, z); add(B(.06, 1, .06), gal, X1 - .1, DY + .5, z); add(B(.06, 1, .06), gal, x0 + run / 2, .6 + h / 2 + .5, z); } }
+    const tk = M(0xdadde1, .3, .7);
+    for (const [x, z] of [[2, -16], [14, -17]]) { add(C(4.5, 14), tk, x, 7, z); add(new THREE.SphereGeometry(4.5, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), tk, x, 14, z); add(C(4.8, .5), conc, x, .25, z); }
+    [[34, 7, 1.2], [-12, 6, 1.1], [38, -9, 1.3], [-16, -10, 1.2]].forEach(a => tree(a[0], a[1], a[2]));
 
     /* 3. scuola: telaio in cemento armato con controventi rossi di adeguamento sismico */
     OX = -3 * SP;
@@ -252,13 +259,13 @@ export function start(canvas) {
     [[-4, 6, 1], [22, 6, 1.1], [42, 0, 1.2], [-30, 0, 1.3], [0, 20, 1]].forEach(a => tree(a[0], a[1], a[2]));
     OX = 0;
     /* inquadratura di ogni scena: centro, punto guardato, distanza, altezza */
-    const ST = [[0, -13, 10, 66, 16], [-SP, -10, 6, 52, 12], [-2 * SP, -8, 9, 76, 19], [-3 * SP, -10, 6, 58, 13], [-4 * SP, -12, 9, 70, 20]];
-    const lerpA = (u, a, b) => ST[a].map((v, k) => v + (ST[b][k] - v) * u);
-    return { sc, bg: BG, frame(t) { beam.rotation.y = Math.sin(t * .35) * .25; }, cam(t) { const p = Math.min(.999, Math.max(0, skS)) * (ST.length - 1), i = Math.floor(p), f = p - i, e = f * f * (3 - 2 * f);
-      const [cx, lx, ly, rr, hh] = lerpA(e, i, Math.min(i + 1, ST.length - 1)), sw = Math.sin(p * Math.PI);
-      const a = .75 + sw * .35 + Math.sin(t * .05) * .06 + sm.x * .05, r = (MOB ? rr * 1.2 : rr) + Math.abs(sw) * 14;
-      cam.position.set(cx + Math.sin(a) * r, hh + Math.abs(sw) * 8 + sm.y * 2, Math.cos(a) * r); cam.lookAt(cx + (MOB ? 4 : lx), ly, 0);
-      sun.position.set(cx - 40, 55, 30); sun.target.position.set(cx, 0, 0); } };
+    const ST = [[0, -13, 10, 66, 16], [-SP, -10, 6, 52, 12], [-2 * SP, 12, 3, 29, 8.5], [-3 * SP, -10, 6, 58, 13], [-4 * SP, -12, 9, 70, 20]];
+    let st = 0, want = 0, tr = 0;
+    return { sc, bg: BG, frame(t) { beam.rotation.y = Math.sin(t * .35) * .25; }, cam(t) { if (want !== st) { tr = Math.min(1, tr + .045); if (tr >= 1) { st = want; } } else tr = Math.max(0, tr - .045);
+      const k = tr * tr * (3 - 2 * tr); sc.fog.near = 70 * (1 - k) + 1; sc.fog.far = 190 * (1 - k) + 2;
+      const [cx, lx, ly, rr, hh] = ST[st], a = .75 + Math.sin(t * .05) * .08 + sm.x * .05 + skS * .5, r = MOB ? rr * 1.2 : rr;
+      cam.position.set(cx + Math.sin(a) * r, hh + sm.y * 2, Math.cos(a) * r); cam.lookAt(cx + (MOB ? 4 : lx), ly, 0);
+      sun.position.set(cx - 40, 55, 30); sun.target.position.set(cx, 0, 0); }, go(n) { want = Math.max(0, Math.min(ST.length - 1, n)); } };
   })();
   const MODES = [P, S, G, RN];
   let mode = 0;
@@ -267,5 +274,5 @@ export function start(canvas) {
   const loop = now => { const t = RM ? 4 : now / 1000; sm.lerp(mouse, .045); skS += (sk - skS) * .06;
     MODES[mode].frame(t); if (MODES[mode].cam) MODES[mode].cam(t); else { cam.position.set(sm.x * 1.6, sm.y * 1.1, 32); cam.lookAt(0, 0, 0); } ren.render(MODES[mode].sc, cam); if (!RM) requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  return { set(m) { mode = m; if (RM) requestAnimationFrame(loop); } };
+  return { set(m) { mode = m; if (RM) requestAnimationFrame(loop); return this; }, scene(n) { RN.go(n); return this; } };
 }

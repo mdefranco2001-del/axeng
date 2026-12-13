@@ -75,8 +75,8 @@ body.ready .proof li{opacity:1;transform:none}
 .proof b{font-size:16px;font-weight:700}.proof span{font-size:14px;color:var(--ink2)}
 @media(max-width:800px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof li:nth-child(3){padding-left:0;border-left:0}}
 /* fascia libera: qui il flusso si vede pieno */
-.stage{height:34vh;min-height:220px;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.stage .run{border:0;margin:0}.stage .run span{font-size:clamp(26px,3.4vw,52px);letter-spacing:-.025em}
+.stage{position:relative;overflow:hidden;margin-inline:calc(50% - 50vw);margin-top:30px}.stage .win{height:58vh;min-height:300px}
+.stage .run{border:0;margin:0;background:#0B0B0B;color:#fff;padding-block:16px}.stage .run.b span{color:#a9a9a9}.stage .run span::after{background:var(--r)}.stage .run span{font-size:clamp(26px,3.4vw,52px);letter-spacing:-.025em}
 .stg{position:absolute;left:0;right:0;bottom:18px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
 /* che pratica ti serve: il centro della pagina */
 .quiz{padding-block:10px 40px}
@@ -196,7 +196,7 @@ body.ready .proof li{opacity:1;transform:none}
     <li><b>Due ingegneri per calcolo</b><span>chi lo fa e chi lo ricontrolla</span></li>
   </ul>
 </section>
-<section class="stage" aria-hidden="true"><div class="run" id="run1"><div></div></div></section>
+<section class="stage" aria-hidden="true" data-scene="1"><div class="run" id="run1"><div></div></div><div class="win"></div></section>
 
 <section class="aud in" id="perchi">
   <div class="blkh"><div><span class="k"><i></i>Per chi lavoriamo</span><h2 class="sp">Ognuno arriva con un problema diverso.</h2></div><p>Ti diciamo subito se il lavoro è nostro, chi lo segue e cosa ti serve per partire.</p></div>
@@ -282,6 +282,7 @@ a.t{text-decoration:none;color:var(--ink)}
 .t .big2{font-weight:900;font-size:clamp(56px,6vw,104px);letter-spacing:-.04em;line-height:.9}
 .tel{font-weight:700;font-size:22px;letter-spacing:-.01em}
 </style>
+<section class="stage" aria-hidden="true" data-scene="2"><div class="run" id="run3"><div></div></div><div class="win"></div></section>
 <section class="in teaser">
   <div class="tz rvh"><div class="tzp"><div class="ph">MD<small>foto da inserire</small></div></div>
     <div><span class="k"><i></i>Chi siamo</span><p class="tzq sp">«Progettare bene vuol dire prima di tutto ascoltare.»</p><p class="tzs">Ingegneri associati a Torino, Milano, Cosenza e Crotone. Un nome e un numero di telefono per ogni lavoro, e ogni calcolo controllato da due persone.</p>
@@ -290,7 +291,7 @@ a.t{text-decoration:none;color:var(--ink)}
     <li><b>Rispetto</b><span>Del tuo tempo e dei tuoi soldi.</span></li><li><b>Crescita</b><span>Cresciamo con i lavori che ci affidi.</span></li><li><b>Formazione</b><span>Studiamo, perché il tuo progetto lo merita.</span></li><li><b>Fiducia</b><span>Ti diciamo le cose come stanno.</span></li><li><b>Sicurezza</b><span>La struttura deve reggere. Punto.</span></li>
   </ul>
 </section>
-<section class="stage" aria-hidden="true"><div class="run b" id="run2"><div></div></div></section>
+<section class="stage" aria-hidden="true" data-scene="3"><div class="run b" id="run2"><div></div></div><div class="win"></div></section>
 <section class="in"><div class="blkh" style="margin-top:20px"><div><span class="k"><i></i>Esplora</span><h2 class="sp">Tutto lo studio, in una pagina.</h2></div><p>Ogni riquadro apre la sua sezione.</p></div></section>
 <section class="in"><div class="grid" id="grid">
   <a class="t w5" href="servizi.html"><span class="go">→</span><span class="k"><i></i>Servizi</span><div><p class="rot" id="rot">Strutture</p></div><div class="chips" id="chips"></div></a>
@@ -304,6 +305,7 @@ a.t{text-decoration:none;color:var(--ink)}
   <a class="t w8" href="domande.html"><span class="go">→</span><span class="k"><i></i>Approfondimenti</span><div class="stack" id="stack"></div></a>
   <a class="t w12" href="contatti.html" style="grid-column:1/-1"><span class="go">→</span><span class="k"><i></i>Contatti</span><p class="big2" id="parl">Parliamone.</p><div style="display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline"><span class="tel">389 329 5455</span><span style="color:var(--ink2);font-size:15px">marco.defranco1@ingpec.eu · rispondiamo entro due giorni lavorativi</span></div></a>
 </div></section>
+<section class="stage" aria-hidden="true" data-scene="4"><div class="run b" id="run4"><div></div></div><div class="win"></div></section>
 <section class="in">
   <div class="blkh"><div><span class="k"><i></i>Lavori in evidenza</span><h2 class="sp">Dalla scuola al sottotetto.</h2></div><p><a class="btn o" href="progetti.html">Tutti i progetti</a></p></div>
   <div class="feat">
@@ -353,6 +355,9 @@ import { start } from './bg.js';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 let BG; try { BG = start($('#bg')); BG.set(3); } catch (e) { console.warn(e); }
+/* la scena dietro cambia quando passa una fascia nera: ogni fascia apre una finestra sulla scena nuova */
+const STG = $$('.stage[data-scene]'); const pickScene = () => { let n = 0; STG.forEach(x => { if (x.getBoundingClientRect().top < innerHeight * .55) n = +x.dataset.scene; }); if (BG) BG.scene(n); };
+addEventListener('scroll', pickScene, { passive: true }); pickScene();
 
 /* --- contenuti --- */
 const SRV = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti, fine lavori e agibilità.'], ['Ristrutturazioni', 'Rilievo, progetto e direzione lavori, dall\'appartamento all\'edificio intero.'], ['Strutture', 'Nuove costruzioni e ampliamenti in cemento armato e acciaio: calcolo, relazione, tavole, deposito al Genio Civile.'], ['Sismica', 'Valutazione della sicurezza dell\'esistente, interventi locali, miglioramento e adeguamento sismico.'], ['Carpenterie', 'Scale, passerelle, accessi a serbatoi e disegni d\'officina.'], ['Cantiere', 'Direzione lavori, contabilità, fine lavori e collaudo.']];
@@ -370,7 +375,9 @@ let wi = 0; $$('#h1 .ln>span').forEach(s => { s.innerHTML = s.textContent.split(
 const fill = (el, words) => { el.innerHTML = Array(4).fill(words).flat().map(w => `<span>${w}</span>`).join(''); };
 fill($('#run1>div'), ['Strutture', 'Sismica', 'Pratiche edilizie', 'Ristrutturazioni', 'Carpenterie metalliche', 'Direzione lavori']);
 fill($('#run2>div'), ['Rispetto', 'Crescita', 'Formazione', 'Fiducia', 'Sicurezza']);
-let ox1 = 0, ox2 = 0, vel = 0, ly = scrollY;
+fill($('#run3>div'), ['Scale', 'Passerelle', 'Ballatoi', 'Accessi a serbatoi', 'Disegni d\'officina']);
+fill($('#run4>div'), ['Torino', 'Milano', 'Cosenza', 'Crotone', 'Un solo responsabile']);
+let ox1 = 0, ox2 = 0, ox3 = 0, ox4 = 0, vel = 0, ly = scrollY;
 addEventListener('scroll', () => { vel += (scrollY - ly) * .3; ly = scrollY; }, { passive: true });
 /* --- riquadri --- */
 $('#chips').innerHTML = SRV.map(s => `<span>${s[0]}</span>`).join('');
@@ -465,10 +472,11 @@ const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritt
   ['Sicurezza', 'La struttura deve reggere. Punto.', 'Ogni calcolo è fatto sulle NTC 2018 e ricontrollato da un secondo ingegnere, con articolo e tabella citati.']];
 
 /* movimento continuo: righe del titolo, nastri di testo, "Parliamone." */
-const lines = $$('#h1 .ln>span'), r1 = $('#run1>div'), r2 = $('#run2>div'), parl = $('#parl');
+const lines = $$('#h1 .ln>span'), r1 = $('#run1>div'), r2 = $('#run2>div'), r3 = $('#run3>div'), r4 = $('#run4>div'), parl = $('#parl');
 const loop = t => { vel *= .9; const sp = 1 + Math.min(14, Math.abs(vel));
   ox1 -= .6 * sp; ox2 += .45 * sp; const w1 = r1.scrollWidth / 4, w2 = r2.scrollWidth / 4; if (-ox1 > w1) ox1 += w1; if (ox2 > 0) ox2 -= w2;
-  r1.style.transform = `translateX(${ox1.toFixed(1)}px)`; r2.style.transform = `translateX(${ox2.toFixed(1)}px)`;
+  r1.style.transform = `translateX(${ox1.toFixed(1)}px)`; r2.style.transform = `translateX(${ox2.toFixed(1)}px)`; ox3 -= .5 * sp; ox4 += .4 * sp; const w3 = r3.scrollWidth / 4, w4 = r4.scrollWidth / 4; if (-ox3 > w3) ox3 += w3; if (ox4 > 0) ox4 -= w4;
+  r3.style.transform = `translateX(${ox3.toFixed(1)}px)`; r4.style.transform = `translateX(${ox4.toFixed(1)}px)`;
   lines.forEach(l => { l.style.transform = `translateX(${(scrollY * +l.dataset.dx * 6 + Math.sin(t / 1600 + +l.dataset.dx * 20) * 10).toFixed(1)}px)`; });
   parl.style.letterSpacing = (-.04 + Math.sin(t / 900) * .012).toFixed(4) + 'em';
   if (!RM) requestAnimationFrame(loop); };
