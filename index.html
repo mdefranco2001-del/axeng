@@ -26,9 +26,8 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AXENG. Ingegneri civili associati","description":"Pratiche edilizie, ristrutturazioni, strutture in cemento armato e acciaio, sismica ed esistente.","telephone":"+39 389 329 5455","email":"marco.defranco1@ingpec.eu","areaServed":["Torino","Milano","Cosenza","Crotone"],"url":"https://mdefranco2001-del.github.io/axeng/"}</script>
 </head>
 <body>
-<div class="pvs" aria-label="Anteprima: scegli lo sfondo"><span>Anteprima sfondo</span><a href="index.html" class="on">Flussi</a><a href="render.html">Render</a></div>
-<style>.pvs{position:fixed;left:14px;bottom:14px;z-index:70;display:flex;align-items:center;gap:4px;background:#fff;border:2px solid #0B0B0B;padding:4px;font:700 13px Archivo,Arial,sans-serif}.pvs span{padding:0 8px;color:#5C5C5C;font-size:11px;letter-spacing:.14em;text-transform:uppercase}.pvs a{padding:9px 12px;text-decoration:none;color:#0B0B0B}.pvs a.on{background:#0B0B0B;color:#fff}@media(max-width:760px){.pvs{bottom:66px}}</style>
-<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:.38"></canvas>
+<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:.85"></canvas>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,245,242,.85),rgba(246,245,242,.4) 45%,rgba(246,245,242,.1) 70%)"></div>
 
 <style>
 nav{position:sticky;top:0;z-index:30;background:rgba(246,245,242,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
@@ -353,7 +352,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 3
 import { start } from './bg.js';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
-let BG; try { BG = start($('#bg')); } catch (e) { console.warn(e); }
+let BG; try { BG = start($('#bg')); BG.set(3); } catch (e) { console.warn(e); }
 
 /* --- contenuti --- */
 const SRV = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti, fine lavori e agibilità.'], ['Ristrutturazioni', 'Rilievo, progetto e direzione lavori, dall\'appartamento all\'edificio intero.'], ['Strutture', 'Nuove costruzioni e ampliamenti in cemento armato e acciaio: calcolo, relazione, tavole, deposito al Genio Civile.'], ['Sismica', 'Valutazione della sicurezza dell\'esistente, interventi locali, miglioramento e adeguamento sismico.'], ['Carpenterie', 'Scale, passerelle, accessi a serbatoi e disegni d\'officina.'], ['Cantiere', 'Direzione lavori, contabilità, fine lavori e collaudo.']];
