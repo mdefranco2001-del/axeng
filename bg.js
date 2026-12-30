@@ -134,7 +134,7 @@ export function start(canvas) {
     const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, transmission: 1, thickness: 3, ior: 1.5, clearcoat: 1, iridescence: .35, iridescenceIOR: 1.3 });
     const frost = new THREE.MeshPhysicalMaterial({ color: 0xf2f2f2, roughness: .35, transmission: 1, thickness: 2, ior: 1.4 });
     const steel = new THREE.MeshPhysicalMaterial({ color: 0xd4d6da, metalness: 1, roughness: .16, clearcoat: .8 });
-    const dark = new THREE.MeshPhysicalMaterial({ color: 0x2b2d31, metalness: .9, roughness: .3, clearcoat: 1 });
+    const dark = new THREE.MeshPhysicalMaterial({ color: 0x6b6e74, metalness: .6, roughness: .35, clearcoat: 1 });
     const red = new THREE.MeshPhysicalMaterial({ color: 0xc0182b, metalness: .6, roughness: .25, clearcoat: 1 });
     const items = [], grp = new THREE.Group(); sc.add(grp);
     const add = (geo, mat, x, y, z, rx = 0, ry = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.userData = { x, y, z, r: Math.random() * 6, rx, ry }; grp.add(m); items.push(m); return m; };
@@ -159,7 +159,7 @@ export function start(canvas) {
     const sun = new THREE.DirectionalLight(0xfff1df, 2.6); sun.position.set(-40, 55, 30); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, near: 1, far: 160 }); sun.shadow.bias = -.0005; sc.add(sun); sc.add(sun.target);
     const M = (c, r = .85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
-    const conc = M(0xe7e3dc), white = M(0xf7f6f3), dark = M(0x2c2e32, .5), steel = M(0xb9bec4, .4, .6), redm = M(0xb3242c, .5, .3), grass = M(0xe2dfd6, 1);
+    const conc = M(0xefece6), white = M(0xf7f6f3), dark = M(0x74777d, .5), steel = M(0xcdd1d6, .4, .5), redm = M(0xb3242c, .5, .3), grass = M(0xe2dfd6, 1);
     const glass = new THREE.MeshStandardMaterial({ color: 0x9aa6b0, roughness: .08, metalness: .2, transparent: true, opacity: .42 });
     let OX = 0; const add = (g, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x + OX, y, z); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; sc.add(o); return o; };
     const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);

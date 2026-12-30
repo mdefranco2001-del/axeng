@@ -34,7 +34,18 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 .btn:hover{background:#fff;color:var(--ink)}.btn.o{background:transparent;color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
 .k{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}.k i{width:8px;height:8px;background:var(--r)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.nbtn{display:flex;gap:8px}@media(max-width:600px){.nbtn .btn.o{display:none}}</style>
+.nbtn{display:flex;gap:8px}@media(max-width:600px){.nbtn .btn.o{display:none}}.top{position:relative}.top>*{position:relative;z-index:1}.top::before{content:"";position:absolute;z-index:0;inset:-60px -12vw -20px;background:radial-gradient(55% 75% at 28% 45%,rgba(255,255,255,.92),rgba(255,255,255,.35) 60%,rgba(255,255,255,0) 80%);pointer-events:none}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes ul{to{background-size:100% 3px}}
+.pitch,.top .cta .btn{opacity:0}
+.ready .pitch{animation:fu .9s .55s cubic-bezier(.16,.8,.2,1) both}
+.ready .top .cta .btn{animation:fu .8s cubic-bezier(.16,.8,.2,1) both}
+.ready .top .cta .btn:nth-child(1){animation-delay:.85s}.ready .top .cta .btn:nth-child(2){animation-delay:1s}.ready .top .cta .btn:nth-child(3){animation-delay:1.15s}
+.pitch strong{color:var(--ink);background:linear-gradient(var(--r),var(--r)) no-repeat 0 100%/0 3px;padding-bottom:2px}
+.ready .pitch strong{animation:ul .9s 1.5s cubic-bezier(.16,.8,.2,1) forwards}
+.ready .proof li{transition-delay:calc(1.1s + var(--i,0)*.12s)}
+.blkh .k{opacity:0;transform:translateX(-10px);transition:opacity .6s,transform .7s}.blkh.on .k,.in.on .blkh .k{opacity:1;transform:none}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AXENG. Ingegneri civili in rete","description":"Siamo una rete di ingegneri tra Torino e Milano che unisce l'esperienza di chi lavora da anni all'energia di chi è all'inizio, per operare al meglio nel campo dell'ingegneria.","telephone":"+39 389 319 5455","email":"defranco.marco@outlook.it","areaServed":["Torino","Milano","Bergamo"],"url":"https://axeng.it/"}</script>
 </head>
 <body>
@@ -194,7 +205,7 @@ body.ready .proof li{opacity:1;transform:none}
 @media(max-width:900px){.tz{grid-template-columns:minmax(0,1fr)}.vmini{grid-template-columns:minmax(0,1fr)}.vmini li+li{padding-left:0;border-left:0;border-top:1px solid var(--ln)}.feat{grid-template-columns:minmax(0,1fr)}}
 /* barra fissa sul telefono */
 .dock{display:none}
-@media(max-width:760px){#bg{opacity:.4}}
+@media(max-width:760px){#bg{opacity:.2}}
 @media(max-width:760px){.dock{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(110%);transition:transform .4s}body.ready .dock{transform:none}.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:700;text-decoration:none}.dock a:first-child{background:#fff;color:var(--ink);border-top:1px solid var(--ink)}.dock a:last-child{background:var(--ink);color:#fff}footer{padding-bottom:90px}}
 </style>
 <main>
@@ -203,10 +214,10 @@ body.ready .proof li{opacity:1;transform:none}
   <div class="row"><p class="pitch">Ristrutturi casa o devi fare una pratica? <b>Progetto, strutture e pratica li segue una persona sola</b>, dal sopralluogo al Comune. Lavoriamo a Torino, nella provincia di Milano e nella Bergamasca.</p>
   <div class="cta"><a class="btn mag" href="#pratica">Che pratica ti serve? <span class="sm">30 secondi</span></a><a class="btn o mag" href="tel:+393893195455">Chiama 389 319 5455</a><a class="btn o mag" href="rete.html#entra">Entra nella rete</a></div></div>
   <ul class="proof" id="proof">
-    <li><b>Iscritti all'Ordine</b><span>Ingegneri di Crotone, n. 77</span></li>
-    <li><b>Un solo responsabile</b><span>dal sopralluogo alla fine lavori</span></li>
-    <li><b>Preventivo scritto</b><span>prima di iniziare, voce per voce</span></li>
-    <li><b>Firma di Sezione A</b><span>su ogni progetto strutturale</span></li>
+    <li style="--i:0"><b>Iscritti all'Ordine</b><span>Ingegneri di Crotone, n. 77</span></li>
+    <li style="--i:1"><b>Un solo responsabile</b><span>dal sopralluogo alla fine lavori</span></li>
+    <li style="--i:2"><b>Preventivo scritto</b><span>prima di iniziare, voce per voce</span></li>
+    <li style="--i:3"><b>Firma di Sezione A</b><span>su ogni progetto strutturale</span></li>
   </ul>
 </section>
 <section class="stage" aria-hidden="true" data-scene="1"><div class="run" id="run1"><div></div></div><div class="win"></div></section>
