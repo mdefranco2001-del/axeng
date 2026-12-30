@@ -275,3 +275,16 @@ a.t{text-decoration:none;color:var(--ink)}
 .piva{color:#9a9a9a}
 
 .menu .mo{display:none}
+
+/* dicono di noi */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 14px}
+.qt{margin:0;background:var(--bg2,#fff);border:1px solid var(--ln);padding:26px 24px 22px;position:relative;display:flex;flex-direction:column;gap:16px}
+.qt::before{content:"\201C";position:absolute;top:6px;left:18px;font-size:72px;line-height:1;font-weight:900;color:var(--r);opacity:.9}
+.qt blockquote{margin:22px 0 0;font-size:17px;line-height:1.5;font-weight:500;color:var(--ink)}
+.qt figcaption{margin-top:auto;border-top:1px solid var(--ln);padding-top:12px;font-size:14px;color:var(--ink3);display:flex;flex-direction:column;gap:2px}
+.qt figcaption b,.qt figcaption span{display:block;position:static;line-height:1.4}.qt figcaption b{color:var(--ink);font-weight:700;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fact{background:var(--ink);color:#fff;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.fact b{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.fact span{font-size:14.5px;line-height:1.5;color:#cfcfcb}
+@media(max-width:900px){.quotes,.facts{grid-template-columns:1fr}}
