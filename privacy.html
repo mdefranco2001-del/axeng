@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · AXENG. Ingegneri civili in rete</title>
+<link rel="canonical" href="https://axeng.it/privacy.html">
+<meta property="og:url" content="https://axeng.it/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AXENG.">
+<meta property="og:title" content="Privacy · AXENG. Ingegneri civili in rete">
+<meta property="og:description" content="Informativa privacy del sito AXENG.">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Informativa privacy del sito AXENG.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="preload" href="fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+.ph1{padding-block:clamp(50px,8vw,120px) clamp(26px,4vw,50px);border-bottom:2px solid var(--ink)}
+.ph1 h1{font-weight:900;font-size:clamp(54px,9vw,150px);letter-spacing:-.04em;line-height:.9}
+.ph1 p{color:var(--ink2);font-size:clamp(18px,1.5vw,22px);max-width:56ch;margin-top:20px;line-height:1.5}
+.ph1 .crumb{font-size:14px;color:var(--ink2);margin-bottom:22px}.ph1 .crumb a{text-decoration:none}.ph1 .crumb a:hover{color:var(--r)}
+.sec{padding-block:clamp(40px,6vw,80px)}
+.rvl{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1)}.rvl.in{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--ln);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .4s,border-color .3s;text-decoration:none;color:var(--ink)}
+.card:hover{transform:translateY(-5px);border-color:var(--ink)}
+.card h3{font-size:clamp(21px,1.8vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.card p{color:var(--ink2);font-size:16.5px;line-height:1.5}
+.card .tag{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--r)}
+.card svg{width:100%;height:auto;max-height:170px;stroke:var(--ink);fill:none;stroke-width:1.4}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+.steps2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps2 li{border-top:3px solid var(--ink);padding-top:16px;counter-increment:s}.steps2 li::before{content:"0" counter(s);font-weight:900;font-size:46px;letter-spacing:-.03em;color:var(--r);display:block;line-height:1;margin-bottom:10px}
+.steps2 b{display:block;font-size:20px;margin-bottom:6px}.steps2 span{color:var(--ink2);font-size:16.5px;line-height:1.5}
+@media(max-width:860px){.steps2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:920px}
+.form2 label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600;color:var(--ink2)}.form2 .full{grid-column:1/-1}
+.form2 input,.form2 select,.form2 textarea{font:16px Archivo,Arial,sans-serif;border:1.5px solid var(--ink);padding:12px 14px;min-height:52px;background:#fff;color:var(--ink)}.form2 textarea{min-height:140px}
+.form2 .ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}.form2 .ck input{min-height:0;width:20px;height:20px;accent-color:var(--r)}
+.note{border-left:3px solid var(--r);background:#fff;padding:14px 18px;margin-top:16px;display:none}.note.on{display:block}
+@media(max-width:700px){.form2{grid-template-columns:minmax(0,1fr)}}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 60px}@media(max-width:860px){.split2{grid-template-columns:minmax(0,1fr)}}
+.big3{font-weight:900;font-size:clamp(30px,3vw,46px);letter-spacing:-.02em;line-height:1.05}
+.nbtn{display:flex;gap:8px}@media(max-width:600px){.nbtn .btn.o{display:none}}</style>
+</head>
+<body>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,245,242,.9),rgba(246,245,242,.6) 45%,rgba(246,245,242,.3) 70%)"></div>
+<nav><div class="in"><a class="mini" href="index.html"><span class="bar"></span><b>AXENG.</b></a>
+<button class="hb" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu" onclick="var m=document.getElementById('menu'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')"><i></i><i></i><i></i></button><ul class="menu" id="menu"><li><a href="servizi.html">Servizi</a></li><li><a href="progetti.html">Progetti</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="rete.html" class="hl">La rete</a></li><li><a href="domande.html">Domande</a></li><li class="mo"><a href="contatti.html">Contatti</a></li><li class="mo"><a href="rete.html#entra" style="color:var(--r);font-weight:700">Entra nella rete →</a></li></ul>
+<div class="nbtn"><a class="btn" href="contatti.html">Richiedi preventivo</a></div></div></nav>
+<main>
+<section class="ph1 in"><p class="crumb"><a href="index.html">AXENG.</a> / Privacy</p><h1 class="sp">Privacy.</h1><p class="rvl">Informativa sul trattamento dei dati personali.</p></section>
+<section class="sec in prv rvl"><h3>Chi tratta i dati</h3><p>Titolare del trattamento è Marco Defranco, ingegnere civile iunior, iscritto all'Ordine degli Ingegneri della provincia di Crotone n. 77 (Sez. B), per conto della rete AXENG. di professionisti indipendenti. Contatto: defranco.marco@outlook.it (PEC: marco.defranco1@ingpec.eu).</p>
+        <h3>Quali dati e perché</h3><p>Raccogliamo i dati che inserisci nel modulo (nome, email, telefono, descrizione della richiesta ed eventuali allegati) solo per rispondere alla tua richiesta di preventivo o di collaborazione e, se ne nasce un incarico, per eseguirlo. La base giuridica è l'esecuzione di misure precontrattuali richieste da te (art. 6.1.b GDPR).</p>
+        <h3>Per quanto tempo</h3><p>Se non ne nasce un incarico, conserviamo la richiesta per un massimo di 12 mesi. Se ne nasce un incarico, i dati restano per il tempo richiesto dagli obblighi di legge e professionali.</p>
+        <h3>A chi vanno</h3><p>I dati non vengono venduti né usati per pubblicità. Possono essere visti dai professionisti della rete che lavorano alla tua richiesta e dai fornitori tecnici che ospitano il sito e la posta.</p>
+        <h3>I tuoi diritti</h3><p>Puoi chiedere accesso, correzione, cancellazione, limitazione e portabilità dei dati, e opporti al trattamento, scrivendo all'indirizzo qui sopra. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+        <h3>Cookie</h3><p>Questo sito non usa cookie di profilazione né strumenti di tracciamento.</p>
+      </section><section class="final in"><p class="fk">Hai un progetto in testa?</p><h2 class="sp">Raccontacelo. Al resto pensiamo noi.</h2><div class="cta"><a class="btn mag" href="index.html#pratica">Che pratica ti serve?</a><a class="btn o mag" href="tel:+393893195455">Chiama 389 319 5455</a><a class="btn o mag" href="contatti.html">Scrivici</a><a class="btn o mag" href="rete.html#entra">Entra nella rete</a></div></section>
+</main>
+<footer><div class="in"><div class="band"><div><div class="wm" aria-label="AXENG. Ingegneri civili in rete"><i></i><div><b>AXENG.</b><span class="sub">INGEGNERI CIVILI IN RETE</span></div></div><span class="ul" aria-hidden="true"></span></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="row"><span>AXENG. Ingegneri civili in rete · Ing. iunior Marco Defranco, Ordine degli Ingegneri di Crotone n. 77, Sez. B · Studio: Via Lago Arvo 9, 88811 Cirò Marina (KR) · P.IVA <span class="piva">da inserire</span></span><span>389 319 5455 · defranco.marco@outlook.it</span><span><a href="servizi.html">Servizi</a> · <a href="progetti.html">Progetti</a> · <a href="chi-siamo.html">Chi siamo</a> · <a href="rete.html">La rete</a> · <a href="domande.html">Domande</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></span></div></div></footer>
+<div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893195455">Chiama</a><a href="index.html#pratica">Che pratica ti serve?</a></div>
+<script type="module">
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $$ = s => [...document.querySelectorAll(s)];
+document.body.classList.add('ready');
+$$('.sp').forEach(el => { let i = 0; el.innerHTML = el.textContent.split(' ').map(w => `<span class="w3"><span style="transition-delay:${(i++ * .06).toFixed(2)}s">${w}</span></span>`).join(' '); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+$$('.sp,.rvl,.au,#vlist li').forEach((x, i) => { if (x.classList.contains('rvl')) x.style.transitionDelay = ((i % 3) * .08) + 's'; io.observe(x); });
+$$('.btn,.mag').forEach(b => { b.addEventListener('pointermove', e => { if (RM) return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .2).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .25).toFixed(1)}px)`; }); b.addEventListener('pointerleave', () => { b.style.transform = ''; }); });
+$$('form[data-kind]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const lines = [...f.querySelectorAll('input:not([type=checkbox]),select,textarea')].map(i => `${i.closest('label').firstChild.textContent.trim()}: ${i.value.trim() || '-'}`).join('\n');
+  const ck = f.querySelector('input[type=checkbox]'), out = f.querySelector('.note'); if (ck && !ck.checked) { out.textContent = 'Spunta il consenso al trattamento dei dati per continuare.'; out.classList.add('on'); return; }
+  location.href = 'mailto:defranco.marco@outlook.it?subject=' + encodeURIComponent(f.dataset.kind) + '&body=' + encodeURIComponent(lines); out.textContent = 'Si apre la tua posta con il messaggio già scritto. Se non si apre, scrivi a defranco.marco@outlook.it o chiama il 389 319 5455.'; out.classList.add('on'); }));
+</script>
+</body>
+</html>

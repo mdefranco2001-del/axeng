@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domande · AXENG. Ingegneri civili in rete</title>
+<link rel="canonical" href="https://axeng.it/domande.html">
+<meta property="og:url" content="https://axeng.it/domande.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AXENG.">
+<meta property="og:title" content="Domande · AXENG. Ingegneri civili in rete">
+<meta property="og:description" content="Domande frequenti: CILA o SCIA, costi, tempi, muri portanti, sottotetti, sismica.">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Domande frequenti: CILA o SCIA, costi, tempi, muri portanti, sottotetti, sismica.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="preload" href="fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+.ph1{padding-block:clamp(50px,8vw,120px) clamp(26px,4vw,50px);border-bottom:2px solid var(--ink)}
+.ph1 h1{font-weight:900;font-size:clamp(54px,9vw,150px);letter-spacing:-.04em;line-height:.9}
+.ph1 p{color:var(--ink2);font-size:clamp(18px,1.5vw,22px);max-width:56ch;margin-top:20px;line-height:1.5}
+.ph1 .crumb{font-size:14px;color:var(--ink2);margin-bottom:22px}.ph1 .crumb a{text-decoration:none}.ph1 .crumb a:hover{color:var(--r)}
+.sec{padding-block:clamp(40px,6vw,80px)}
+.rvl{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1)}.rvl.in{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--ln);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .4s,border-color .3s;text-decoration:none;color:var(--ink)}
+.card:hover{transform:translateY(-5px);border-color:var(--ink)}
+.card h3{font-size:clamp(21px,1.8vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.card p{color:var(--ink2);font-size:16.5px;line-height:1.5}
+.card .tag{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--r)}
+.card svg{width:100%;height:auto;max-height:170px;stroke:var(--ink);fill:none;stroke-width:1.4}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+.steps2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps2 li{border-top:3px solid var(--ink);padding-top:16px;counter-increment:s}.steps2 li::before{content:"0" counter(s);font-weight:900;font-size:46px;letter-spacing:-.03em;color:var(--r);display:block;line-height:1;margin-bottom:10px}
+.steps2 b{display:block;font-size:20px;margin-bottom:6px}.steps2 span{color:var(--ink2);font-size:16.5px;line-height:1.5}
+@media(max-width:860px){.steps2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:920px}
+.form2 label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600;color:var(--ink2)}.form2 .full{grid-column:1/-1}
+.form2 input,.form2 select,.form2 textarea{font:16px Archivo,Arial,sans-serif;border:1.5px solid var(--ink);padding:12px 14px;min-height:52px;background:#fff;color:var(--ink)}.form2 textarea{min-height:140px}
+.form2 .ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}.form2 .ck input{min-height:0;width:20px;height:20px;accent-color:var(--r)}
+.note{border-left:3px solid var(--r);background:#fff;padding:14px 18px;margin-top:16px;display:none}.note.on{display:block}
+@media(max-width:700px){.form2{grid-template-columns:minmax(0,1fr)}}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 60px}@media(max-width:860px){.split2{grid-template-columns:minmax(0,1fr)}}
+.big3{font-weight:900;font-size:clamp(30px,3vw,46px);letter-spacing:-.02em;line-height:1.05}
+.nbtn{display:flex;gap:8px}@media(max-width:600px){.nbtn .btn.o{display:none}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CILA o SCIA: come capisco quale serve?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende da cosa tocchi. Se lavori solo all'interno senza toccare le strutture, di norma basta una CILA. Se intervieni sulle strutture, cambi i prospetti o i volumi, servono la SCIA o il permesso di costruire. Te lo diciamo dopo aver visto l'immobile."}}, {"@type": "Question", "name": "Quanto costa una pratica?", "acceptedAnswer": {"@type": "Answer", "text": "Il compenso lo calcoliamo sui parametri del DM 17/06/2016 e lo mettiamo per iscritto prima di iniziare, voce per voce. Dopo il primo contatto ti mandiamo il preventivo; se il lavoro non è nostro, te lo diciamo."}}, {"@type": "Question", "name": "Quanto tempo ci vuole?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal tipo di pratica e dal Comune. Nel preventivo scriviamo i tempi del nostro lavoro; per i tempi del Comune ti diciamo cosa aspettarti in base all'ufficio."}}, {"@type": "Question", "name": "Devo aprire una porta in un muro portante: serve l'ingegnere?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Il muro va verificato, la cerchiatura va calcolata e l'intervento va depositato prima di iniziare. Lo facciamo noi insieme alla pratica edilizia."}}, {"@type": "Question", "name": "Posso recuperare il sottotetto?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dalla legge regionale e dalle altezze utili: in Lombardia e in Piemonte le regole sono diverse. Si verifica caso per caso, spesso insieme a un intervento sul tetto."}}, {"@type": "Question", "name": "Cosa vuol dire miglioramento o adeguamento sismico?", "acceptedAnswer": {"@type": "Answer", "text": "Il miglioramento aumenta la sicurezza dell'edificio esistente; l'adeguamento lo porta ai livelli richiesti per una costruzione nuova. Quale serve dipende dall'intervento e dall'uso dell'edificio, secondo le NTC 2018."}}, {"@type": "Question", "name": "Lavorate solo a Torino?", "acceptedAnswer": {"@type": "Answer", "text": "Lavoriamo soprattutto a Torino, nella provincia di Milano e nella Bergamasca. Per lavori in altre zone, chiedici."}}, {"@type": "Question", "name": "Cosa devo preparare per il primo incontro?", "acceptedAnswer": {"@type": "Answer", "text": "Se le hai: planimetria catastale, atto di provenienza, foto e due righe su cosa vuoi fare. Il resto lo recuperiamo noi."}}]}</script>
+</head>
+<body>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,245,242,.9),rgba(246,245,242,.6) 45%,rgba(246,245,242,.3) 70%)"></div>
+<nav><div class="in"><a class="mini" href="index.html"><span class="bar"></span><b>AXENG.</b></a>
+<button class="hb" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu" onclick="var m=document.getElementById('menu'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')"><i></i><i></i><i></i></button><ul class="menu" id="menu"><li><a href="servizi.html">Servizi</a></li><li><a href="progetti.html">Progetti</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="rete.html" class="hl">La rete</a></li><li><a href="domande.html" class="cur" aria-current="page">Domande</a></li></ul>
+<div class="nbtn"><a class="btn" href="contatti.html">Richiedi preventivo</a></div></div></nav>
+<main>
+<section class="ph1 in"><p class="crumb"><a href="index.html">AXENG.</a> / Domande</p><h1 class="sp">Prima di chiamarci.</h1><p class="rvl">Le domande che ci fanno più spesso al primo contatto. Se la tua non c'è, chiamaci: ti rispondiamo noi.</p></section>
+<section class="sec in"><div class="faq rvl"><details><summary>CILA o SCIA: come capisco quale serve?</summary><p>Dipende da cosa tocchi. Se lavori solo all'interno senza toccare le strutture, di norma basta una CILA. Se intervieni sulle strutture, cambi i prospetti o i volumi, servono la SCIA o il permesso di costruire. Te lo diciamo dopo aver visto l'immobile.</p></details><details><summary>Quanto costa una pratica?</summary><p>Il compenso lo calcoliamo sui parametri del DM 17/06/2016 e lo mettiamo per iscritto prima di iniziare, voce per voce. Dopo il primo contatto ti mandiamo il preventivo; se il lavoro non è nostro, te lo diciamo.</p></details><details><summary>Quanto tempo ci vuole?</summary><p>Dipende dal tipo di pratica e dal Comune. Nel preventivo scriviamo i tempi del nostro lavoro; per i tempi del Comune ti diciamo cosa aspettarti in base all'ufficio.</p></details><details><summary>Devo aprire una porta in un muro portante: serve l'ingegnere?</summary><p>Sì. Il muro va verificato, la cerchiatura va calcolata e l'intervento va depositato prima di iniziare. Lo facciamo noi insieme alla pratica edilizia.</p></details><details><summary>Posso recuperare il sottotetto?</summary><p>Dipende dalla legge regionale e dalle altezze utili: in Lombardia e in Piemonte le regole sono diverse. Si verifica caso per caso, spesso insieme a un intervento sul tetto.</p></details><details><summary>Cosa vuol dire miglioramento o adeguamento sismico?</summary><p>Il miglioramento aumenta la sicurezza dell'edificio esistente; l'adeguamento lo porta ai livelli richiesti per una costruzione nuova. Quale serve dipende dall'intervento e dall'uso dell'edificio, secondo le NTC 2018.</p></details><details><summary>Lavorate solo a Torino?</summary><p>Lavoriamo soprattutto a Torino, nella provincia di Milano e nella Bergamasca. Per lavori in altre zone, chiedici.</p></details><details><summary>Cosa devo preparare per il primo incontro?</summary><p>Se le hai: planimetria catastale, atto di provenienza, foto e due righe su cosa vuoi fare. Il resto lo recuperiamo noi.</p></details></div></section><section class="final in"><p class="fk">Hai un progetto in testa?</p><h2 class="sp">Raccontacelo. Al resto pensiamo noi.</h2><div class="cta"><a class="btn mag" href="index.html#pratica">Che pratica ti serve?</a><a class="btn o mag" href="tel:+393893195455">Chiama 389 319 5455</a><a class="btn o mag" href="contatti.html">Scrivici</a><a class="btn o mag" href="rete.html#entra">Entra nella rete</a></div></section>
+</main>
+<footer><div class="in"><div class="band"><div><div class="wm" aria-label="AXENG. Ingegneri civili in rete"><i></i><div><b>AXENG.</b><span class="sub">INGEGNERI CIVILI IN RETE</span></div></div><span class="ul" aria-hidden="true"></span></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="row"><span>AXENG. Ingegneri civili in rete · Ing. iunior Marco Defranco, Ordine degli Ingegneri di Crotone n. 77, Sez. B · Studio: Via Lago Arvo 9, 88811 Cirò Marina (KR) · P.IVA <span class="piva">da inserire</span></span><span>389 319 5455 · defranco.marco@outlook.it</span><span><a href="servizi.html">Servizi</a> · <a href="progetti.html">Progetti</a> · <a href="chi-siamo.html">Chi siamo</a> · <a href="rete.html">La rete</a> · <a href="domande.html">Domande</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></span></div></div></footer>
+<div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893195455">Chiama</a><a href="index.html#pratica">Che pratica ti serve?</a></div>
+<script type="module">
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $$ = s => [...document.querySelectorAll(s)];
+document.body.classList.add('ready');
+$$('.sp').forEach(el => { let i = 0; el.innerHTML = el.textContent.split(' ').map(w => `<span class="w3"><span style="transition-delay:${(i++ * .06).toFixed(2)}s">${w}</span></span>`).join(' '); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+$$('.sp,.rvl,.au,#vlist li').forEach((x, i) => { if (x.classList.contains('rvl')) x.style.transitionDelay = ((i % 3) * .08) + 's'; io.observe(x); });
+$$('.btn,.mag').forEach(b => { b.addEventListener('pointermove', e => { if (RM) return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .2).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .25).toFixed(1)}px)`; }); b.addEventListener('pointerleave', () => { b.style.transform = ''; }); });
+$$('form[data-kind]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const lines = [...f.querySelectorAll('input:not([type=checkbox]),select,textarea')].map(i => `${i.closest('label').firstChild.textContent.trim()}: ${i.value.trim() || '-'}`).join('\n');
+  const ck = f.querySelector('input[type=checkbox]'), out = f.querySelector('.note'); if (ck && !ck.checked) { out.textContent = 'Spunta il consenso al trattamento dei dati per continuare.'; out.classList.add('on'); return; }
+  location.href = 'mailto:defranco.marco@outlook.it?subject=' + encodeURIComponent(f.dataset.kind) + '&body=' + encodeURIComponent(lines); out.textContent = 'Si apre la tua posta con il messaggio già scritto. Se non si apre, scrivi a defranco.marco@outlook.it o chiama il 389 319 5455.'; out.classList.add('on'); }));
+</script>
+</body>
+</html>

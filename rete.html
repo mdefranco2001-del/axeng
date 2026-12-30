@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La rete · AXENG. Ingegneri civili in rete</title>
+<link rel="canonical" href="https://axeng.it/rete.html">
+<meta property="og:url" content="https://axeng.it/rete.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AXENG.">
+<meta property="og:title" content="La rete · AXENG. Ingegneri civili in rete">
+<meta property="og:description" content="Siamo una rete di ingegneri tra Torino e Milano che unisce l&#39;esperienza di chi lavora da anni all&#39;energia di chi è all&#39;inizio, per operare al meglio nel campo dell&#39;ingegneria. Come ci aiutiamo, cosa trovi, come si entra.">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary">
+<meta name="claude:search" content="Pagina della rete AXENG: come funziona la rete di ingegneri civili indipendenti, i ruoli di chi porta e chi entra, i quattro casi di scambio, il foglio di scambio, cosa si riceve e cosa si dà, le regole fisse, chi cerchiamo, come si entra e un modulo di contatto. Stile bianco con barra rossa, carattere Archivo.">
+<meta name="description" content="Siamo una rete di ingegneri tra Torino e Milano che unisce l&#39;esperienza di chi lavora da anni all&#39;energia di chi è all&#39;inizio, per operare al meglio nel campo dell&#39;ingegneria. Come ci aiutiamo, cosa trovi, come si entra.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="preload" href="fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+.ph1{padding-block:clamp(50px,8vw,120px) clamp(26px,4vw,50px);border-bottom:2px solid var(--ink)}
+.ph1 h1{font-weight:900;font-size:clamp(54px,9vw,150px);letter-spacing:-.04em;line-height:.9}
+.ph1 p{color:var(--ink2);font-size:clamp(18px,1.5vw,22px);max-width:56ch;margin-top:20px;line-height:1.5}
+.ph1 .crumb{font-size:14px;color:var(--ink2);margin-bottom:22px}.ph1 .crumb a{text-decoration:none}.ph1 .crumb a:hover{color:var(--r)}
+.sec{padding-block:clamp(40px,6vw,80px)}
+.rvl{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1)}.rvl.in{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--ln);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .4s,border-color .3s;text-decoration:none;color:var(--ink)}
+.card:hover{transform:translateY(-5px);border-color:var(--ink)}
+.card h3{font-size:clamp(21px,1.8vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.card p{color:var(--ink2);font-size:16.5px;line-height:1.5}
+.card .tag{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--r)}
+.card svg{width:100%;height:auto;max-height:170px;stroke:var(--ink);fill:none;stroke-width:1.4}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+.steps2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps2 li{border-top:3px solid var(--ink);padding-top:16px;counter-increment:s}.steps2 li::before{content:"0" counter(s);font-weight:900;font-size:46px;letter-spacing:-.03em;color:var(--r);display:block;line-height:1;margin-bottom:10px}
+.steps2 b{display:block;font-size:20px;margin-bottom:6px}.steps2 span{color:var(--ink2);font-size:16.5px;line-height:1.5}
+@media(max-width:860px){.steps2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:920px}
+.form2 label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600;color:var(--ink2)}.form2 .full{grid-column:1/-1}
+.form2 input,.form2 select,.form2 textarea{font:16px Archivo,Arial,sans-serif;border:1.5px solid var(--ink);padding:12px 14px;min-height:52px;background:#fff;color:var(--ink)}.form2 textarea{min-height:140px}
+.form2 .ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}.form2 .ck input{min-height:0;width:20px;height:20px;accent-color:var(--r)}
+.note{border-left:3px solid var(--r);background:#fff;padding:14px 18px;margin-top:16px;display:none}.note.on{display:block}
+@media(max-width:700px){.form2{grid-template-columns:minmax(0,1fr)}}
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 60px}@media(max-width:860px){.split2{grid-template-columns:minmax(0,1fr)}}
+.big3{font-weight:900;font-size:clamp(30px,3vw,46px);letter-spacing:-.02em;line-height:1.05}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.rule{border-top:2px solid var(--ink)}.rule li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--ln)}.rule li b{font-weight:900;font-size:26px;color:var(--r);letter-spacing:-.02em;line-height:1}.rule li span{color:var(--ink);font-size:16.5px;line-height:1.5}
+table.casi{width:100%;border-collapse:collapse;background:rgba(255,255,255,.95);border:1px solid var(--ln);font-size:15px}table.casi th,table.casi td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--ln);vertical-align:top}table.casi th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700}table.casi td b{display:block;font-size:16px}
+@media(max-width:760px){table.casi thead{display:none}table.casi td{display:block;border:0;padding:6px 14px}table.casi tr{display:block;border-bottom:1px solid var(--ln);padding:10px 0}}
+.who{background:rgba(255,255,255,.95);border:1px solid var(--ln);padding:22px 24px;max-width:70ch}.who p{color:var(--ink2);font-size:16.5px;line-height:1.55;margin-top:8px}
+.nbtn{display:flex;gap:8px}@media(max-width:600px){.nbtn .btn.o{display:none}}</style>
+</head>
+<body>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,245,242,.9),rgba(246,245,242,.6) 45%,rgba(246,245,242,.3) 70%)"></div>
+<nav><div class="in"><a class="mini" href="index.html"><span class="bar"></span><b>AXENG.</b></a>
+<button class="hb" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu" onclick="var m=document.getElementById('menu'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')"><i></i><i></i><i></i></button><ul class="menu" id="menu"><li><a href="servizi.html">Servizi</a></li><li><a href="progetti.html">Progetti</a></li><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="rete.html" class="hl cur" aria-current="page">La rete</a></li><li><a href="domande.html">Domande</a></li><li class="mo"><a href="contatti.html">Contatti</a></li><li class="mo"><a href="rete.html#entra" style="color:var(--r);font-weight:700">Entra nella rete →</a></li></ul>
+<div class="nbtn"><a class="btn" href="contatti.html">Richiedi preventivo</a></div></div></nav>
+<canvas id="netbg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:.7;pointer-events:none"></canvas>
+<main>
+<section class="ph1 in"><p class="crumb"><a href="index.html">AXENG.</a> / La rete</p><h1 class="sp">Ingegneri con voglia di fare. Tanta.</h1><p class="rvl"><b>Siamo una rete di ingegneri tra Torino e Milano che unisce l'esperienza di chi lavora da anni all'energia di chi è all'inizio, per operare al meglio nel campo dell'ingegneria.</b> AXENG. nasce da una cosa semplice: in uno studio piccolo il lavoro arriva a ondate, e certe cose da soli non si fanno. Siamo ingegneri civili indipendenti, ognuno con il suo studio, che si sono messi insieme per crescere: ci passiamo lavoro quando ne abbiamo troppo, ci rivediamo i progetti, usiamo gli stessi template e impariamo gli uni dagli altri. Oggi sono ristrutturazioni, strutture e carpenterie tra Torino e Milano. Alla rete non va nessuna quota: i soldi girano solo tra chi lavora.</p><div class="cta" style="margin-top:22px"><a class="btn mag" href="#entra">Entra nella rete</a><a class="btn o mag" href="tel:+393893195455">Chiama 389 319 5455</a><a class="btn o mag" href="#come">Come funziona</a></div></section>
+
+<section class="sec in"><div class="blkh"><div><span class="k"><i></i>Perché</span><h2 class="sp">Da soli si arriva fino a un certo punto.</h2></div><p>Chi lavora in proprio lo sa: ci sono settimane in cui il lavoro avanza e settimane in cui mancano le mani, una firma o una competenza. La rete serve a non lasciare indietro niente.</p></div>
+<div class="cards"><div class="card rvl"><span class="tag">Fare</span><h3>Fare di più, senza abbassare il livello</h3><p>Una struttura da rivedere e firmare, una pratica che non hai tempo di seguire, un edificio intero, un impianto. Nella rete c'è chi entra, con lo stesso metodo di chi porta. Il lavoro si prende e si fa bene.</p></div><div class="card rvl"><span class="tag">Imparare</span><h3>Crescere sui lavori veri, in fretta</h3><p>Chi rivede un progetto insegna; chi lo porta impara. Ogni lavoro chiuso diventa metodo per il prossimo. Chi ha vent'anni di esperienza trova chi la vuole assorbire; chi ne ha due trova chi gliela passa.</p></div><div class="card rvl"><span class="tag">Costruire</span><h3>Un modo di lavorare che resta</h3><p>Template, standard di disegno, procedure, elenco elaborati: un metodo scritto, che migliora a ogni lavoro ed è di tutti. Il contrario del ricominciare da zero.</p></div></div></section>
+
+<section class="sec in" id="come"><div class="blkh"><div><span class="k"><i></i>Come ci aiutiamo</span><h2 class="sp">Chi porta il lavoro e chi dà una mano.</h2></div><p>Semplice: chi ha il cliente <b>porta</b>, chi viene coinvolto <b>entra</b>. Oggi porti tu, domani entri tu. Prima di iniziare si scrivono quattro righe: chi fa cosa, chi firma, quanto, entro quando. Così nessuno discute dopo.</p></div>
+<table class="casi rvl"><thead><tr><th>Situazione</th><th>Quando capita</th><th>Chi firma</th><th>Come si viene pagati</th></tr></thead><tbody>
+<tr><td><b>Una mano</b>Ore di lavoro</td><td>Sei sotto con i tempi e ti serve qualcuno che disegni, calcoli o segua una pratica</td><td>Chi porta</td><td>A ore, con un tetto deciso prima</td></tr>
+<tr><td><b>Una firma o una competenza</b></td><td>Il lavoro ha una parte che non puoi o non sai firmare: strutture, impianti, antincendio</td><td>Chi entra, per la sua parte</td><td>Una quota della parcella di quella parte, decisa prima</td></tr>
+<tr><td><b>Un lavoro passato</b></td><td>Ti arriva una richiesta che non vuoi o non puoi seguire</td><td>Chi lo prende</td><td>Il lavoro diventa suo; se vuoi, una piccola segnalazione</td></tr>
+<tr><td><b>Un lavoro insieme</b></td><td>È più grande di uno solo</td><td>Si decide per quel lavoro</td><td>Ognuno la sua parte</td></tr>
+</tbody></table></section>
+
+<section class="sec in"><div class="two">
+<div><div class="blkh" style="margin-top:0"><div><span class="k"><i></i>Cosa trovi</span><h2 class="sp">Entrando.</h2></div></div><ol class="rule rvl"><li><b>01</b><span>Gente che risponde: quando sei pieno, qualcuno che lavora con il tuo stesso standard prende tavole, pratiche e modelli.</span></li><li><b>02</b><span>Il metodo già fatto: template, standard, procedure, elenco elaborati. Da usare da domani mattina.</span></li><li><b>03</b><span>Lavori che non vuoi, girati a qualcuno di fidato; lavori che altri ti passano, pagati come scritto.</span></li><li><b>04</b><span>Qualcuno che rivede quello che fai e te lo spiega. Si impara più da una revisione fatta bene che da un corso.</span></li></ol></div>
+<div><div class="blkh" style="margin-top:0"><div><span class="k"><i></i>Cosa porti</span><h2 class="sp">Quello che conta.</h2></div></div><ol class="rule rvl"><li><b>01</b><span>Voglia di fare le cose bene: preventivo scritto prima, relazioni e tavole secondo il metodo, norma letta sul testo.</span></li><li><b>02</b><span>Se firmi, rivedi davvero: la firma è tua, la responsabilità anche, e per questo si paga.</span></li><li><b>03</b><span>Disponibilità a dare una mano quando puoi e a passare quello che ti avanza. Sei sempre libero di dire no.</span></li><li><b>04</b><span>Correttezza: i clienti degli altri restano degli altri, sempre.</span></li></ol></div>
+</div></section>
+
+<section class="sec in"><div class="blkh"><div><span class="k"><i></i>Le cose chiare</span><h2 class="sp">Poche, scritte prima, uguali per tutti.</h2></div><p>Non c'è un contratto da far leggere all'avvocato. C'è una pagina che dice come lavoriamo insieme, e queste sono le righe che contano.</p></div>
+<div class="cards"><div class="card rvl"><span class="tag">1</span><h3>Il cliente resta di chi lo ha portato</h3><p>Sempre. Anche se un giorno esci dalla rete.</p></div><div class="card rvl"><span class="tag">2</span><h3>Quattro righe prima di iniziare</h3><p>Chi fa cosa, chi firma, quanto, entro quando. Firmate da entrambi, in cinque minuti.</p></div><div class="card rvl"><span class="tag">3</span><h3>Niente quote, niente percentuali</h3><p>La rete non incassa niente. I soldi girano solo tra chi lavora.</p></div><div class="card rvl"><span class="tag">4</span><h3>Il nome lo usi se vuoi</h3><p>AXENG. è depositato e in uso gratuito a chi fa parte della rete. Sui tuoi lavori decidi tu se metterlo.</p></div><div class="card rvl"><span class="tag">5</span><h3>Si entra e si esce liberamente</h3><p>Un mese di preavviso per chiudere i lavori in corso, nessuna penale.</p></div><div class="card rvl"><span class="tag">6</span><h3>Ognuno dice cosa sa fare</h3><p>Una scheda con competenze, firma e zona. Quando serve qualcuno, si sceglie da lì.</p></div></div></section>
+
+<section class="sec in"><div class="blkh"><div><span class="k"><i></i>Chi cerchiamo</span><h2 class="sp">Chi vuole fare di più, e meglio.</h2></div><p>Torino e provincia, Milano ovest e Bergamasca. Ingegneri civili con la partita IVA, o che stanno per aprirla. Con tanta esperienza o con tanta voglia: servono entrambe.</p></div>
+<div class="cards"><div class="card rvl"><span class="tag">Chi ha esperienza</span><h3>Strutturisti di Sezione A</h3><p>Cemento armato e acciaio, esistente e sismica. Qui trovano gente che lavora con il loro standard e ha fame di imparare: rivedono e firmano i progetti strutturali, scaricano quello che li rallenta, e decidono come si lavora. Non cerchiamo una firma da mettere in fondo alla relazione: cerchiamo chi ha voglia di insegnare il mestiere e di decidere come si lavora.</p></div><div class="card rvl"><span class="tag">Chi sta partendo</span><h3>Ingegneri da poco in proprio</h3><p>Pratiche, rilievi, tavole, carpenterie leggere, modellazione. Qui trovi lavoro da fare, un metodo pronto e qualcuno che ti rivede i progetti.</p></div><div class="card rvl"><span class="tag">Chi ha una specialità</span><h3>Geotecnica, impianti, antincendio</h3><p>Entrano sui lavori degli altri per la loro parte. Arrivano quando la rete ha già lavori che li chiedono.</p></div></div></section>
+
+<section class="sec in"><div class="blkh"><div><span class="k"><i></i>Come si entra</span><h2 class="sp">Un caffè, un lavoro, e si vede.</h2></div><p>Non si firma niente al buio. Si inizia a lavorare insieme e si capisce se funziona. Tutto quello che c'è da sapere sta in <a href="AXENG-come-funziona-la-rete.pdf" download>una pagina da scaricare</a>.</p></div>
+<ol class="steps2 rvl"><li><b>Un caffè o una call</b><span>Venti minuti: cosa fai, cosa facciamo, se ha senso. Ti lasciamo un template e le quattro righe di esempio.</span></li><li><b>Il primo lavoro insieme</b><span>Uno vero, in una direzione o nell'altra, con le quattro righe scritte prima. Qui si capisce tutto.</span></li><li><b>Si mette nero su bianco</b><span>Una pagina che dice come lavoriamo insieme: le cose chiare di sopra. Si firma dopo il primo lavoro, non prima.</span></li><li><b>Il tuo nome sul sito</b><span>Con Ordine, sezione e la tua scheda. Da lì, i lavori.</span></li></ol></section>
+
+<section class="sec in" id="entra"><div class="blkh"><div><span class="k"><i></i>Entra nella rete</span><h2 class="sp">Due righe, ti rispondiamo noi.</h2></div><p>Oppure chiama il 389 319 5455 o scrivi a defranco.marco@outlook.it.</p></div>
+<form class="form2 rvl" data-kind="Richiesta rete dal sito"><label>Nome e cognome<input required autocomplete="name"></label><label>Email<input type="email" required autocomplete="email"></label><label>Ordine e sezione<select><option>Ingegnere, Sezione A</option><option>Ingegnere, Sezione B (iunior)</option><option>Sto per iscrivermi</option><option>Altro ordine professionale</option></select></label><label>Città e zona di lavoro<input autocomplete="address-level2"></label><label class="full">Cosa fai e cosa ti piacerebbe fare insieme<textarea></textarea></label><label class="ck full"><input type="checkbox"> Acconsento all'uso dei miei dati solo per rispondere a questa richiesta.</label><div class="full"><button class="btn" type="submit">Invia</button><p class="note"></p></div></form></section>
+<section class="final in"><p class="fk">Hai voglia di lavorare così?</p><h2 class="sp">Parliamone davanti a un caffè.</h2><div class="cta"><a class="btn mag" href="#entra">Entra nella rete</a><a class="btn o mag" href="AXENG-come-funziona-la-rete.pdf" download>Scarica la pagina (PDF)</a><a class="btn o mag" href="tel:+393893195455">Chiama 389 319 5455</a><a class="btn o mag" href="progetti.html">Guarda i lavori</a></div></section>
+</main>
+<footer><div class="in"><div class="band"><div><div class="wm" aria-label="AXENG. Ingegneri civili in rete"><i></i><div><b>AXENG.</b><span class="sub">INGEGNERI CIVILI IN RETE</span></div></div><span class="ul" aria-hidden="true"></span></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="row"><span>AXENG. Ingegneri civili in rete · Ing. iunior Marco Defranco, Ordine degli Ingegneri di Crotone n. 77, Sez. B · Studio: Via Lago Arvo 9, 88811 Cirò Marina (KR) · P.IVA <span class="piva">da inserire</span></span><span>389 319 5455 · defranco.marco@outlook.it</span><span><a href="servizi.html">Servizi</a> · <a href="progetti.html">Progetti</a> · <a href="chi-siamo.html">Chi siamo</a> · <a href="rete.html">La rete</a> · <a href="domande.html">Domande</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></span></div></div></footer>
+<div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893195455">Chiama</a><a href="index.html#pratica">Che pratica ti serve?</a></div>
+<script type="module">
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $$ = s => [...document.querySelectorAll(s)];
+document.body.classList.add('ready');
+const nc = document.getElementById('netbg'), ng = nc.getContext('2d');
+let NN = [];
+const seed = () => { const n = Math.round(Math.min(70, Math.max(28, innerWidth * innerHeight / 22000))); NN = Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .0032, vy: (Math.random() - .5) * .0032 })); };
+let mx = -1, my = -1; addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }); addEventListener('pointerleave', () => { mx = my = -1; });
+seed(); addEventListener('resize', seed);
+const net = () => { const w = innerWidth, h = innerHeight; if (nc.width !== w || nc.height !== h) { nc.width = w; nc.height = h; } ng.clearRect(0, 0, w, h);
+  NN.forEach(n => { if (mx >= 0) { const dx = n.x * w - mx, dy = n.y * h - my, d = Math.hypot(dx, dy); if (d < 160 && d > 1) { n.vx += dx / d * .00012; n.vy += dy / d * .00012; } } const sp = Math.hypot(n.vx, n.vy); if (sp > .004) { n.vx *= .004 / sp; n.vy *= .004 / sp; } n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > 1) n.vx *= -1; if (n.y < 0 || n.y > 1) n.vy *= -1; });
+  const R = 170;
+  for (let i = 0; i < NN.length; i++) for (let j = i + 1; j < NN.length; j++) { const a = NN[i], b = NN[j], d = Math.hypot((a.x - b.x) * w, (a.y - b.y) * h); if (d < R) { ng.strokeStyle = `rgba(11,11,11,${(1 - d / R) * .22})`; ng.beginPath(); ng.moveTo(a.x * w, a.y * h); ng.lineTo(b.x * w, b.y * h); ng.stroke(); } }
+  NN.forEach((n, i) => { ng.fillStyle = i % 6 ? 'rgba(11,11,11,.45)' : '#D0102A'; ng.fillRect(n.x * w - 2, n.y * h - 2, 4, 4); }); if (!RM) requestAnimationFrame(net); };
+requestAnimationFrame(net);
+$$('.sp').forEach(el => { let i = 0; el.innerHTML = el.textContent.split(' ').map(w => `<span class="w3"><span style="transition-delay:${(i++ * .06).toFixed(2)}s">${w}</span></span>`).join(' '); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+$$('.sp,.rvl,.au,#vlist li').forEach((x, i) => { if (x.classList.contains('rvl')) x.style.transitionDelay = ((i % 3) * .08) + 's'; io.observe(x); });
+$$('.btn,.mag').forEach(b => { b.addEventListener('pointermove', e => { if (RM) return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .2).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .25).toFixed(1)}px)`; }); b.addEventListener('pointerleave', () => { b.style.transform = ''; }); });
+$$('form[data-kind]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const lines = [...f.querySelectorAll('input:not([type=checkbox]),select,textarea')].map(i => `${i.closest('label').firstChild.textContent.trim()}: ${i.value.trim() || '-'}`).join('\n');
+  const ck = f.querySelector('input[type=checkbox]'), out = f.querySelector('.note'); if (ck && !ck.checked) { out.textContent = 'Spunta il consenso al trattamento dei dati per continuare.'; out.classList.add('on'); return; }
+  location.href = 'mailto:defranco.marco@outlook.it?subject=' + encodeURIComponent(f.dataset.kind) + '&body=' + encodeURIComponent(lines); out.textContent = 'Si apre la tua posta con il messaggio già scritto. Se non si apre, scrivi a defranco.marco@outlook.it o chiama il 389 319 5455.'; out.classList.add('on'); }));
+</script>
+</body>
+</html>
