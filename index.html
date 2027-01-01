@@ -48,6 +48,19 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AXENG. Ingegneri civili in rete","description":"Siamo una rete di ingegneri a Milano che unisce l'esperienza di chi lavora da anni all'energia di chi è all'inizio, per operare al meglio nel campo dell'ingegneria.","email":"info@axeng.it","areaServed":["Milano","Lombardia"],"url":"https://axeng.it/"}</script>
 <style id="mobfix">html,body{max-width:100%;overflow-x:hidden}body{touch-action:pan-y;overscroll-behavior-x:none}</style>
+<style>
+/* pulsanti: riempimento che scorre, freccia che entra, leggera spinta */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:color .25s,translate .25s,scale .2s,box-shadow .25s,border-color .25s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--r);transform:translateX(-101%);transition:transform .38s cubic-bezier(.16,.8,.2,1)}
+.btn:hover::before,.btn:focus-visible::before{transform:translateX(0)}
+.btn:hover,.btn:focus-visible{color:#fff;border-color:var(--r);translate:0 -2px;box-shadow:0 10px 24px -12px rgba(208,16,42,.55)}
+.btn.o:hover,.btn.o:focus-visible{background:transparent;color:#fff}
+.btn:active{translate:0 0;scale:.98;box-shadow:none}
+.btn::after{content:"→";display:inline-block;margin-left:2px;max-width:0;opacity:0;overflow:hidden;transition:max-width .3s,opacity .3s,translate .3s;translate:-6px 0}
+.btn:hover::after,.btn:focus-visible::after{max-width:1.2em;opacity:1;translate:0 0}
+.btn[type=submit]::after,.btn.nox::after{display:none}
+@media(prefers-reduced-motion:reduce){.btn,.btn::before,.btn::after{transition:none}}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:.5"></canvas>
