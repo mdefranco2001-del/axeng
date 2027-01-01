@@ -91,7 +91,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 </style>
 <style>
 /* testi: le parole entrano una alla volta, da sfocate a nitide */
-.wds .wd{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(4px);transition:opacity .55s,transform .7s cubic-bezier(.16,.8,.2,1),filter .6s;transition-delay:var(--d,0s)}
+.wds .wd{display:inline-block;opacity:0;transform:translateY(.8em) rotate(2deg);filter:blur(6px);transition:opacity .7s,transform .9s cubic-bezier(.16,.8,.2,1),filter .8s;transition-delay:var(--d,0s)}
 .wds.in .wd{opacity:1;transform:none;filter:none}
 .pitch b{color:var(--ink)}
 .six b,.au h3,.fe h3{transition:color .3s}.six li:hover b,.au:hover h3,.fe:hover h3{color:var(--r)}
@@ -471,14 +471,16 @@ const tick = () => { try { $('#clk').textContent = new Intl.DateTimeFormat('it-I
 
 /* parole una alla volta */
 $$('.pitch,.blkh p,.six span,.tzs,.au p,.peer b,.proof li span,.fe h3').forEach(el => { if (el.querySelector('a,button')) return; el.classList.add('wds'); let k = 0;
-  const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement('span'); sp.className = 'wd'; sp.style.setProperty('--d', (Math.min(k, 40) * .035).toFixed(3) + 's'); sp.textContent = t; k++; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); }); };
+  const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement('span'); sp.className = 'wd'; sp.style.setProperty('--d', (Math.min(k, 40) * .055).toFixed(3) + 's'); sp.textContent = t; k++; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); }); };
   walk(el); });
 const io3 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io3.unobserve(e.target); e.target.classList.add('in'); }), { threshold: .2 });
-$$('.wds').forEach(x => io3.observe(x));
+const startW = () => $$('.wds').forEach(x => io3.observe(x));
+if (document.body.classList.contains('ready')) startW(); else new MutationObserver((m, ob) => { if (document.body.classList.contains('ready')) { ob.disconnect(); setTimeout(startW, 250); } }).observe(document.body, { attributes: true });
 /* titoli che salgono parola per parola, schede che entrano */
 $$('.sp').forEach(el => { let i = 0; el.innerHTML = el.textContent.split(' ').map(w => `<span class="w3"><span style="transition-delay:${(i++ * .06).toFixed(2)}s">${w}</span></span>`).join(' '); });
 const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io2.unobserve(e.target); const d = e.target.classList.contains('au') ? $$('.au').indexOf(e.target) * 110 : 0; setTimeout(() => e.target.classList.add('in'), d); }), { threshold: .2 });
-$$('.sp,.au,.rvh').forEach(x => io2.observe(x));
+const startR = () => $$('.sp,.au,.rvh').forEach(x => io2.observe(x));
+if (document.body.classList.contains('ready')) startR(); else new MutationObserver((m, ob) => { if (document.body.classList.contains('ready')) { ob.disconnect(); setTimeout(startR, 150); } }).observe(document.body, { attributes: true });
 /* valori legati allo scorrimento */
 const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritto prima di iniziare. Le date che ti diamo le teniamo, e al telefono rispondiamo.'],
   ['Crescita', 'Cresciamo con i lavori che ci affidi.', 'Ogni lavoro chiuso diventa metodo per il prossimo. Chi entra impara sui progetti veri, affiancato.'],
