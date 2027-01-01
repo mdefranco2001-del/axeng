@@ -33,7 +33,7 @@ html{background:var(--bg)}
 body{margin:0;color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--r);outline-offset:3px}
-.in{max-width:1440px;margin:0 auto;padding-inline:max(3vw,14px)}
+.in:not(.rvl):not(.rvh):not(.au):not(.sp):not(.wds):not(li){max-width:1440px;margin:0 auto;padding-inline:max(3vw,14px)}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;font:700 15px Archivo,Arial,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:background .2s,color .2s}
 .btn:hover{background:#fff;color:var(--ink)}.btn.o{background:transparent;color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
 .k{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}.k i{width:8px;height:8px;background:var(--r)}
@@ -71,7 +71,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 .six span{color:var(--ink2);font-size:15.5px;line-height:1.5}
 .six li.rvh{transition-delay:calc(var(--i,0)*.06s)}
 @media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.six{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.six li{padding:16px 12px 18px}.six span{display:none}.six b{font-size:16px;margin:0;line-height:1.25}.six b::before{width:6px;height:6px;margin-right:8px}}
 </style>
 <style>
 /* più vita ai testi: barra rossa che cresce sotto i titoli, parole che salgono, voci e schede sfalsate, riquadri che si accendono */
@@ -599,6 +599,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && pnl.classList.conta
 }
 </script>
 
-<script id="rvsafe">setTimeout(function(){document.querySelectorAll(".rvl,.sp,.au,.rvh").forEach(function(e){e.classList.add("in")});document.querySelectorAll(".wds").forEach(function(e){e.classList.add("go")})},2600)</script>
+<script id="rvsafe">(function(){var fired=false;function go(){if(fired)return;fired=true;document.querySelectorAll(".rvl,.sp,.au,.rvh").forEach(function(e){e.classList.add("in")});document.querySelectorAll(".wds").forEach(function(e){e.classList.add("go")})}function arm(){setTimeout(go,3000)}if(document.body.classList.contains("ready"))arm();else{new MutationObserver(function(m,ob){if(document.body.classList.contains("ready")){ob.disconnect();arm()}}).observe(document.body,{attributes:true});setTimeout(go,12000)}})()</script>
 </body>
 </html>
