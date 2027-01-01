@@ -86,7 +86,7 @@ html.splash{overflow:hidden}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 /* scritte che scorrono */
 .run{overflow:hidden;white-space:nowrap;padding-block:6px;border-block:1px solid var(--ln);margin-block:18px 14px}
-.run div{display:inline-flex;will-change:transform}
+.run div{display:inline-flex;will-change:transform;animation:mq 38s linear infinite}.run.b div{animation-direction:reverse;animation-duration:46s}@keyframes mq{to{transform:translateX(-25%)}}
 .run span{font-weight:900;font-size:clamp(26px,3.2vw,50px);letter-spacing:-.02em;padding-right:.6em}
 .run span::after{content:"";display:inline-block;width:.22em;height:.22em;background:var(--r);margin-left:.6em;vertical-align:.2em}
 .run.b span{font-weight:400;color:var(--ink3)}.run.b span::after{background:var(--ink3)}
@@ -211,7 +211,7 @@ body.ready .proof li{opacity:1;transform:none}
 </style>
 <main>
 <section class="top in">
-  <h1 id="h1"><span class="ln"><span data-dx="-.06">Al tuo fianco,</span></span><span class="ln"><span data-dx=".09">in ogni progetto.</span></span></h1>
+  <h1 id="h1"><span class="ln"><span>Al tuo fianco,</span></span><span class="ln"><span>in ogni progetto.</span></span></h1>
   <div class="row"><p class="pitch">Ristrutturi, costruisci o ti serve una pratica? <b>Progetto, strutture e Comune li segue una persona sola.</b> Torino, Milano, Bergamo.</p>
   <div class="cta"><a class="btn mag" href="tel:+393893195455">Chiama 389 319 5455</a><a class="btn o mag" href="contatti.html">Scrivici</a></div></div>
   <ul class="proof" id="proof">
@@ -309,7 +309,7 @@ a.t{text-decoration:none;color:var(--ink)}
 </section>
 <section class="final in"><p class="fk">Hai un progetto in testa?</p><h2 class="sp">Raccontacelo. Al resto pensiamo noi.</h2><div class="cta"><a class="btn mag" href="tel:+393893195455">Chiama 389 319 5455</a><a class="btn o mag" href="contatti.html">Scrivici</a><a class="btn o mag" href="rete.html#entra">Entra nella rete</a></div></section>
 </main>
-<div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893195455">Chiama</a><a href="domande.html#pratica">Che pratica ti serve?</a></div>
+<div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="tel:+393893195455">Chiama</a></div>
 
 <style>
 footer{position:relative;z-index:1;background:#0B0B0B;color:#fff;padding-block:clamp(44px,6vw,80px) 34px;overflow:hidden}
@@ -376,7 +376,7 @@ let wi = 0; $$('#h1 .ln>span').forEach(s => { s.innerHTML = s.textContent.split(
 const fill = (el, words) => { el.innerHTML = Array(4).fill(words).flat().map(w => `<span>${w}</span>`).join(''); };
 fill($('#run1>div'), ['Strutture', 'Sismica', 'Pratiche edilizie', 'Ristrutturazioni', 'Carpenterie metalliche', 'Direzione lavori']);
 fill($('#run2>div'), ['Rispetto', 'Crescita', 'Formazione', 'Fiducia', 'Sicurezza']);
-let ox1 = 0, ox2 = 0, vel = 0, ly = scrollY;
+let vel = 0, ly = scrollY;
 addEventListener('scroll', () => { vel += (scrollY - ly) * .3; ly = scrollY; }, { passive: true });
 /* servizi e domande frequenti */
 const SVC2 = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti, agibilità', 'Planimetria catastale, atto di provenienza, qualche foto', 'La pratica completa, asseverata e depositata in Comune'],
@@ -385,7 +385,7 @@ const SVC2 = [['Pratiche edilizie', 'CILA, SCIA, permesso di costruire, varianti
   ['Esistente e sismica', 'Valutazione, miglioramento, adeguamento', 'I documenti dell\'edificio e un sopralluogo', 'Valutazione della sicurezza e progetto dell\'intervento'],
   ['Aperture nei muri portanti', 'Porte e varchi in muratura o c.a.', 'Planimetria e foto della parete', 'Verifica, progetto della cerchiatura e pratica'],
   ['Carpenterie metalliche', 'Scale, passerelle, accessi a serbatoi', 'Ingombri, carichi e materiale richiesto', 'Calcolo, nodi e disegni d\'officina']];
-if ($('#svc')) $('#svc').innerHTML = SVC2.map(s => `<a class="t on" href="domande.html#pratica"><span class="go">→</span><div><span class="k"><i></i>${s[1]}</span><h3 style="margin-top:10px">${s[0]}</h3></div><dl><dt>Cosa ti serve</dt><dd>${s[2]}</dd><dt>Cosa ricevi</dt><dd>${s[3]}</dd></dl></a>`).join('');
+if ($('#svc')) $('#svc').innerHTML = SVC2.map(s => `<a class="t on" href="contatti.html"><span class="go">→</span><div><span class="k"><i></i>${s[1]}</span><h3 style="margin-top:10px">${s[0]}</h3></div><dl><dt>Cosa ti serve</dt><dd>${s[2]}</dd><dt>Cosa ricevi</dt><dd>${s[3]}</dd></dl></a>`).join('');
 const FAQ = [['CILA o SCIA: come capisco quale serve?', 'Dipende da cosa tocchi. Se lavori solo all\'interno senza toccare le strutture, di norma basta una CILA. Se intervieni sulle strutture, cambi i prospetti o i volumi, servono la SCIA o il permesso di costruire. Te lo diciamo dopo aver visto l\'immobile.'],
   ['Quanto costa una pratica?', 'Il compenso lo calcoliamo sui parametri del DM 17/06/2016 e lo mettiamo per iscritto prima di iniziare, voce per voce. Dopo il primo contatto ti mandiamo il preventivo; se il lavoro non è nostro, te lo diciamo.'],
   ['Quanto tempo ci vuole?', 'Dipende dal tipo di pratica e dal Comune. Nel preventivo scriviamo i tempi del nostro lavoro; per i tempi del Comune ti diciamo cosa aspettarti in base all\'ufficio.'],
@@ -425,13 +425,12 @@ const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritt
   ['Fiducia', 'Ti diciamo le cose come stanno.', 'Se una verifica non torna te lo diciamo subito, insieme alla soluzione. Niente sorprese a lavoro iniziato.'],
   ['Sicurezza', 'La struttura deve reggere. Punto.', 'Ogni calcolo è fatto sulle NTC 2018, con articolo e tabella citati, firmato da un ingegnere di Sezione A e verificato una seconda volta prima della consegna.']];
 
-/* movimento continuo: righe del titolo, nastri di testo, "Parliamone." */
-const lines = $$('#h1 .ln>span'), r1 = $('#run1>div'), r2 = $('#run2>div');
-const loop = t => { vel *= .9; const sp = 1 + Math.min(14, Math.abs(vel));
-  ox1 -= .6 * sp; ox2 += .45 * sp; const w1 = r1.scrollWidth / 4, w2 = r2.scrollWidth / 4; if (-ox1 > w1) ox1 += w1; if (ox2 > 0) ox2 -= w2;
-  r1.style.transform = `translateX(${ox1.toFixed(1)}px)`; r2.style.transform = `translateX(${ox2.toFixed(1)}px)`;   lines.forEach(l => { l.style.transform = `translateX(${(scrollY * +l.dataset.dx * 6 + Math.sin(t / 1600 + +l.dataset.dx * 20) * 10).toFixed(1)}px)`; });
-  if (!RM) requestAnimationFrame(loop); };
-requestAnimationFrame(loop);
+/* nastri: animazione CSS; lo scorrimento della pagina la accelera, col dito si trascinano */
+$$('.run>div').forEach(d => { const an = d.getAnimations()[0]; if (!an) return; let px = null, drag = 0;
+  d.parentNode.addEventListener('pointerdown', e => { px = e.clientX; drag = 0; });
+  addEventListener('pointermove', e => { if (px === null) return; const dx = e.clientX - px; px = e.clientX; drag += dx; const w = d.scrollWidth / 4; const cur = an.currentTime || 0; const per = an.effect.getTiming().duration; const dir = getComputedStyle(d).animationDirection === 'reverse' ? 1 : -1; an.currentTime = ((cur + dir * dx / w * per) % per + per) % per; }, { passive: true });
+  addEventListener('pointerup', () => { px = null; });
+  const tick = () => { vel *= .9; an.playbackRate = 1 + Math.min(10, Math.abs(vel)) * .6; requestAnimationFrame(tick); }; tick(); });
 
 /* --- le pagine che si aprono dai riquadri --- */
 const head = (t, p) => `<div class="phd"><span class="k"><i></i>AXENG.</span><h2 id="pT">${t.split(' ').map(w => `<span class="w"><span>${w}</span></span>`).join(' ')}</h2><p>${p}</p></div>`;
@@ -543,5 +542,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && pnl.classList.conta
 }
 </script>
 
+<script id="rvsafe">setTimeout(function(){document.querySelectorAll(".rvl,.sp,.au,.rvh").forEach(function(e){e.classList.add("in")})},2600)</script>
 </body>
 </html>
