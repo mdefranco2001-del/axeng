@@ -559,7 +559,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && pnl.classList.conta
 </div>
 <style>
 #sigla{position:fixed;inset:0;z-index:200;background:#070708;color:#fff;overflow:hidden;container-type:size;font-family:Archivo,'Helvetica Neue',Arial,sans-serif}
-#sigla .sg-sl{position:absolute;inset:0}
+#sigla .sg-sl{position:absolute;inset:0}#sigla .sg-sl>div{transform:translateY(100%)}#sigla .sg-sl>div:nth-child(even){transform:translateY(-100%)}
 #sigla .sg-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:stretch;gap:2.2cqw;font-size:min(9cqw,150px);z-index:3;pointer-events:none}
 #sigla .bar{width:.1em;background:#D0102A;flex:none;opacity:0}
 #sigla .bar.on{opacity:1}
@@ -595,6 +595,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && pnl.classList.conta
   }
   const render = t => S.forEach(({ w, fl, i }) => { const a = eo(Pp(i * ST, i * ST + .6, t)), f = eio(Pp(FLIP + i * ST, FLIP + i * ST + .5, t)), x = eio(Pp(OUT + i * ST * .6, OUT + i * ST * .6 + .45, t)), d = i % 2 ? -1 : 1;
     fl.style.transform = `rotateY(${f * 180}deg)`; w.style.transform = `translateY(${d * (1 - a) * 100 - d * x * 100}%)`; });
+  render(0);
   const lg = document.getElementById("sglogo"), bar = lg.querySelector(".bar"), nm = lg.querySelector(".name"), sb = lg.querySelector(".sub");
   [nm, sb].forEach(e => { const t = e.textContent; e.textContent = ""; for (const ch of t) { const s = document.createElement("span"); s.className = "c"; s.textContent = ch; e.appendChild(s); } });
   const fit = () => { lg.querySelectorAll(".c").forEach(c => c.style.visibility = "visible"); sb.style.letterSpacing = "0px"; const k = sb.querySelectorAll(".c").length; sb.style.letterSpacing = Math.max(0, (nm.getBoundingClientRect().width - sb.getBoundingClientRect().width) / (k - 1)) + "px"; lg.querySelectorAll(".c").forEach(c => c.style.visibility = ""); };
