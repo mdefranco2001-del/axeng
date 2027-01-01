@@ -482,7 +482,7 @@ const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecti
 const startR = () => $$('.sp,.au,.rvh').forEach(x => io2.observe(x));
 if (document.body.classList.contains('ready')) startR(); else new MutationObserver((m, ob) => { if (document.body.classList.contains('ready')) { ob.disconnect(); setTimeout(startR, 150); } }).observe(document.body, { attributes: true });
 /* valori legati allo scorrimento */
-const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritto prima di iniziare. Le date che ti diamo le teniamo, e al telefono rispondiamo.'],
+const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritto prima di iniziare. Le date che ti diamo le teniamo, e quando scrivi rispondiamo.'],
   ['Crescita', 'Cresciamo con i lavori che ci affidi.', 'Ogni lavoro chiuso diventa metodo per il prossimo. Chi entra impara sui progetti veri, affiancato.'],
   ['Formazione', 'Studiamo, perché il tuo progetto lo merita.', 'La norma si legge sul testo, non a memoria. Quello che impara uno di noi lo sa tutto lo studio.'],
   ['Fiducia', 'Ti diciamo le cose come stanno.', 'Se una verifica non torna te lo diciamo subito, insieme alla soluzione. Niente sorprese a lavoro iniziato.'],

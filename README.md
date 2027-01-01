@@ -1,5 +1,5 @@
 # AXENG.
 
-Sito di AXENG., ingegneri civili associati. Un solo file: `index.html`.
+Sito di AXENG. Ingegneri civili in rete: https://axeng.it
 
-Per pubblicarlo con GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+Pagine statiche (HTML + site.css), pubblicate con GitHub Pages dal branch `main`.
