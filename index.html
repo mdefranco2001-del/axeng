@@ -10,8 +10,12 @@
 <meta property="og:site_name" content="AXENG.">
 <meta property="og:title" content="AXENG. Ingegneri civili in rete">
 <meta property="og:description" content="AXENG. Ingegneri civili in rete: pratiche edilizie, ristrutturazioni, strutture in cemento armato e acciaio, carpenterie metalliche. Milano e Lombardia.">
+<meta property="og:image" content="https://axeng.it/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://axeng.it/og.jpg">
 <meta property="og:locale" content="it_IT">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Sito di AXENG, rete di ingegneri civili indipendenti a Milano: pratiche edilizie, ristrutturazioni, strutture in cemento armato e acciaio, carpenterie metalliche. Home con sigla animata, plancia a riquadri, guida alla pratica edilizia e progetti; pagine servizi, progetti con foto e tavole, chi siamo, lavora con noi, domande, contatti e privacy. Stile bianco con barra rossa, carattere Archivo.">
 <meta name="description" content="AXENG. Ingegneri civili in rete: pratiche edilizie, ristrutturazioni, strutture in cemento armato e acciaio, carpenterie metalliche. Milano e Lombardia.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -61,6 +65,16 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 .btn[type=submit]::after,.btn.nox::after{display:none}
 @media(prefers-reduced-motion:reduce){.btn,.btn::before,.btn::after{transition:none}}
 </style>
+<style>
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--ln)}
+.six li{padding:22px 22px 26px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:rgba(255,255,255,.55)}
+.six b{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.six b::before{content:"";display:inline-block;width:8px;height:8px;background:var(--r);margin-right:10px;vertical-align:.1em}
+.six span{color:var(--ink2);font-size:15.5px;line-height:1.5}
+.six li.rvh{transition-delay:calc(var(--i,0)*.06s)}
+@media(max-width:860px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.six{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:.5"></canvas>
@@ -99,7 +113,7 @@ html.splash{overflow:hidden}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 /* scritte che scorrono */
 .run{overflow:hidden;white-space:nowrap;padding-block:6px;border-block:1px solid var(--ln);margin-block:18px 14px}
-.run div{display:inline-flex;will-change:transform;animation:mq 38s linear infinite}.run.b div{animation-direction:reverse;animation-duration:46s}@keyframes mq{to{transform:translateX(-25%)}}
+.run div{display:inline-flex}
 .run span{font-weight:900;font-size:clamp(26px,3.2vw,50px);letter-spacing:-.02em;padding-right:.6em}
 .run span::after{content:"";display:inline-block;width:.22em;height:.22em;background:var(--r);margin-left:.6em;vertical-align:.2em}
 .run.b span{font-weight:400;color:var(--ink3)}.run.b span::after{background:var(--ink3)}
@@ -233,8 +247,26 @@ body.ready .proof li{opacity:1;transform:none}
     <li style="--i:2"><b>Preventivo scritto</b><span>prima di iniziare, voce per voce</span></li>
   </ul>
 </section>
-<section class="stage" aria-hidden="true" data-scene="1"><div class="run" id="run1"><div></div></div><div class="win"></div></section>
+<section class="in svc6" id="cosa">
+  <div class="blkh"><div><span class="k"><i></i>Cosa facciamo</span><h2 class="sp">Sei cose, fatte bene.</h2></div><p><a class="btn o" href="servizi.html">Tutti i servizi</a></p></div>
+  <ul class="six">
+    <li class="rvh"><b>Pratiche edilizie</b><span>CILA, SCIA, permesso di costruire, varianti, fine lavori e agibilità.</span></li>
+    <li class="rvh"><b>Ristrutturazioni</b><span>Rilievo, progetto, pratica e direzione lavori, dall'appartamento all'edificio intero.</span></li>
+    <li class="rvh"><b>Strutture</b><span>Cemento armato e acciaio: calcolo, relazione, tavole e deposito al Genio Civile.</span></li>
+    <li class="rvh"><b>Sismica ed esistente</b><span>Valutazione della sicurezza, interventi locali, miglioramento e adeguamento.</span></li>
+    <li class="rvh"><b>Carpenterie metalliche</b><span>Scale, passerelle, accessi a serbatoi, con nodi calcolati e disegni d'officina.</span></li>
+    <li class="rvh"><b>Cantiere</b><span>Direzione lavori, contabilità, fine lavori e collaudo, fino alle chiavi.</span></li>
+  </ul>
+</section>
 
+<section class="in">
+  <div class="blkh"><div><span class="k"><i></i>Alcuni lavori</span><h2 class="sp">Dalla carpenteria alla casa intera.</h2></div><p><a class="btn o" href="progetti.html">Tutti i progetti</a></p></div>
+  <div class="feat">
+    <a class="fe rvl" href="progetti.html"><img src="img/progetti/trepiani_retro.jpg" alt="Fabbricato su tre piani, il fronte posteriore a intonaci finiti" loading="lazy"><span class="k"><i></i>Residenziale · Bergamasca</span><h3>Un intero fabbricato su tre piani, dal rilievo agli allacci</h3></a>
+    <a class="fe rvl" href="progetti.html"><img src="img/progetti/passerella_det_A_base_pilastro.jpg" alt="Dettaglio costruttivo della base pilastro della passerella in acciaio inox" loading="lazy"><span class="k"><i></i>Industria · Provincia di Milano</span><h3>Passerella inox in uno stabilimento: carpenteria e dettagli 1:10</h3></a>
+    <a class="fe rvl" href="progetti.html"><img src="img/progetti/ristr_facciata.jpg" alt="Fabbricato ristrutturato a lavori finiti: facciate, serramenti e gronda in legno" loading="lazy"><span class="k"><i></i>Residenziale · Bergamasca</span><h3>Ristrutturazione con nuovi solai in legno e copertura, consegnata</h3></a>
+  </div>
+</section>
 <section class="aud in" id="perchi">
   <div class="blkh"><div><span class="k"><i></i>Per chi lavoriamo</span><h2 class="sp">Ognuno arriva con un problema diverso.</h2></div><p>Ti diciamo subito se il lavoro è nostro e cosa serve per partire.</p></div>
   <div class="audg">
@@ -310,15 +342,6 @@ a.t{text-decoration:none;color:var(--ink)}
   <div class="tz rvh">    <div><span class="k"><i></i>Chi siamo</span><p class="tzq sp">«Progettare bene vuol dire prima di tutto ascoltare.»</p><p class="tzs">Una rete di ingegneri civili indipendenti a Milano: l'esperienza di chi lavora da anni, l'energia di chi è all'inizio. Per ogni lavoro un solo riferimento, e le strutture firmate da un ingegnere di Sezione A.</p>
     <div class="cta"><a class="btn" href="chi-siamo.html">Scopri chi siamo</a><a class="btn o" href="rete.html">Come funziona la rete</a></div></div></div>
 </section>
-<section class="stage" aria-hidden="true" data-scene="2"><div class="run b" id="run2"><div></div></div><div class="win"></div></section>
-<section class="in">
-  <div class="blkh"><div><span class="k"><i></i>Alcuni lavori</span><h2 class="sp">Dalla carpenteria alla casa intera.</h2></div><p><a class="btn o" href="progetti.html">Tutti i progetti</a></p></div>
-  <div class="feat">
-    <a class="fe rvl" href="progetti.html"><img src="img/progetti/trepiani_retro.jpg" alt="Fabbricato su tre piani, il fronte posteriore a intonaci finiti" loading="lazy"><span class="k"><i></i>Residenziale · Bergamasca</span><h3>Un intero fabbricato su tre piani, dal rilievo agli allacci</h3></a>
-    <a class="fe rvl" href="progetti.html"><img src="img/progetti/passerella_det_A_base_pilastro.jpg" alt="Dettaglio costruttivo della base pilastro della passerella in acciaio inox" loading="lazy"><span class="k"><i></i>Industria · Provincia di Milano</span><h3>Passerella inox in uno stabilimento: carpenteria e dettagli 1:10</h3></a>
-    <a class="fe rvl" href="progetti.html"><img src="img/progetti/ristr_facciata.jpg" alt="Fabbricato ristrutturato a lavori finiti: facciate, serramenti e gronda in legno" loading="lazy"><span class="k"><i></i>Residenziale · Bergamasca</span><h3>Ristrutturazione con nuovi solai in legno e copertura, consegnata</h3></a>
-  </div>
-</section>
 <section class="final in"><p class="fk">Hai un progetto in testa?</p><h2 class="sp">Raccontacelo. Al resto pensiamo noi.</h2><div class="cta"><a class="btn mag" href="contatti.html">Scrivici</a><a class="btn o mag" href="rete.html#entra">Entra nella rete</a></div></section>
 </main>
 <div class="dock" role="navigation" aria-label="Contatti rapidi"><a href="mailto:info@axeng.it">Scrivici</a></div>
@@ -360,7 +383,7 @@ footer .row a{color:#fff}footer .row a:hover{color:var(--r)}
 .ok{display:none;margin-top:16px;border-left:3px solid var(--r);padding:12px 16px;background:#f4f4f3}.ok.on{display:block}
 @media(max-width:700px){.fm{grid-template-columns:minmax(0,1fr)}}
 </style>
-<footer><div class="in"><div class="band"><div><div class="wm" aria-label="AXENG. Ingegneri civili in rete"><i></i><div><b>AXENG.</b><span class="sub">INGEGNERI CIVILI IN RETE</span></div></div></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="row"><span>AXENG. Ingegneri civili in rete · P.IVA <span class="piva">da inserire</span></span><span><a href="mailto:info@axeng.it">info@axeng.it</a></span><span><a href="servizi.html">Servizi</a> · <a href="progetti.html">Progetti</a> · <a href="chi-siamo.html">Chi siamo</a> · <a href="rete.html">La rete</a> · <a href="domande.html">Domande</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></span></div></div></footer>
+<footer><div class="in"><div class="band"><div><div class="wm" aria-label="AXENG. Ingegneri civili in rete"><i></i><div><b>AXENG.</b><span class="sub">INGEGNERI CIVILI IN RETE</span></div></div></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="row"><span>AXENG. Ingegneri civili in rete · P.IVA <span class="piva">04072190798</span></span><span><a href="mailto:info@axeng.it">info@axeng.it</a></span><span><a href="servizi.html">Servizi</a> · <a href="progetti.html">Progetti</a> · <a href="chi-siamo.html">Chi siamo</a> · <a href="rete.html">La rete</a> · <a href="domande.html">Domande</a> · <a href="contatti.html">Contatti</a> · <a href="privacy.html">Privacy</a></span></div></div></footer>
 <div class="pnl" id="pnl" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="pbar"><div class="in"><a class="mini" href="#" id="pHome"><span class="bar"></span><b>AXENG.</b></a><button class="x" id="pX" aria-label="Chiudi e torna alla plancia">✕</button></div></div><div class="in" id="pB"></div></div>
 
 <script type="module">
@@ -369,7 +392,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => docu
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 let BG; try { BG = start($('#bg')); BG.set(3); } catch (e) { console.warn(e); }
 /* ci si sposta alla scena successiva mentre sale una fascia nera: quando arriva la finestra sotto, la scena è ferma */
-const STG = $$('.stage[data-scene]'); const pickScene = () => { let p = 0; STG.forEach(x => { const top = x.getBoundingClientRect().top; p += Math.min(1, Math.max(0, (innerHeight * .95 - top) / (innerHeight * .65))); }); if (BG) BG.scene(p); };
+const pickScene = () => { const h = document.documentElement.scrollHeight - innerHeight; const p = h > 0 ? Math.min(1, scrollY / h) * 4 : 0; if (BG) BG.scene(p); };
 addEventListener('scroll', pickScene, { passive: true }); pickScene();
 
 /* --- contenuti --- */
@@ -386,8 +409,6 @@ const ART = ['CILA o SCIA: come capire quale serve', 'Il recupero del sottotetto
 let wi = 0; $$('#h1 .ln>span').forEach(s => { s.innerHTML = s.textContent.split(' ').map(w => `<span class="w" style="animation-delay:${(.15 + wi++ * .09).toFixed(2)}s">${w}</span>`).join(' '); });
 /* --- scritte che scorrono, accelerano quando scorri --- */
 const fill = (el, words) => { el.innerHTML = Array(4).fill(words).flat().map(w => `<span>${w}</span>`).join(''); };
-fill($('#run1>div'), ['Strutture', 'Sismica', 'Pratiche edilizie', 'Ristrutturazioni', 'Carpenterie metalliche', 'Direzione lavori']);
-fill($('#run2>div'), ['Rispetto', 'Crescita', 'Formazione', 'Fiducia', 'Sicurezza']);
 let vel = 0, ly = scrollY;
 addEventListener('scroll', () => { vel += (scrollY - ly) * .3; ly = scrollY; }, { passive: true });
 /* servizi e domande frequenti */
@@ -437,12 +458,6 @@ const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritt
   ['Fiducia', 'Ti diciamo le cose come stanno.', 'Se una verifica non torna te lo diciamo subito, insieme alla soluzione. Niente sorprese a lavoro iniziato.'],
   ['Sicurezza', 'La struttura deve reggere. Punto.', 'Ogni calcolo è fatto sulle NTC 2018, con articolo e tabella citati, firmato da un ingegnere di Sezione A e verificato una seconda volta prima della consegna.']];
 
-/* nastri: animazione CSS; lo scorrimento della pagina la accelera, col dito si trascinano */
-$$('.run>div').forEach(d => { const an = d.getAnimations()[0]; if (!an) return; let px = null, drag = 0;
-  d.parentNode.addEventListener('pointerdown', e => { px = e.clientX; drag = 0; });
-  addEventListener('pointermove', e => { if (px === null) return; const dx = e.clientX - px; px = e.clientX; drag += dx; const w = d.scrollWidth / 4; const cur = an.currentTime || 0; const per = an.effect.getTiming().duration; const dir = getComputedStyle(d).animationDirection === 'reverse' ? 1 : -1; an.currentTime = ((cur + dir * dx / w * per) % per + per) % per; }, { passive: true });
-  addEventListener('pointerup', () => { px = null; });
-  const tick = () => { vel *= .9; an.playbackRate = 1 + Math.min(10, Math.abs(vel)) * .6; requestAnimationFrame(tick); }; tick(); });
 
 /* --- le pagine che si aprono dai riquadri --- */
 const head = (t, p) => `<div class="phd"><span class="k"><i></i>AXENG.</span><h2 id="pT">${t.split(' ').map(w => `<span class="w"><span>${w}</span></span>`).join(' ')}</h2><p>${p}</p></div>`;
@@ -459,7 +474,7 @@ const PAGES = {
   lavora: () => head('La rete', 'Ingegneri civili indipendenti con voglia di fare: ognuno tiene studio, clienti e firma; insieme ci si passa lavoro, ci si rivedono i progetti e si impara.') + `<div class="pbody">${list([['Chi porta', 'Ha il cliente, resta responsabile e padrone del rapporto'], ['Chi entra', 'Viene pagato con un foglio di scambio firmato prima'], ['Nessuna quota', 'Niente percentuali alla rete: i soldi girano solo tra i membri']])}</div>`,
   area: () => head('Area clienti', 'Lo stato della tua commessa, i documenti e le scadenze, sempre aggiornati.') + `<div class="pbody">${list([['Stato dei lavori', 'Rilievo, progetto, pratica, cantiere: a che punto siamo'], ['Documenti', 'Tavole, relazioni e pratiche depositate, scaricabili'], ['Scadenze', 'Date di deposito, inizio e fine lavori']])}</div>`,
   approfondimenti: () => head('Approfondimenti', 'Norme, casi, metodo. Articoli in preparazione.') + `<div class="pbody">${list(ART.map(a => [a, 'In arrivo']))}</div>`,
-  privacy: () => head('Privacy', 'Informativa sul trattamento dei dati personali.') + `<div class="pbody prv"><h3>Chi tratta i dati</h3><p>Titolare del trattamento è AXENG. Ingegneri civili in rete (P.IVA da inserire), rete di professionisti indipendenti. Contatto: info@axeng.it.</p>
+  privacy: () => head('Privacy', 'Informativa sul trattamento dei dati personali.') + `<div class="pbody prv"><h3>Chi tratta i dati</h3><p>Titolare del trattamento è AXENG. Ingegneri civili in rete (P.IVA 04072190798), rete di professionisti indipendenti. Contatto: info@axeng.it.</p>
         <h3>Quali dati e perché</h3><p>Raccogliamo i dati che inserisci nel modulo (nome, email, telefono, descrizione della richiesta ed eventuali allegati) solo per rispondere alla tua richiesta di preventivo o di collaborazione e, se ne nasce un incarico, per eseguirlo. La base giuridica è l'esecuzione di misure precontrattuali richieste da te (art. 6.1.b GDPR).</p>
         <h3>Per quanto tempo</h3><p>Se non ne nasce un incarico, conserviamo la richiesta per un massimo di 12 mesi. Se ne nasce un incarico, i dati restano per il tempo richiesto dagli obblighi di legge e professionali.</p>
         <h3>A chi vanno</h3><p>I dati non vengono venduti né usati per pubblicità. Possono essere visti dai professionisti della rete che lavorano alla tua richiesta e dai fornitori tecnici che ospitano il sito e la posta.</p>
