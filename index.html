@@ -96,6 +96,36 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}but
 .pitch b{color:var(--ink)}
 .six b,.au h3,.fe h3{transition:color .3s}.six li:hover b,.au:hover h3,.fe:hover h3{color:var(--r)}
 </style>
+<style>
+/* telefono: schede "per chi" in riga compatta, fascia rete corta */
+@media(max-width:600px){
+  .aud .audg{gap:8px}
+  .aud .audg .au{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;min-height:0;text-align:left}
+  .aud .audg .au svg{width:44px;height:33px;flex:none;margin:0}
+  .aud .audg .au h3{font-size:18px;flex:1}
+  .aud .audg .au p{display:none}
+  .aud .audg .au .more{margin:0;padding:0;border:0;font-size:14px;white-space:nowrap}
+  .peer{padding:14px 16px;gap:8px 16px}
+  .peer b{display:none}
+  .peer .k{margin:0}
+  .blkh p{font-size:15px}
+}
+/* pulsanti pieni: battito rosso ogni 3 secondi; pulsanti che compaiono con un pop */
+@keyframes bpulse{0%,70%,100%{box-shadow:0 0 0 0 rgba(208,16,42,0)}78%{box-shadow:0 0 0 0 rgba(208,16,42,.55)}100%{box-shadow:0 0 0 14px rgba(208,16,42,0)}}
+.ready .btn:not(.o){animation:bpulse 3.2s 2s ease-out infinite}
+.ready .btn:not(.o):hover{animation:none}
+.cta .btn{transition:translate .25s,scale .2s,box-shadow .25s,border-color .25s,color .25s,opacity .6s}
+.rvh .btn,.final .btn,.blkh .btn{opacity:0;scale:.9}
+.rvh.in .btn,.final.on .btn,.blkh.on .btn,.in.on .blkh .btn{opacity:1;scale:1;transition:opacity .6s .3s,scale .6s .3s cubic-bezier(.16,.8,.2,1),translate .25s,box-shadow .25s,border-color .25s,color .25s}
+/* titoli: le parole salgono rosse e diventano nere */
+.sp .w3>span{color:var(--r);transition:transform .9s cubic-bezier(.16,.8,.2,1),color 1.2s .4s}
+.sp.in .w3>span{color:inherit}
+/* schede e voci: al loro ingresso una riga rossa scorre sotto il titolo */
+.au h3,.six b{position:relative}
+.au h3::after,.six b::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--r);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.16,.8,.2,1) .5s}
+.au.in h3::after,.six li.on b::after{transform:scaleX(1)}
+.six li.on b::after{transition-delay:calc(.5s + var(--i,0)*.08s)}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;opacity:.5"></canvas>
@@ -479,7 +509,8 @@ if (document.body.classList.contains('ready')) startW(); else new MutationObserv
 /* titoli che salgono parola per parola, schede che entrano */
 $$('.sp').forEach(el => { let i = 0; el.innerHTML = el.textContent.split(' ').map(w => `<span class="w3"><span style="transition-delay:${(i++ * .06).toFixed(2)}s">${w}</span></span>`).join(' '); });
 const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io2.unobserve(e.target); const d = e.target.classList.contains('au') ? $$('.au').indexOf(e.target) * 110 : 0; setTimeout(() => e.target.classList.add('in'), d); }), { threshold: .2 });
-const startR = () => $$('.sp,.au,.rvh').forEach(x => io2.observe(x));
+const io4 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io4.unobserve(e.target); e.target.classList.add('on'); }), { threshold: .2 });
+const startR = () => { $$('.sp,.au,.rvh').forEach(x => io2.observe(x)); $$('.blkh,.final,.six li').forEach(x => io4.observe(x)); };
 if (document.body.classList.contains('ready')) startR(); else new MutationObserver((m, ob) => { if (document.body.classList.contains('ready')) { ob.disconnect(); setTimeout(startR, 150); } }).observe(document.body, { attributes: true });
 /* valori legati allo scorrimento */
 const VV = [['Rispetto', 'Del tuo tempo e dei tuoi soldi.', 'Il prezzo è scritto prima di iniziare. Le date che ti diamo le teniamo, e quando scrivi rispondiamo.'],
@@ -599,6 +630,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && pnl.classList.conta
 }
 </script>
 
-<script id="rvsafe">(function(){var fired=false;function go(){if(fired)return;fired=true;document.querySelectorAll(".rvl,.sp,.au,.rvh").forEach(function(e){e.classList.add("in")});document.querySelectorAll(".wds").forEach(function(e){e.classList.add("go")})}function arm(){setTimeout(go,3000)}if(document.body.classList.contains("ready"))arm();else{new MutationObserver(function(m,ob){if(document.body.classList.contains("ready")){ob.disconnect();arm()}}).observe(document.body,{attributes:true});setTimeout(go,12000)}})()</script>
+<script id="rvsafe">(function(){var fired=false;function go(){if(fired)return;fired=true;document.querySelectorAll(".rvl,.sp,.au,.rvh").forEach(function(e){e.classList.add("in")});document.querySelectorAll(".blkh,.final,.six li").forEach(function(e){e.classList.add("on")});document.querySelectorAll(".wds").forEach(function(e){e.classList.add("go")})}function arm(){setTimeout(go,3000)}if(document.body.classList.contains("ready"))arm();else{new MutationObserver(function(m,ob){if(document.body.classList.contains("ready")){ob.disconnect();arm()}}).observe(document.body,{attributes:true});setTimeout(go,12000)}})()</script>
 </body>
 </html>
